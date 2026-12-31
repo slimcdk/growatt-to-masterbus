@@ -1,0 +1,215 @@
+# ESPHome configuration for the MasterBus to Growatt bridge board, revision A.
+#
+# Reads a Mastervolt lithium battery bank from MasterBus and presents it to a Growatt inverter as a
+# Pylontech low-voltage battery. This configuration only reads from the battery bank: it has no entity
+# that writes to MasterBus. Polling does transmit requests on the bus.
+#
+# Before use:
+#   1. Copy secrets.yaml.example to secrets.yaml and fill it in.
+#   2. Set battery_address. Press "MasterBus scan" and read it from the log.
+#   3. Set the voltages and currents from the battery's own specification. The inverter trusts them.
+#      Both current limits are 0 A until you do, so the inverter neither charges nor discharges.
+
+substitutions:
+  name: growatt-to-masterbus
+  friendly_name: Growatt to MasterBus
+  # The battery block that is cluster master. It reports for the whole bank.
+  battery_address: "0x6C1001"
+  charge_voltage: 55.0V
+  discharge_voltage: 48.0V
+  charge_current_limit: 0A
+  discharge_current_limit: 0A
+  module_count: "1"
+  # Sensor voltage above which a contactor's indicator LED counts as lit. Set it after measuring.
+  contactor_led_threshold: "1.0"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  variant: esp32c6
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+external_components:
+  # The masterbus branch also adds two constants to ESPHome's own const module.
+  - source: github://slimcdk/esphome@masterbus
+    components: [const, masterbus]
+  - source: github://slimcdk/esphome@bms-emulator
+    components: [bms_emulator]
+
+logger:
+  hardware_uart: UART0  # through the board's isolated USB-C port
+  logs:
+    canbus: WARN  # MasterBus carries about 200 frames a second
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+status_led:
+  pin: GPIO18
+
+output:
+  - platform: gpio
+    id: led_masterbus
+    pin: GPIO19
+  - platform: gpio
+    id: led_growatt
+    pin: GPIO7
+
+canbus:
+  - platform: esp32_can
+    id: can_masterbus
+    tx_pin: GPIO20
+    rx_pin: GPIO21
+    bit_rate: 250kbps
+    mode: NORMAL
+    can_id: 0
+    rx_queue_len: 32
+  - platform: esp32_can
+    id: can_growatt
+    tx_pin: GPIO22
+    rx_pin: GPIO23
+    bit_rate: 500kbps
+    mode: NORMAL
+    can_id: 0
+    tx_queue_len: 10  # one update is seven frames
+
+masterbus:
+  id: mb
+  canbus_id: can_masterbus
+  devices:
+    - id: battery_bank
+      address: ${battery_address}
+      # Without fresh data the sensors go unavailable, and the inverter is sent nothing.
+      timeout: 30s
+      on_online:
+        - output.turn_on: led_masterbus
+      on_offline:
+        - output.turn_off: led_masterbus
+
+bms_emulator:
+  - type: growatt_pylontech
+    canbus_id: can_growatt
+    voltage_id: bank_voltage
+    current_id: bank_current  # must be positive while charging
+    state_of_charge_id: bank_state_of_charge
+    temperature_id: bank_temperature
+    charge_voltage: ${charge_voltage}
+    discharge_voltage: ${discharge_voltage}
+    charge_current_limit: ${charge_current_limit}
+    discharge_current_limit: ${discharge_current_limit}
+    module_count: ${module_count}
+
+sensor:
+  - platform: masterbus
+    masterbus_device_id: battery_bank
+    id: bank_state_of_charge
+    param: 0
+    name: Bank state of charge
+    update_interval: 5s
+    unit_of_measurement: "%"
+    device_class: battery
+    state_class: measurement
+    accuracy_decimals: 1
+  - platform: masterbus
+    masterbus_device_id: battery_bank
+    id: bank_voltage
+    param: 1
+    name: Bank voltage
+    update_interval: 5s
+    unit_of_measurement: V
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+  - platform: masterbus
+    masterbus_device_id: battery_bank
+    id: bank_current
+    param: 2
+    name: Bank current
+    update_interval: 5s
+    unit_of_measurement: A
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+  - platform: masterbus
+    masterbus_device_id: battery_bank
+    id: bank_temperature
+    param: 5
+    name: Bank temperature
+    update_interval: 5s
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+
+  # Phototransistors on the contactor modules' indicator LEDs, on the SENSORS connector.
+  - platform: adc
+    id: contactor_1_light
+    pin: GPIO2
+    name: Contactor 1 light
+    attenuation: 12db
+    update_interval: 1s
+    entity_category: diagnostic
+  - platform: adc
+    id: contactor_2_light
+    pin: GPIO3
+    name: Contactor 2 light
+    attenuation: 12db
+    update_interval: 1s
+    entity_category: diagnostic
+  - platform: adc
+    id: contactor_3_light
+    pin: GPIO6
+    name: Contactor 3 light
+    attenuation: 12db
+    update_interval: 1s
+    entity_category: diagnostic
+
+binary_sensor:
+  - platform: bms_emulator
+    inverter_online:
+      name: Inverter online
+      on_state:
+        - if:
+            condition:
+              lambda: return x;
+            then:
+              - output.turn_on: led_growatt
+            else:
+              - output.turn_off: led_growatt
+
+  - platform: analog_threshold
+    name: Contactor 1 LED
+    sensor_id: contactor_1_light
+    threshold: ${contactor_led_threshold}
+  - platform: analog_threshold
+    name: Contactor 2 LED
+    sensor_id: contactor_2_light
+    threshold: ${contactor_led_threshold}
+  - platform: analog_threshold
+    name: Contactor 3 LED
+    sensor_id: contactor_3_light
+    threshold: ${contactor_led_threshold}
+
+button:
+  # Lists every MasterBus device in the log. It sends only questions, but takes some minutes.
+  - platform: template
+    name: MasterBus scan
+    entity_category: diagnostic
+    on_press:
+      - masterbus.scan:
+  - platform: restart
+    name: Restart
+    entity_category: diagnostic

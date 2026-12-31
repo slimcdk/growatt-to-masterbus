@@ -1,0 +1,4 @@
+interface:
+  display_name: "FDM Structural Review"
+  short_description: "Review printed-part strength evidence and risks"
+  default_prompt: "Use $fdm-structural-review to assess this printed part without inventing material properties."

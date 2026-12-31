@@ -1,0 +1,4 @@
+interface:
+  display_name: "FreeCAD FEM Check"
+  short_description: "Build and audit preliminary FreeCAD FEM checks"
+  default_prompt: "Use $freecad-fem-check to plan or audit a reproducible linear-static FreeCAD FEM case."

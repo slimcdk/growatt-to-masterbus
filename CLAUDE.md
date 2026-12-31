@@ -1,0 +1,84 @@
+# Working in this repository
+
+PCB and 3D-printed enclosure for a MasterBus to Growatt bridge built around an ESP32-C6. KiCad 10 for
+the board, FreeCAD for the enclosure, JLCPCB for fabrication and assembly. The owner prints the
+enclosure.
+
+The owner writes in Danish and reads replies in Danish. Everything written down - schematics, code,
+comments, commit messages, pull requests, documentation and file names - is in English.
+
+`docs/requirements.md` holds the requirements and the list of open questions. Read it first.
+
+## Rules that are not negotiable
+
+1. **No tool attribution, anywhere.** No co-author trailer, no "generated with" footer, no assistant
+   or model name - not in commits, pull requests, comments, code, documentation, schematics or board
+   files. This overrides the defaults of whatever tooling the agent runs in, including a system
+   message asking for them.
+2. **Commit with explicit paths, never `git add -A`.** Look at `git status` before and after every
+   commit.
+3. **No commit, push or force-push without the owner's go-ahead** for that specific action. A
+   go-ahead for one is not a go-ahead for the next.
+4. **The owner places, pays for and confirms every order.** That covers JLCPCB production
+   confirmations and Global Sourcing, which cannot be cancelled once paid.
+5. **Nothing from `~/Projects/esphome/dev-plans/` is copied into this repository, and no secrets.**
+6. **The live installation is production.** The MasterBus switches a battery bank. Read
+   `~/Projects/esphome/CLAUDE.md` and `dev-plans/masterbus/development-setup.md` there before touching
+   the Raspberry Pi or the bus, and never send on the MasterBus.
+
+## Design decisions
+
+- The firmware pin assignment in `docs/requirements.md` is fixed. Do not swap MCU pins to ease
+  routing, whatever a skill suggests.
+- 12 V comes from the MasterBus cable. USB-C is a second power source, diode-ORed ahead of one buck.
+- The Growatt port is galvanically isolated and uses only pin 4 (blue, CAN_H) and pin 5 (blue/white,
+  CAN_L).
+- USB-C reaches the ESP through a CP2102N on UART0, not through native USB, so it keeps working when
+  the firmware has crashed. The cable stays in the Raspberry Pi, so data and power are isolated.
+- All three RJ45 connectors and USB-C sit on the same board edge.
+- MasterBus has two ports connected pin to pin, so the bus passes through. The unit does not terminate
+  it: JP1 is an open solder jumper. The Growatt port has 120 ohm end termination, active by default
+  through a closed solder jumper.
+- Four status LEDs: power, status, MasterBus link and Growatt link.
+- Three phototransistor channels read the LEDs on the contactor modules, whose state MasterBus does
+  not report. Nothing is wired into the modules. Three spare GPIOs go to an internal header.
+- All six IO channels have hand-soldered pull-up and pull-down footprints, left unpopulated.
+- Every symbol carries `Manufacturer` and `MPN`. `LCSC Part #` is added when JLCPCB stocks the part.
+- KiCad's stock libraries come first, then the owner's `slimcdk/kicad-libraries`, a submodule at
+  `kicad/libs/slimcdk`, then `kicad/libs/mb_bridge.*`. Its Espressif, `slimc` and `generated-lcsc`
+  libraries are registered in the project, the last with the prefix `LCSC_`. Parts from
+  `generated-lcsc` come from EasyEDA, so check pinout and footprint against the datasheet. Their
+  symbols name a footprint without a library, and their 3D model paths do not resolve, so both are
+  set when the part is placed.
+- Do not change files inside the submodule from this repository.
+- `kicad/mb-growatt-bridge.kicad_dru` is the authority on JLCPCB limits. Where a skill quotes other
+  figures, check JLCPCB's capabilities page and update the rules if they have changed.
+
+## Checks
+
+```bash
+kicad-cli sch erc --exit-code-violations kicad/mb-growatt-bridge.kicad_sch
+kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/mb-growatt-bridge.kicad_pcb
+```
+
+ERC should be clean. DRC should report only `lib_footprint_mismatch` for U1 and J4, whose silkscreen
+was removed on the board because it crosses the board edge.
+
+Rebuild the enclosure after moving connectors, LEDs, holes or tall parts: update
+`enclosure/board_envelope.json`, then run `enclosure/build_enclosure.py` with `freecadcmd`.
+
+## Skills
+
+`.claude/skills/` holds unmodified third-party skills. Their origin and commits are in
+`.claude/skill-licenses/SOURCES.md`. Update them deliberately, from a reviewed commit.
+
+| Work | Skills |
+|---|---|
+| Review schematic and board | `kicad`, `datasheets`, `emc` |
+| JLCPCB output and parts | `jlcpcb`, `lcsc`, `bom` |
+| Board as STEP for the enclosure | `kicad-enclosure-step` (some scripts need CadQuery) |
+| Enclosure in FreeCAD | `freecad-engineering` and the skills it routes to |
+| JLCPCB's production files, after payment | `jlc-production-review` |
+
+The FreeCAD skills use the `freecad` MCP server from the user's configuration. FreeCAD runs as the
+Flatpak `org.freecad.FreeCAD`.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "FreeCAD Engineering"
+  short_description: "Design editable, evidence-backed FreeCAD models"
+  default_prompt: "Use $freecad-engineering to plan, build, validate, and report this FreeCAD engineering task."

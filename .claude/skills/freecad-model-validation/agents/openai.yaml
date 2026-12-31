@@ -1,0 +1,4 @@
+interface:
+  display_name: "FreeCAD Model Validation"
+  short_description: "Validate FreeCAD geometry and exported artifacts"
+  default_prompt: "Use $freecad-model-validation to produce an evidence-based validation report for this FreeCAD model."

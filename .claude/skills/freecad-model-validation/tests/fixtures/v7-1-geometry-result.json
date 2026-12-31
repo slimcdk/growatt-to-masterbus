@@ -1,0 +1,1 @@
+{"schema_version":"0.1","report_type":"freecad-model-validation","subject":{"id":"v7.1-retainer"},"evidence_level":"geometry","status":"pass","checks":[{"id":"solid","status":"pass"}]}

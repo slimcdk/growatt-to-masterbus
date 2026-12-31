@@ -1,0 +1,269 @@
+{
+  "schema_version": "0.2",
+  "body": "Diffuser with five snap lugs",
+  "frame": "Controller Base local coordinates; origin at diffuser seat center",
+  "reference_point": [
+    0,
+    0,
+    0
+  ],
+  "contacts": [
+    {
+      "id": "floor_pp",
+      "point": [
+        30,
+        30,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "support plane",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "floor_pn",
+      "point": [
+        30,
+        -30,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "support plane",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "floor_np",
+      "point": [
+        -30,
+        30,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "support plane",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "floor_nn",
+      "point": [
+        -30,
+        -30,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "support plane",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "side_px",
+      "point": [
+        35,
+        0,
+        1.45
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "source": "+X engaged snap",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "side_nx",
+      "point": [
+        -35,
+        0,
+        1.45
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "source": "-X engaged snap",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "side_py",
+      "point": [
+        0,
+        35,
+        1.45
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "source": "+Y engaged snap",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "side_ny_left",
+      "point": [
+        -24,
+        -35,
+        1.45
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "source": "left -Y engaged snap",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "side_ny_right",
+      "point": [
+        24,
+        -35,
+        1.45
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "source": "right -Y engaged snap",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "hook_px",
+      "point": [
+        35,
+        0,
+        1.45
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "source": "+X hook underside",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "hook_nx",
+      "point": [
+        -35,
+        0,
+        1.45
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "source": "-X hook underside",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "hook_py",
+      "point": [
+        0,
+        35,
+        1.45
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "source": "+Y hook underside",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "hook_ny_left",
+      "point": [
+        -24,
+        -35,
+        1.45
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "source": "left -Y hook underside",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "hook_ny_right",
+      "point": [
+        24,
+        -35,
+        1.45
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "source": "right -Y hook underside",
+      "clearance_mm": 0.0
+    }
+  ],
+  "motions": [
+    {
+      "id": "diagonal_pp",
+      "translation": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "diagonal_np",
+      "translation": [
+        -1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "activation_tolerance_mm": 0.001,
+  "velocity_tolerance": 1E-9,
+  "components": [
+    {
+      "id": "diffuser",
+      "role": "moving"
+    },
+    {
+      "id": "base",
+      "role": "fixed"
+    }
+  ],
+  "moving_components": [
+    "diffuser"
+  ],
+  "internal_interfaces": [],
+  "assumptions": [
+    "Contacts describe idealized engaged support and hook surfaces; FDM gap, compliance, friction, preload, and finite insertion paths remain outside this screen."
+  ]
+}

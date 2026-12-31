@@ -1,0 +1,336 @@
+{
+  "schema_version": "0.2",
+  "body": "WEMOS S2 Mini PCB with installed symmetric v7.1 retrofit U-frame",
+  "frame": "Base v6 local coordinates; +Z upward; USB on -Y",
+  "preconditions": [
+    "Left and right C-channel engagement independently verified as 0.25 mm",
+    "C-channel mirror error about X=0 is at most 0.001 mm",
+    "Installed holder preloads the four diamond springs"
+  ],
+  "reference_point": [
+    0.0,
+    -20.5,
+    4.8
+  ],
+  "contacts": [
+    {
+      "id": "rear-bottom-left",
+      "point": [
+        -10.2,
+        -5.85,
+        4.3
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "printed rear boss",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "rear-bottom-right",
+      "point": [
+        10.2,
+        -5.85,
+        4.3
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "printed rear boss",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "front-bottom-left",
+      "point": [
+        -10.2,
+        -34.1,
+        4.3
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "printed front support",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "front-bottom-right",
+      "point": [
+        10.2,
+        -34.1,
+        4.3
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "source": "printed front support",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "pin-left-plus-x",
+      "point": [
+        -10.2,
+        -5.85,
+        4.8
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "source": "locator pin / PCB hole",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "pin-left-minus-x",
+      "point": [
+        -10.2,
+        -5.85,
+        4.8
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "source": "locator pin / PCB hole",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "pin-left-plus-y",
+      "point": [
+        -10.2,
+        -5.85,
+        4.8
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "source": "locator pin / PCB hole",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "pin-left-minus-y",
+      "point": [
+        -10.2,
+        -5.85,
+        4.8
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "source": "locator pin / PCB hole",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "pin-right-plus-x",
+      "point": [
+        10.2,
+        -5.85,
+        4.8
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "source": "locator pin / PCB hole",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "pin-right-minus-x",
+      "point": [
+        10.2,
+        -5.85,
+        4.8
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "source": "locator pin / PCB hole",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "pin-right-plus-y",
+      "point": [
+        10.2,
+        -5.85,
+        4.8
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "source": "locator pin / PCB hole",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "pin-right-minus-y",
+      "point": [
+        10.2,
+        -5.85,
+        4.8
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "source": "locator pin / PCB hole",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "holder-front-top-left",
+      "point": [
+        -13.4,
+        -21.0,
+        14.748
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "source": "front-left diamond spring against holder v6",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "holder-front-top-right",
+      "point": [
+        13.4,
+        -21.0,
+        14.748
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "source": "front-right diamond spring against holder v6",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "holder-rear-top-left",
+      "point": [
+        -13.4,
+        -8.0,
+        16.148
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "source": "rear-left diamond spring against holder v6",
+      "clearance_mm": 0.0
+    },
+    {
+      "id": "holder-rear-top-right",
+      "point": [
+        13.4,
+        -8.0,
+        16.148
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "source": "rear-right diamond spring against holder v6",
+      "clearance_mm": 0.0
+    }
+  ],
+  "motions": [
+    {
+      "id": "usb-end-lifts-about-pin-line",
+      "translation": [
+        0,
+        0,
+        14.65
+      ],
+      "rotation": [
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pin-end-lifts-about-front-support-line",
+      "translation": [
+        0,
+        0,
+        13.6
+      ],
+      "rotation": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "left-edge-lifts-about-right-support-line",
+      "translation": [
+        0,
+        0,
+        10.2
+      ],
+      "rotation": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "right-edge-lifts-about-left-support-line",
+      "translation": [
+        0,
+        0,
+        10.2
+      ],
+      "rotation": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "activation_tolerance_mm": 0.001,
+  "velocity_tolerance": 1E-9,
+  "components": [
+    {
+      "id": "pcb",
+      "role": "moving"
+    },
+    {
+      "id": "frame",
+      "role": "moving"
+    },
+    {
+      "id": "base",
+      "role": "fixed"
+    },
+    {
+      "id": "holder",
+      "role": "fixed"
+    }
+  ],
+  "moving_components": [
+    "pcb",
+    "frame"
+  ],
+  "internal_interfaces": []
+}

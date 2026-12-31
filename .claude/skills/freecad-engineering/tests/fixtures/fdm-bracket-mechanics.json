@@ -1,0 +1,8 @@
+{
+  "model": "rectangular_cantilever_force",
+  "length_mm": 60,
+  "width_mm": 20,
+  "thickness_mm": 6,
+  "force_n": 20,
+  "elastic_modulus_mpa": 1000
+}

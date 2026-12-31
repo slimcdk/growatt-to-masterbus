@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanical Strength Review"
+  short_description: "Screen loads, stress, deflection, and model limits"
+  default_prompt: "Use $mechanical-strength-review to perform a preliminary strength and deflection check with explicit assumptions."

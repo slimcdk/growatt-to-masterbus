@@ -1,0 +1,4 @@
+interface:
+  display_name: "FreeCAD Scripts"
+  short_description: "Create and validate FreeCAD Python models"
+  default_prompt: "Use $freecad-scripts to create a parametric FreeCAD model and validate its printable solid geometry."

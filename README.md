@@ -1,0 +1,109 @@
+# Growatt to MasterBus
+
+A small unit that lets a Growatt inverter use a Mastervolt lithium battery bank. It reads the bank over
+MasterBus and presents it to the inverter as a Pylontech low-voltage battery over CAN.
+
+This repository holds the circuit board, the 3D-printed enclosure and the ESPHome configuration.
+
+![The unit mounted on a wooden panel](docs/images/enclosure.png)
+
+> **Status: prototype design.** The board has not been manufactured, and the enclosure has not been
+> printed. The open points are listed in [docs/requirements.md](docs/requirements.md#open).
+
+## What it does
+
+- Reads state of charge, voltage, current and temperature from the battery bank's cluster master.
+- Sends them to the inverter with the charge and discharge limits you configure.
+- Sends the inverter nothing when battery data is missing, instead of repeating old values.
+- Reports to Home Assistant over WiFi.
+- Reads the indicator LEDs of up to three battery contactors through phototransistors.
+
+It never changes a setting on the battery bank. It does send read requests on MasterBus.
+
+## Hardware
+
+![The circuit board](docs/images/pcb.png)
+
+| | |
+|---|---|
+| Controller | ESP32-C6-WROOM-1-N8, with the antenna over a notch in the board |
+| MasterBus | Two RJ45 ports connected pin to pin, so the bus continues through the unit. Not terminated in the unit |
+| Growatt | One RJ45 port, galvanically isolated, with 120 ohm termination |
+| USB-C | Isolated serial port for programming and logs, and a second power source |
+| Power | 12 V from the MasterBus cable, or USB |
+| Sensors | Pluggable terminal for three phototransistors, and three spare IO pins inside |
+| Indicators | Power, status, MasterBus link and Growatt link |
+| Board | 100 x 72 mm, four layers, all parts on the top side |
+
+If the unit is the last device on the bus, put a MasterBus terminator in the free port.
+
+All three RJ45 ports look alike. Check the label before you plug in a cable.
+
+## Enclosure
+
+![Exploded view of the enclosure](docs/images/exploded.png)
+
+The enclosure is two printed parts, a base and a lid, 106 x 92.4 x 33.4 mm without the ears. The raised
+bay keeps the walls away from the antenna.
+
+1. Print `enclosure/base.stl` and `enclosure/lid.stl`. Both are already oriented for the print bed.
+2. Screw the base to a wooden panel with four 4 mm countersunk wood screws, connectors pointing down.
+3. Put in the board and fasten the lid with four M3 x 25 mm screws. They go into 2.5 mm pilot holes.
+
+Do not mount it on metal: that would weaken the WiFi signal.
+
+## Firmware
+
+[esphome/growatt-to-masterbus.yaml](esphome/growatt-to-masterbus.yaml) is a complete ESPHome
+configuration for the board. Its `masterbus` and `bms_emulator` components are fetched from
+[slimcdk/esphome](https://github.com/slimcdk/esphome). They are not part of ESPHome itself.
+
+```bash
+cd esphome
+cp secrets.yaml.example secrets.yaml   # then fill it in
+esphome run growatt-to-masterbus.yaml
+```
+
+Before you connect the inverter:
+
+1. Press **MasterBus scan** in Home Assistant, find the battery's address in the log and set
+   `battery_address`.
+2. Set the voltages and current limits from the battery's own specification. **The inverter trusts these
+   numbers.** Both current limits are 0 A until you change them.
+
+## Repository
+
+| Path | Contents |
+|---|---|
+| `docs/requirements.md` | What the board must do, and what is still open |
+| `docs/index.html` | The project's web page |
+| `kicad/` | KiCad 10 project and design rules |
+| `kicad/libs/` | Symbols, footprints and 3D models specific to this board |
+| `enclosure/` | FreeCAD model, STEP and STL files, and the scripts that build and render them |
+| `esphome/` | ESPHome configuration |
+| `production/` | Fabrication output, one folder per revision |
+| `.claude/skills/` | Third-party agent skills, sources in `.claude/skill-licenses/SOURCES.md` |
+
+KiCad's own libraries come first, then `kicad/libs/slimcdk`, a submodule of
+[kicad-libraries](https://github.com/slimcdk/kicad-libraries). Parts found in neither go into
+`kicad/libs/mb_bridge.*`.
+
+After cloning, fetch the submodule and the one nested library the project uses. A recursive clone
+would also fetch about 2 GB of libraries this board does not need.
+
+```bash
+git submodule update --init kicad/libs/slimcdk
+git -C kicad/libs/slimcdk submodule update --init --depth 1 espressif-kicad-libraries
+```
+
+Checks:
+
+```bash
+kicad-cli sch erc --exit-code-violations kicad/mb-growatt-bridge.kicad_sch
+kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/mb-growatt-bridge.kicad_pcb
+```
+
+DRC reports two known `lib_footprint_mismatch` warnings, for U1 and J4.
+
+Mastervolt, MasterBus, Growatt and Pylontech are trademarks of their owners. This project is not
+affiliated with them.

@@ -1,0 +1,35 @@
+FreeCAD Engineering third-party notices
+=======================================
+
+The following skill folders are redistributed under the MIT License. Their
+license files remain inside the copied skill folders.
+
+earthtojake/text-to-cad
+-----------------------
+
+Repository: https://github.com/earthtojake/text-to-cad
+Upstream commit: fdbb4b4fb62d95ae298cfe9a46fdc7092bdaf423
+Included skills: cad, cad-viewer, gcode, step-parts
+License: MIT
+
+github/awesome-copilot
+----------------------
+
+Repository: https://github.com/github/awesome-copilot
+Upstream commit: 8ae5a99109124c22288eee0254da61741e44d12a
+Included skill: freecad-scripts
+License: MIT
+
+The copies above contain local, documented improvements. Their embedded
+metadata records both the immutable upstream coordinates and this collection's
+own version.
+
+Referenced but not redistributed
+--------------------------------
+
+- neka-nat/freecad-mcp (MIT) is an external runtime dependency. No MCP server
+  code is bundled: https://github.com/neka-nat/freecad-mcp
+- ghbalf/freecad-ai informed the Plan/Act, context, checkpoint, scratch,
+  viewport, and execute-inspect-repair workflow. No code, UI, icons, assets, or
+  skill text from that repository is included:
+  https://github.com/ghbalf/freecad-ai/tree/2fc448f6bf991774125ff6b87361e605a7fb4cc9

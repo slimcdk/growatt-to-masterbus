@@ -1,0 +1,63 @@
+{
+ "base_valid": true,
+ "lid_valid": true,
+ "base_solids": 1,
+ "lid_solids": 1,
+ "base_cm3": 40.8,
+ "lid_cm3": 35.6,
+ "outer_mm": [
+  106.0,
+  92.4,
+  33.4
+ ],
+ "wall_points_mm": [
+  [
+   -9.5,
+   60.0
+  ],
+  [
+   109.5,
+   60.0
+  ],
+  [
+   -9.5,
+   10.0
+  ],
+  [
+   109.5,
+   10.0
+  ]
+ ],
+ "base_lid_overlap_mm3": 0.0,
+ "pcb_base_overlap_mm3": 0.0,
+ "pcb_lid_overlap_mm3": 0.0,
+ "antenna_clearance_mm": {
+  "above": 15.1,
+  "right_wall_of_bay": 12.0,
+  "in_front": 15.2,
+  "nearest_light_tube": 6.7,
+  "panel": 15.0,
+  "nearest_wall_screw": 28.8,
+  "nearest_lid_screw": 15.5
+ },
+ "part_overlaps_mm3": {},
+ "connectors_checked": [
+  "J1",
+  "J2",
+  "J4",
+  "J5",
+  "J6"
+ ],
+ "base_mesh": {
+  "facets": 3312,
+  "solid": true,
+  "non_manifold": false,
+  "self_intersections": false
+ },
+ "lid_mesh": {
+  "facets": 13722,
+  "solid": true,
+  "non_manifold": false,
+  "self_intersections": false
+ }
+}

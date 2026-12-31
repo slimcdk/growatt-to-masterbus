@@ -1,0 +1,36 @@
+# KiCad
+*-backups/
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*.kicad_sym-bak
+*.kicad_pro-bak
+*-bak
+*.lck
+~*
+\#auto_saved_files#
+_autosave-*
+_saved_*
+fp-info-cache
+*.net
+
+# FreeCAD
+*.FCBak
+*.FCStd1
+
+# Reports from local checks
+*.rpt
+drc.json
+erc.json
+
+# Analysis output and caches from the agent skills
+analysis/
+__pycache__/
+*.pyc
+
+# Personal agent settings
+.claude/settings.local.json
+
+# ESPHome
+esphome/secrets.yaml
+.esphome/

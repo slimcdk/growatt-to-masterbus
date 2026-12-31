@@ -1,0 +1,4 @@
+interface:
+  display_name: "FreeCAD Engineering Bootstrap"
+  short_description: "Set up and diagnose portable FreeCAD MCP"
+  default_prompt: "Use $freecad-engineering-bootstrap to inspect this machine and propose a portable FreeCAD MCP setup."

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growatt to MasterBus</title>
+<meta name="description" content="Open hardware that lets a Growatt inverter use a Mastervolt lithium battery bank.">
+<meta property="og:title" content="Growatt to MasterBus">
+<meta property="og:description" content="A small unit that lets a Growatt inverter use a Mastervolt lithium battery bank.">
+<meta property="og:image" content="https://slimcdk.github.io/growatt-to-masterbus/images/enclosure.png">
+<style>
+:root { --ink: #1d2a30; --muted: #54656d; --line: #d5dde0; --tint: #f3f5f7; --accent: #1f6b4f; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.6 system-ui, sans-serif; }
+main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1; margin: 0 0 20px; letter-spacing: -0.02em; }
+h2 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 14px; }
+p, ul, ol { margin: 0 0 16px; max-width: 62ch; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+img { display: block; width: 100%; height: auto; background: var(--tint); border-radius: 10px; }
+code { font-size: 0.9em; }
+section { padding: 52px 0; border-top: 1px solid var(--line); }
+.hero { border: 0; padding-top: 64px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+.lead { font-size: 1.2rem; color: var(--muted); }
+.button { display: inline-block; padding: 11px 20px; border-radius: 6px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+.note { border-left: 4px solid #c98a1b; background: #fdf7ea; padding: 14px 18px; max-width: none; margin: 0; }
+.chain { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; max-width: none; margin: 26px 0 0; }
+.chain li { flex: 1 1 220px; margin: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px; }
+.chain .unit { border: 2px solid var(--accent); }
+.chain strong { display: block; }
+table { width: 100%; border-collapse: collapse; margin-top: 28px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); }
+th { width: 9.5rem; }
+footer { padding-top: 26px; padding-bottom: 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 28px; } .hero { padding-top: 36px; } section { padding: 38px 0; } }
+</style>
+</head>
+<body>
+<main>
+<section class="hero split">
+  <div>
+    <h1>Growatt to MasterBus</h1>
+    <p class="lead">A small unit that lets a Growatt inverter use a Mastervolt lithium battery bank.</p>
+    <p><a class="button" href="https://github.com/slimcdk/growatt-to-masterbus">View the project on GitHub</a></p>
+  </div>
+  <img src="images/enclosure.png" width="1600" height="1200" alt="Rendering of the white enclosure screwed to a wooden panel, connectors pointing down">
+</section>
+
+<p class="note"><strong>Prototype design.</strong> The board has not been manufactured, and the enclosure has not been printed. The images are renderings.</p>
+
+<section style="border: 0">
+  <h2>How it works</h2>
+  <p>The unit reads the battery bank over MasterBus and presents it to the inverter as a Pylontech battery. If battery data is missing, it sends the inverter nothing instead of repeating old values.</p>
+  <ul class="chain">
+    <li><strong>Mastervolt battery bank</strong>State of charge, voltage, current and temperature over MasterBus</li>
+    <li class="unit"><strong>This unit</strong>Translates, and reports to Home Assistant over WiFi</li>
+    <li><strong>Growatt inverter</strong>Sees a Pylontech low-voltage battery over CAN</li>
+  </ul>
+</section>
+
+<section>
+  <div class="split">
+    <img src="images/pcb.png" width="1600" height="1100" loading="lazy" alt="Rendering of the circuit board with USB-C and three RJ45 connectors along the front edge">
+    <div>
+      <h2>The board</h2>
+      <p>An ESP32-C6 sits between two CAN buses. The inverter port and the USB port are both galvanically isolated from the battery side.</p>
+      <p>MasterBus has two ports, so the bus continues through the unit to the next device.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th scope="row">Power</th><td>12 V from the MasterBus cable, or USB-C</td></tr>
+    <tr><th scope="row">USB-C</th><td>Programming and logs, also when the firmware has crashed</td></tr>
+    <tr><th scope="row">Sensors</th><td>Three phototransistor inputs that read the indicator LEDs on the battery contactors</td></tr>
+    <tr><th scope="row">Indicators</th><td>Power, status, MasterBus link and Growatt link</td></tr>
+    <tr><th scope="row">Size</th><td>100 × 72 mm, four layers, parts on one side</td></tr>
+  </table>
+</section>
+
+<section class="split">
+  <div>
+    <h2>The enclosure</h2>
+    <p>Two printed parts, made for screwing to a wooden panel. The raised bay keeps the walls away from the WiFi antenna.</p>
+    <ul>
+      <li>106 × 92.4 × 33.4 mm without the ears</li>
+      <li>Four 4 mm wood screws hold the base</li>
+      <li>Four M3 × 25 mm screws hold the lid and board</li>
+    </ul>
+    <p><a href="https://github.com/slimcdk/growatt-to-masterbus/tree/main/enclosure">STL, STEP and FreeCAD files</a></p>
+  </div>
+  <img src="images/exploded.png" width="1400" height="1700" loading="lazy" alt="Exploded view: base, circuit board, lid and four screws">
+</section>
+
+<section>
+  <h2>The firmware</h2>
+  <p>The unit runs ESPHome. The repository has a <a href="https://github.com/slimcdk/growatt-to-masterbus/blob/main/esphome/growatt-to-masterbus.yaml">complete configuration</a>. Set these before you connect the inverter:</p>
+  <ol>
+    <li>The address of your battery on MasterBus.</li>
+    <li>Voltages and current limits from the battery's own specification. The inverter trusts these numbers, so both current limits are 0 A until you change them.</li>
+  </ol>
+</section>
+</main>
+<footer>Mastervolt, MasterBus, Growatt and Pylontech are trademarks of their owners. This project is not affiliated with them.</footer>
+</body>
+</html>

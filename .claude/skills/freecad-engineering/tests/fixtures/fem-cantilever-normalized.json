@@ -1,0 +1,17 @@
+{
+  "applied_force_n": [0, -10, 0],
+  "reaction_force_n": [0, 10, 0],
+  "force_balance_tolerance_relative": 0.01,
+  "analytic_baseline": {
+    "quantity": "tip_displacement_mm",
+    "expected": 2.0,
+    "tolerance_relative": 0.05
+  },
+  "mesh_change_tolerance_relative": 0.03,
+  "mesh_runs": [
+    {"characteristic_size_mm": 4, "tip_displacement_mm": 1.90},
+    {"characteristic_size_mm": 2, "tip_displacement_mm": 1.98},
+    {"characteristic_size_mm": 1, "tip_displacement_mm": 2.00}
+  ],
+  "fixture_note": "Normalized golden data exercises the audit contract; it is not evidence that a real solver was run."
+}

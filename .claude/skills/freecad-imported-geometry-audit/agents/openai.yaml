@@ -1,0 +1,4 @@
+interface:
+  display_name: "FreeCAD Imported Geometry Audit"
+  short_description: "Audit imported mesh geometry and placements"
+  default_prompt: "Use $freecad-imported-geometry-audit to inspect these imported meshes and determine reliable assembly datums."

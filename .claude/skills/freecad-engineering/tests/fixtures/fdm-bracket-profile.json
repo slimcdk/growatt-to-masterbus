@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1",
+  "material": {
+    "manufacturer": "Example",
+    "product": "PETG evaluation fixture",
+    "polymer_family": "PETG"
+  },
+  "machine": {"model": "Example material-extrusion printer"},
+  "process": {
+    "nozzle_diameter_mm": 0.4,
+    "nozzle_temperature_c": 245,
+    "bed_temperature_c": 80,
+    "layer_height_mm": 0.2,
+    "line_width_mm": 0.45,
+    "wall_count": 4,
+    "build_orientation": "bracket width X, cantilever length Y, thickness Z; layers normal to Z",
+    "infill": {"pattern": "gyroid", "nominal_percent": 15}
+  },
+  "conditioning": {
+    "drying": "not recorded",
+    "test_temperature_c": 23,
+    "humidity": "not recorded"
+  },
+  "service": {
+    "load_cases": ["20 N downward end load"],
+    "temperature_c": "20..35",
+    "duration": "continuous",
+    "cycles": 1
+  },
+  "property_evidence": []
+}

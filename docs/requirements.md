@@ -1,0 +1,255 @@
+# Requirements
+
+The board replaces a hand-wired ESP32-C6 box that bridges a Mastervolt MasterBus to a Growatt
+inverter. The firmware keeps its pin assignment, so the existing ESPHome configuration carries over.
+
+## Interfaces
+
+### MasterBus ports (two RJ45, 250 kbit/s, 29-bit identifiers)
+
+| Pin | Signal |
+|---|---|
+| 1 | CAN_H |
+| 2 | CAN_L |
+| 3, 6 | MasterBus 0 V |
+| 4, 5 | +12 V bus power, nominally 12 V, 6 to 20 V in practice |
+| 7, 8 | not used by the board, passed through |
+
+- J1 and J6 are connected pin to pin, so the bus continues through the unit as on other MasterBus
+  devices. The ports are interchangeable.
+- The unit does not terminate the bus. If it is the last device, a MasterBus terminator goes in the free
+  port. A normally open solder jumper, JP1, can connect 120 ohm on the board instead.
+- The bus power path between the ports is a 1.6 mm track on the outer layer, ahead of the board's fuse.
+  The fuse protects only this unit.
+- Bus power is weak: about 200 mA per device at most, and it sags under load.
+
+### Growatt port (RJ45, 500 kbit/s, standard identifiers)
+
+| Pin | Wire in a patch cable | Signal |
+|---|---|---|
+| 4 | blue | CAN_H |
+| 5 | blue/white | CAN_L |
+| all others | | not connected |
+
+- The installation uses only this pair. No ground wire runs to the inverter.
+- The port is data only. The inverter has its own supply, and the board delivers no power to it. The
+  isolated supply in this domain feeds only the bus side of the board's own transceiver, which cannot
+  draw power through the barrier's signal path or from the cable.
+- Galvanically isolated from the rest of the board. Isolation does not depend on measuring the two
+  grounds, which has not been done.
+- The bus side has no ground reference and floats.
+- 120 ohm end termination is active by default, through a normally closed solder jumper. It is built
+  as 60 + 60 ohm, with an unpopulated capacitor from the midpoint to the bus-side ground for split
+  termination if the common mode needs stabilising.
+
+### USB-C
+
+- Programming, serial log and a second power source.
+- Used mainly for service, but the cable stays plugged into the Raspberry Pi permanently. The USB
+  side is therefore galvanically isolated, so the cable does not bond MasterBus 0 V to the Pi's
+  ground.
+- A USB-UART bridge with DTR/RTS auto-program on UART0 (GPIO16/17), driving EN and GPIO9. The bridge
+  is independent of the ESP, so the port still works when the firmware has crashed or boot-loops.
+  This is the installation's rescue path. Do not replace it with the C6's native USB.
+- Bridge: CP2102N, powered from VBUS on the USB side. The Pi already finds today's bridge through a
+  `usb-Silicon_Labs_CP2102N_*` path. Do not use a CH340: the Pi's inverter adapter is one, addressed
+  by a path without a serial number, and a second one would collide with it.
+- Digital isolator with three forward channels (TXD, DTR, RTS) and one reverse channel (ESP TX).
+  Candidate: ISO7741, without the F suffix. Its outputs default high when the USB side loses power,
+  which keeps the UART idle and leaves both auto-program inputs equal, so a Pi reboot or a pulled
+  cable does not reset the ESP.
+- The auto-program transistors sit on the board side. Normally closed solder jumpers in the EN and
+  GPIO9 lines allow auto-program to be cut.
+- Test on the first boards that opening the port and rebooting the Pi do not reset the ESP. A reset
+  interrupts battery data to the inverter.
+- 5.1 kohm on each of CC1 and CC2, both D+/D- orientations joined, ESD protection and a VBUS fuse.
+
+## MCU pins
+
+| Function | GPIO |
+|---|---|
+| MasterBus TX / RX | 20 / 21 |
+| Growatt TX / RX | 22 / 23 |
+| UART0 TX / RX (log and flashing) | 16 / 17 |
+| Status LED | 18 |
+| MasterBus LED | 19 |
+| Growatt LED | 7 |
+| Contactor LED sensors 1 / 2 / 3 (ADC1 channels 2 / 3 / 6) | 2 / 3 / 6 |
+| Spare IO 1 / 2 (ADC1 channels 0 / 1) | 0 / 1 |
+| Spare IO 3 (digital only) | 10 |
+
+Module: ESP32-C6-WROOM-1-N8 (LCSC C5366877), 8 MB flash, PCB antenna, 18.0 x 25.5 x 3.1 mm. Every pin
+above is on this module. It has no GPIO14. GPIO11 is also free.
+
+The pins avoid the strapping pins GPIO4, 5, 8, 9 and 15 and the USB pins GPIO12 and 13. GPIO6 and 7
+double as JTAG, which this board does not use.
+
+Place the module at a board edge with the antenna outward, no copper under the antenna, and connectors
+and other metal away from it. KiCad's stock libraries lack this module, so its symbol, footprint and
+3D model come from the Espressif library in the `kicad/libs/slimcdk` submodule. On the board, its 3D
+model path is set to `${ESPRESSIF_3DMODELS}/ESP32-C6-WROOM-1.STEP`.
+
+The antenna sits over a notch in the board edge, so there is no board material beneath it. The
+enclosure keeps at least 12 mm of air between the antenna and its walls, and 15 mm to the panel.
+
+## Status LEDs
+
+All four sit in the board domain, at about 1 mA each, and must be visible through the enclosure.
+
+| LED | Driven by | Meaning |
+|---|---|---|
+| Power | 3.3 V rail | Board is powered |
+| Status | Firmware | Device state, through ESPHome's status LED |
+| MasterBus | Firmware | MasterBus link is up |
+| Growatt | Firmware | Inverter link is up |
+
+The bus LEDs show link state rather than blink per frame. MasterBus alone carries about 190 frames
+a second, so a per-frame LED would look constantly lit and add work to the firmware.
+
+## Contactor LED sensors
+
+MasterBus can command the battery contactors but does not report their state. Today the blocks'
+current is the only evidence. The six blocks share three contactors, one per pair, and each
+contactor module has an indicator LED, so the board has three sensor channels.
+
+- Each channel reads its LED optically: a phototransistor in a small printed, light-tight holder over
+  the LED. Nothing is wired into the module, and the light path provides the isolation.
+- The sensor must respond to visible light, so infrared-filtered types are out. Candidate:
+  TEMT6000X01, peak sensitivity 570 nm, range 440 to 800 nm, 6 V maximum. It is a 1206 part on the
+  wire end, so it needs a small carrier board. Collector to 3.3 V, emitter to the signal, and the
+  channel's pull-down footprint as load.
+- Each channel brings 3.3 V, signal and ground to a pluggable connector reachable from outside the
+  enclosure. The 3.3 V feed passes through 100 ohm, so a shorted sensor cable cannot pull down the
+  board's rail.
+- The signals use ADC pins, so firmware can set a threshold against ambient light and filter a
+  blinking LED.
+- What the LED shows must be confirmed. It may follow the command rather than the contacts. Compare
+  it with the blocks' current when the contactors operate anyway, and do not cycle them for a test.
+- If the LED cannot be reached optically, an optocoupler fitted at the module can drive the same
+  channel. An electrical tap needs its current limit at the tap.
+
+## IO channels
+
+The three sensor channels and three spare channels are built the same way. The spare channels, GPIO0,
+1 and 10, go with 3.3 V and ground to a header inside the enclosure. They can be digital inputs or
+outputs, and GPIO0 and 1 can also be analog inputs.
+
+- Each signal has a series resistor and an ESD clamp.
+- Each signal has one 0805 pull-up footprint to 3.3 V and one 0805 pull-down footprint to ground, on
+  the connector side of the series resistor. They are marked do-not-populate, stay out of the JLCPCB
+  BOM and placement files, and are soldered by hand as needed. A sensor's value is chosen from its
+  LED's brightness. Fitting both makes a divider for an analog input. Silkscreen names each
+  footprint's signal and direction.
+- These pins are referenced to MasterBus 0 V and are not isolated. Anything from another ground
+  domain goes through an isolator.
+- Pins are undriven during reset and boot, so an attached output stage needs a pull resistor that
+  sets its safe state.
+- External loads on the 3.3 V pin stay within about 20 mA, because MasterBus power is limited.
+
+## Power
+
+- MasterBus +12 V and the output of an isolated 5 V to 5 V converter fed from USB VBUS are diode-ORed
+  into one input rail ahead of a single 3.3 V buck.
+- Neither source may feed the other. MasterBus normally carries the load when present. Near 6 V, the
+  unregulated converter may share it.
+- The USB converter must carry the board when MasterBus power is missing, WiFi peaks included. A
+  1 W module is too small, so the board uses B0505S-2WR3, 2 W. Its datasheet asks for 10 % minimum
+  load. A 1206 load footprint is provided but left unpopulated, because a fitted load would draw
+  from the Pi all the time. Measure the unloaded output on the first boards.
+- A P-channel soft start after the OR diodes limits inrush into the bulk capacitor from both sources.
+  Keep the draw within what the Pi's USB port can supply.
+- Buck: AP63203WU, 3.8 to 32 V input. Its datasheet recommends 3.9 uH. The schematic uses 4.7 uH
+  because no 3.9 uH part was found in stock. Confirm this on the first boards.
+- MasterBus input protection: 0.35 A resettable fuse and SMAJ24A.
+- Budget against the 200 mA limit. WiFi peaks of about 350 mA at 3.3 V come to roughly 225 mA from a
+  6 V bus before the isolated supply is counted, so input bulk capacitance is required and inrush
+  has to be limited.
+- A brownout reboots the bridge and interrupts battery data to the inverter. Avoid it by design.
+
+## Isolation domains
+
+| Domain | Contains |
+|---|---|
+| Board | ESP32-C6, MasterBus transceiver, buck, MasterBus 0 V |
+| Growatt | Bus side of the isolated transceiver and its isolated supply |
+| USB | USB-C connector, ESD protection, fuse, USB-UART bridge, USB side of the digital isolator and of the 5 V converter |
+The Growatt port uses an ISO7721 digital isolator and a TCAN3413 on an isolated 3.3 V rail, made by a
+B0305S-1WR3 and an SPX3819 LDO. This replaces ISO1044, which would need a regulated isolated 5 V. A
+fitted 470 ohm resistor gives the module part of its 10 % minimum load.
+
+## Protection against swapped cables
+
+All ports are the same connector, so each cable will eventually land in the wrong one.
+
+- A MasterBus cable in the Growatt port puts +12 V on both pins 4 and 5. The isolated side floats, so
+  no current path exists.
+- A Growatt cable in a MasterBus port joins the inverter's CAN pair through the two +12 V pins. The
+  OR diode keeps the board's rail off it. The inverter link stops until the cable is moved.
+- Label all ports on the silkscreen and on the enclosure.
+
+Separately, +12 V sits two pins from the MasterBus CAN pair, so a damaged plug or cable can short
+them. The MasterBus transceiver should tolerate at least 20 V on its bus pins. TCAN33x (+/-14 V) does
+not, and neither does SN65HVD230 (16 V absolute maximum), the part in the hand-built box.
+
+Candidate: TCAN3413DR. It runs from 3.3 V alone and its bus pins are rated to +/-58 V. Tie VIO to
+3.3 V and STB to ground: STB has an internal pull-up, and left open it holds the part in standby.
+
+TJA1051T/3 has the same bus rating and accepts 3.3 V logic, but its VCC needs 4.5 to 5.5 V. The board
+has no 5 V rail, and on USB power its input rail is already below 5 V.
+
+## Connectors
+
+- RJ45 without magnetics. An integrated Ethernet transformer blocks both CAN and DC power.
+- The three RJ45 connectors and the USB-C connector sit on the same board edge.
+- The ESP32-C6 antenna goes at another edge, away from those connectors.
+- The optional GPIO connectors go wherever suits the layout.
+
+## Board
+
+- 100 x 72 mm, four layers: signals on F.Cu and B.Cu, ground planes on In1.Cu, 3.3 V planes on In2.Cu.
+- All parts sit on the top side. Connector edge: USB-C, two MasterBus RJ45, Growatt RJ45.
+- Each isolation domain has its own planes. A 1.5 mm copper-free strip separates them, crossed only by
+  the isolators and isolated converters.
+- The smallest copper gap across a barrier is 0.74 mm, between the pins of B0305S-1WR3. The barriers
+  are functional isolation for these low-voltage circuits, not safety isolation.
+- A notch in the top edge, 46 x 6 mm from x = 8 to 54 mm, leaves the ESP32-C6 antenna free.
+- F.Cu and B.Cu have ground pours in the board domain, tied to the ground plane with stitching vias.
+- USB-C and RJ45 3D models are in `kicad/libs/3dmodels/`, with their origin in `SOURCES.md` there.
+- Four 3.2 mm holes at (4, 4), (96, 4), (3.7, 68.3) and (96.3, 68.3) mm from the top left corner.
+
+## Enclosure
+
+- `enclosure/build_enclosure.py` generates the FreeCAD model, STEP files and print-oriented STL files.
+- Outer size 106 x 92.4 x 33.4 mm without the ears. A bay above the board gives the antenna its
+  clearance. The connector edge points down on the wall.
+- Made for screwing to a wooden panel: four ears, two on each side, for 4 mm countersunk wood screws.
+  The holes are 119 mm apart across and 50 mm apart in height.
+- Mount it on wood or another non-metallic surface, and keep metal away from the bay.
+- Four M3 x 25 mm screws pass through the lid and board into 2.5 mm pilot holes in the base.
+- The lid has light tubes for the four LEDs, side vents and openings for all external connectors.
+- Print the base with its back on the bed and the lid with its top on the bed.
+- `enclosure/board_envelope.json` holds component envelopes taken from the board. Heights of parts
+  without a checked 3D model are estimates.
+- `enclosure/render_images.py` makes the images in `docs/images/` from a GLB export of the board and
+  the STL files.
+
+## Manufacturing
+
+- JLCPCB fabricates and assembles.
+- Every symbol carries `Manufacturer` and `MPN`. `LCSC Part #` is filled in only when the part is in
+  JLCPCB's library.
+- Sourcing order: JLCPCB's stock, then Global Sourcing, then consignment as a last resort.
+- Global Sourcing parts cannot be cancelled once paid and must reach JLCPCB's warehouse before
+  assembly, so they are ordered after the schematic is frozen.
+- Design rules are in `kicad/mb-growatt-bridge.kicad_dru`. They are deliberately conservative, so that most
+  manufacturers can build the board: 0.2 mm tracks and clearance, 0.3/0.6 mm vias, 0.5 mm to the board edge.
+
+## Open
+
+1. Whether each contactor module's LED can be reached from outside, and what it shows: steady or
+   blinking, command or contact state.
+2. Current actually available from MasterBus at this installation.
+3. JLCPCB availability of AP63203WU-7, which LCSC showed with no stock on 2026-11-18.
+4. Review of the machine-routed layout before ordering, especially the buck and the USB pair.
+5. Fit check of the printed enclosure against real connectors, above all the RJ45, USB-C and sensor
+   connector openings.

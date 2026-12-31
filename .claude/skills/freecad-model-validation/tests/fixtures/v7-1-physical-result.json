@@ -1,0 +1,15 @@
+{
+  "revision": "v7.1",
+  "material": "PETG",
+  "evidence_level": "physical prototype",
+  "conclusion": "not_retained",
+  "observations": [
+    "U-frame has insufficient lateral and torsional stiffness",
+    "frame is not located against Base",
+    "lip engagement can disengage during assembly",
+    "disengaged frame moves freely in the space below PCB",
+    "one spring approaches soldered pins and wires"
+  ],
+  "supersedes": "pcb_retainer_constraint_report.json candidate conclusion",
+  "recommended_action": "Do not print v7 or v7.1; replace the floating frame architecture."
+}

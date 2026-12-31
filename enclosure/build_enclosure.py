@@ -1,0 +1,266 @@
+"""Build the enclosure for the bridge board. It is screwed to a wooden panel.
+
+Run with FreeCAD's command line interpreter:
+
+    freecadcmd enclosure/build_enclosure.py
+
+Model axes: X along the board's long edge, Y up the wall, Z out of the wall. The board's connector
+edge points down. All dimensions are millimetres.
+
+The antenna sits at the top edge, in a notch in the board. The enclosure keeps about 15 mm of air
+around it: a bay above the board, and depth in front of and behind it. The wall screws sit at the
+sides, away from it.
+"""
+import json
+import math
+import os
+
+import FreeCAD as App
+import Mesh
+import MeshPart
+import Part
+
+HERE = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.path.expanduser(
+    "~/Projects/mb-growatt-bridge-hw/enclosure")
+V = App.Vector
+
+# Board
+BOARD_W, BOARD_H, BOARD_T = 100.0, 72.0, 1.6
+HOLES = [(4.0, 4.0), (96.0, 4.0), (3.7, 68.3), (96.3, 68.3)]  # board coordinates, v measured from the top
+NOTCH = (8.0, 54.0, 6.0)  # antenna notch in the top edge: from u, to u, depth
+ANTENNA = (21.0, 39.0, 0.1, 6.1)  # u0, u1, v0, v1 on the module
+LEDS = [("PWR", 44.0, 13.0), ("STAT", 48.0, 13.0), ("MB", 52.0, 13.0), ("GW", 56.0, 13.0)]
+
+RJ45_X = (35.0, 56.0, 84.0)  # MasterBus, MasterBus, Growatt
+USB_X, USB_HALF = 13.5, 6.8
+
+# Enclosure
+CLEARANCE = 0.6
+WALL = 2.4
+FLOOR = 3.0
+STANDOFF = 10.4  # puts the antenna 15 mm in front of the panel
+TOP = 2.4
+HEADROOM = 16.0  # board top to the inside of the lid: 15 mm in front of the antenna
+BAY_H = 15.0  # air above the board, over the antenna
+BAY_RIGHT = 53.4  # outer face; the sensor plug starts at 53.7
+TONGUE = 1.2
+TONGUE_H = 1.5
+FIT = 0.15
+CORNER = 3.0
+
+# Fasteners
+LID_SCREW_CLEAR = 3.4
+LID_SCREW_HEAD = 5.8
+LID_SCREW_SEAT = 4.0
+PILOT = 2.5
+WALL_SCREW = 4.5
+WALL_HEAD = 9.0
+EAR_T = 4.0
+EAR_R = 7.0
+WALL_POINTS = [(-9.5, 60.0), (109.5, 60.0), (-9.5, 10.0), (109.5, 10.0)]
+
+Z_PCB_BOTTOM = FLOOR + STANDOFF
+Z_PCB_TOP = Z_PCB_BOTTOM + BOARD_T
+Z_SPLIT = Z_PCB_TOP - TONGUE_H
+Z_INNER_TOP = Z_PCB_TOP + HEADROOM
+Z_TOP = Z_INNER_TOP + TOP
+X0, Y0 = -(CLEARANCE + WALL), -(CLEARANCE + WALL)
+X1, Y1 = BOARD_W + CLEARANCE + WALL, BOARD_H + CLEARANCE + WALL
+Y_BAY = BOARD_H + BAY_H + WALL
+
+
+def board_xy(u, v):
+    return u, BOARD_H - v
+
+
+def block(x0, y0, z0, x1, y1, z1):
+    return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
+
+
+def cylinder(x, y, z0, z1, d):
+    return Part.makeCylinder(d / 2, z1 - z0, V(x, y, z0))
+
+
+def rounded(inset, z0, z1):
+    """The outline with the antenna bay, moved inwards by inset. The inner corner stays sharp."""
+    right, step, bay = X1 - inset, Y1 - inset, BAY_RIGHT - inset
+    left, low, high = X0 + inset, Y0 + inset, Y_BAY - inset
+    points = [(left, low), (right, low), (right, step), (bay, step), (bay, high), (left, high)]
+    wire = Part.makePolygon([V(x, y, z0) for x, y in points + points[:1]])
+    shape = Part.Face(wire).extrude(V(0, 0, z1 - z0))
+    edges = []
+    for e in shape.Edges:
+        p, q = e.Vertexes[0].Point, e.Vertexes[1].Point
+        upright = abs(p.z - q.z) > 1e-6
+        if upright and not (abs(p.x - bay) < 1e-6 and abs(p.y - step) < 1e-6):
+            edges.append(e)
+    return shape.makeFillet(max(0.4, CORNER - inset), edges)
+
+
+def union(shapes):
+    result = shapes[0]
+    for s in shapes[1:]:
+        result = result.fuse(s)
+    return result.removeSplitter()
+
+
+def cut_all(shape, tools):
+    for tool in tools:
+        shape = shape.cut(tool)
+    return shape.removeSplitter()
+
+
+def text_solid(text, x, y, z, size, depth):
+    font = "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf"
+    glyphs = Part.makeWireString(text, os.path.dirname(font) + "/", os.path.basename(font), size, 0.0)
+    faces = []
+    for wires in glyphs:
+        if wires:
+            faces.append(Part.makeFace(wires, "Part::FaceMakerBullseye"))
+    compound = Part.makeCompound(faces)
+    box = compound.BoundBox
+    compound.translate(V(x - box.Center.x, y - box.Center.y, z))
+    return compound.extrude(V(0, 0, depth))
+
+
+def ear(x, y):
+    towards = X0 + 1.0 if x < 0 else X1 - 1.0
+    tab = block(min(x, towards), y - EAR_R, 0, max(x, towards), y + EAR_R, EAR_T)
+    return tab.fuse(cylinder(x, y, 0, EAR_T, EAR_R * 2)).removeSplitter()
+
+
+def ear_hole(x, y):
+    shaft = cylinder(x, y, -1, EAR_T + 1, WALL_SCREW)
+    sink_h = (WALL_HEAD - WALL_SCREW) / 2
+    sink = Part.makeCone(WALL_SCREW / 2, WALL_HEAD / 2, sink_h, V(x, y, EAR_T - sink_h))
+    return shaft.fuse(sink)
+
+
+def build_base():
+    shell = rounded(0, 0, Z_SPLIT).fuse(rounded(TONGUE, Z_SPLIT, Z_PCB_TOP)).removeSplitter()
+    cavity = rounded(WALL, FLOOR, Z_PCB_TOP + 1)
+    base = shell.cut(cavity)
+    posts = [cylinder(*board_xy(u, v), FLOOR - 0.2, Z_PCB_BOTTOM, 6.4) for u, v in HOLES]
+    ears = [ear(x, y) for x, y in WALL_POINTS]
+    base = union([base] + posts + ears)
+    tools = [cylinder(*board_xy(u, v), 1.0, Z_PCB_BOTTOM + 1, PILOT) for u, v in HOLES]
+    tools += [ear_hole(x, y) for x, y in WALL_POINTS]
+    # The USB-C plug's housing reaches below the board's top face, so the rim is lowered there.
+    tools.append(block(USB_X - USB_HALF, Y0 - 1, Z_PCB_TOP - 2.2, USB_X + USB_HALF, -CLEARANCE + 0.3, Z_PCB_TOP + 2))
+    return cut_all(base, tools)
+
+
+def build_lid():
+    shell = rounded(0, Z_SPLIT, Z_TOP)
+    lid = shell.cut(rounded(TONGUE - FIT, Z_SPLIT - 1, Z_PCB_TOP + 0.2)).cut(rounded(WALL, Z_PCB_TOP, Z_INNER_TOP))
+
+    adds = []
+    for u, v in HOLES:
+        x, y = board_xy(u, v)
+        adds.append(cylinder(x, y, Z_PCB_TOP, Z_PCB_TOP + 3.0, 6.4))
+        adds.append(cylinder(x, y, Z_PCB_TOP + 3.0, Z_INNER_TOP + 0.5, 7.6))
+    for _, u, v in LEDS:
+        x, y = board_xy(u, v)
+        adds.append(cylinder(x, y, Z_PCB_TOP + 1.6, Z_INNER_TOP + 0.5, 3.7))
+    lid = union([lid] + adds)
+
+    tools = []
+    for u, v in HOLES:
+        x, y = board_xy(u, v)
+        tools.append(cylinder(x, y, Z_PCB_TOP - 1, Z_TOP + 1, LID_SCREW_CLEAR))
+        tools.append(cylinder(x, y, Z_TOP - LID_SCREW_SEAT, Z_TOP + 1, LID_SCREW_HEAD))
+    for _, u, v in LEDS:
+        x, y = board_xy(u, v)
+        tools.append(cylinder(x, y, Z_PCB_TOP, Z_INNER_TOP + 0.01, 2.5))
+        tools.append(cylinder(x, y, Z_INNER_TOP - 0.01, Z_TOP + 1, 1.8))
+
+    low = Z_SPLIT - 1
+    openings = [(x, 8.6, Z_PCB_TOP + 13.6) for x in RJ45_X] + [(USB_X, USB_HALF, Z_PCB_TOP + 5.6)]
+    for x_mid, half, z_top in openings:
+        tools.append(block(x_mid - half, Y0 - 1, low, x_mid + half, -CLEARANCE + 0.3, z_top))
+    tools.append(block(53.7, BOARD_H + CLEARANCE - 0.3, low, 90.3, Y1 + 1, Z_PCB_TOP + 12.0))
+    for y in range(20, 53, 8):
+        for x0, x1 in ((X0 - 1, -CLEARANCE + 0.3), (BOARD_W + CLEARANCE - 0.3, X1 + 1)):
+            tools.append(block(x0, y, Z_PCB_TOP + 4.0, x1, y + 1.6, Z_PCB_TOP + 12.0))
+
+    label_z = Z_TOP - 0.6
+    for text, x, y, size in (("USB", USB_X, 5.0, 3.5), ("MASTERBUS", 45.5, 5.0, 3.5), ("GROWATT", 80.0, 5.0, 3.4),
+                             ("SENSORS", 72.0, 67.0, 3.5)):
+        tools.append(text_solid(text, x, y, label_z, size, 1.0))
+    tools.append(block(26.5, 0.6, label_z, 64.5, 1.6, Z_TOP + 1))  # one line under both MasterBus ports
+    for text, u, v in LEDS:
+        x, y = board_xy(u, v)
+        below = y - 4.0 if text in ("PWR", "MB") else y + 4.0
+        tools.append(text_solid(text, x, below, label_z, 2.2, 1.0))
+    return cut_all(lid, tools)
+
+
+def envelopes():
+    data = json.load(open(os.path.join(HERE, "board_envelope.json")))
+    out = {}
+    for ref, (u0, v0, u1, v1, height) in data.items():
+        out[ref] = block(u0, BOARD_H - v1, Z_PCB_TOP, u1, BOARD_H - v0, Z_PCB_TOP + height)
+    return out
+
+
+def export_mesh(shape, path):
+    mesh = MeshPart.meshFromShape(Shape=shape, LinearDeflection=0.1, AngularDeflection=math.radians(20), Relative=False)
+    mesh.write(path)
+    return mesh
+
+
+def main():
+    base, lid = build_base(), build_lid()
+    pcb = block(0, 0, Z_PCB_BOTTOM, BOARD_W, BOARD_H, Z_PCB_TOP)
+    for u, v in HOLES:
+        pcb = pcb.cut(cylinder(*board_xy(u, v), Z_PCB_BOTTOM - 1, Z_PCB_TOP + 1, 3.2))
+    pcb = pcb.cut(block(NOTCH[0], BOARD_H - NOTCH[2], Z_PCB_BOTTOM - 1, NOTCH[1], BOARD_H + 1, Z_PCB_TOP + 1))
+    parts = envelopes()
+
+    report = {"base_valid": base.isValid(), "lid_valid": lid.isValid(), "base_solids": len(base.Solids),
+              "lid_solids": len(lid.Solids), "base_cm3": round(base.Volume / 1000, 1), "lid_cm3": round(lid.Volume / 1000, 1),
+              "outer_mm": [round(X1 - X0, 1), round(Y_BAY - Y0, 1), round(Z_TOP, 1)],
+              "wall_points_mm": WALL_POINTS, "base_lid_overlap_mm3": round(base.common(lid).Volume, 3),
+              "pcb_base_overlap_mm3": round(pcb.common(base).Volume, 3), "pcb_lid_overlap_mm3": round(pcb.common(lid).Volume, 3)}
+    u0, u1, v0, v1 = ANTENNA
+    antenna = block(u0, BOARD_H - v1, Z_PCB_TOP, u1, BOARD_H - v0, Z_PCB_TOP + 0.8)
+    report["antenna_clearance_mm"] = {
+        "above": round(Y_BAY - WALL - antenna.BoundBox.YMax, 1),
+        "right_wall_of_bay": round(BAY_RIGHT - WALL - antenna.BoundBox.XMax, 1),
+        "in_front": round(Z_INNER_TOP - antenna.BoundBox.ZMax, 1),
+        "nearest_light_tube": round(antenna.distToShape(lid)[0], 1),
+        "panel": round(antenna.BoundBox.ZMin, 1),
+        "nearest_wall_screw": round(min(antenna.distToShape(cylinder(x, y, 0, EAR_T, WALL_HEAD))[0] for x, y in WALL_POINTS), 1),
+        "nearest_lid_screw": round(min(antenna.distToShape(cylinder(*board_xy(u, v), 0, Z_TOP, 3.0))[0] for u, v in HOLES), 1)}
+    hits = {}
+    connector_refs = {"J1", "J2", "J4", "J5", "J6"}
+    for ref, solid in parts.items():
+        for name, body in (("base", base), ("lid", lid)):
+            volume = solid.common(body).Volume
+            if volume > 0.001:
+                hits[f"{ref}/{name}"] = round(volume, 2)
+    report["part_overlaps_mm3"] = hits
+    report["connectors_checked"] = sorted(connector_refs & set(parts))
+
+    doc = App.newDocument("mb_growatt_enclosure")
+    for name, shape in (("Base", base), ("Lid", lid), ("BoardPreview", pcb)):
+        doc.addObject("Part::Feature", name).Shape = shape
+    doc.addObject("Part::Feature", "ComponentEnvelopes").Shape = Part.makeCompound(list(parts.values()))
+    doc.recompute()
+    doc.saveAs(os.path.join(HERE, "mb-growatt-bridge-enclosure.FCStd"))
+    base.exportStep(os.path.join(HERE, "base.step"))
+    lid.exportStep(os.path.join(HERE, "lid.step"))
+    meshes = {}
+    meshes["base"] = export_mesh(base, os.path.join(HERE, "base.stl"))
+    printed_lid = lid.copy()
+    printed_lid.rotate(V(0, 0, 0), V(1, 0, 0), 180)
+    printed_lid.translate(V(0, 0, -printed_lid.BoundBox.ZMin))
+    meshes["lid"] = export_mesh(printed_lid, os.path.join(HERE, "lid.stl"))
+    for name, mesh in meshes.items():
+        report[f"{name}_mesh"] = dict(facets=mesh.CountFacets, solid=mesh.isSolid(), non_manifold=mesh.hasNonManifolds(),
+                                      self_intersections=mesh.hasSelfIntersections())
+    with open(os.path.join(HERE, "enclosure_report.json"), "w") as stream:
+        json.dump(report, stream, indent=1)
+
+
+main()

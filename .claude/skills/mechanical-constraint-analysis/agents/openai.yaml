@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanical Constraint Analysis"
+  short_description: "Analyze contacts and remaining rigid-body motion"
+  default_prompt: "Use $mechanical-constraint-analysis to audit contacts, six rigid-body degrees of freedom, and retention claims."
