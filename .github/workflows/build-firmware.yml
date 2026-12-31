@@ -16,7 +16,9 @@ permissions:
 
 jobs:
   esphome:
-    runs-on: ubuntu-latest
+    # Our own runner is a privileged container on a home network. Once the repository is public, or when
+    # Dependabot proposes a change, the code may be a stranger's, so GitHub's runner takes the job.
+    runs-on: ${{ (github.event.repository.visibility == 'public' || github.event.pull_request.user.login == 'dependabot[bot]') && 'ubuntu-latest' || fromJSON('["self-hosted", "growatt"]') }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7

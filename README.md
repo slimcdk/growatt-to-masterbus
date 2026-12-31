@@ -114,6 +114,10 @@ DRC reports two known `lib_footprint_mismatch` warnings, for U1 and J4.
 | Build firmware | when `esphome/` changes, and monthly | Compiles the ESPHome configuration with placeholder secrets |
 | Production files | on a tag such as `rev-a`, or by hand | Makes Gerbers, parts list, placement file, schematic, assembly guide and STEP file. A tag also publishes them as a release, with the enclosure's STL files |
 
+While the repository is private, the jobs run on a self-hosted runner with the label `growatt`. If it
+becomes public, they move to GitHub's runners by themselves, and the self-hosted runner should be removed
+from the repository.
+
 The parts list and placement file are in JLCPCB's format and hold only the SMD parts. Check the part
 rotations in JLCPCB's preview before you order.
 
