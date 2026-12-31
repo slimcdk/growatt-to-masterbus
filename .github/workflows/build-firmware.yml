@@ -33,7 +33,7 @@ jobs:
           ota_password: "placeholder"
           EOF
 
-      - uses: esphome/build-action@v8
+      - uses: esphome/build-action@v8.2.0
         with:
           yaml-file: esphome/growatt-to-masterbus.yaml
           version: latest
