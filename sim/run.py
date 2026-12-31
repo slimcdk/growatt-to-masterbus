@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 NGSPICE = os.environ.get("NGSPICE") or shutil.which("ngspice") or "ngspice"
 
 USB = dict(vsrc=5.6, rsrc=1.75, rfuse=0.01, lsrc="10n", trise="2m")
-FIX = dict(cgs="4.7u")
+NO_C28 = dict(c28="1p")
 
 # deck -> list of (label, parameter overrides)
 SCENARIOS = {
@@ -27,18 +27,27 @@ SCENARIOS = {
         ("MasterBus 12 V, cable plugged in", {}),
         ("MasterBus 6 V, cable plugged in", dict(vsrc=6)),
         ("MasterBus 20 V, cable plugged in", dict(vsrc=20)),
+        ("MasterBus 20 V, threshold -0.5 V", dict(vsrc=20, vto=-0.5)),
+        ("MasterBus 20 V, threshold -0.5 V, C28 at -20 %", dict(vsrc=20, vto=-0.5, c28="3.76u")),
+        ("MasterBus 6 V, threshold -1.3 V", dict(vsrc=6, vto=-1.3)),
         ("MasterBus 12 V rising over 50 ms", dict(trise="50m")),
         ("MasterBus 12 V behind 5 ohm", dict(rsrc=5)),
         ("MasterBus 6 V behind 2 ohm", dict(vsrc=6, rsrc=2)),
         ("MasterBus 6 V behind 5 ohm", dict(vsrc=6, rsrc=5)),
         ("USB converter, 5.6 V open, 1.75 ohm", USB),
+        ("USB converter, threshold -1.3 V", dict(USB, vto=-1.3)),
         ("USB converter from a 4.75 V port", dict(USB, vsrc=5.3)),
-        ("fix: 12 V plugged in", FIX),
-        ("fix: 20 V plugged in", dict(FIX, vsrc=20)),
-        ("fix: 20 V, threshold -0.5 V", dict(FIX, vsrc=20, vto=-0.5)),
-        ("fix: 6 V, threshold -1.3 V", dict(FIX, vsrc=6, vto=-1.3)),
-        ("fix: USB converter", dict(FIX, **USB)),
-        ("fix: USB converter, threshold -1.3 V", dict(FIX, vto=-1.3, **USB)),
+        ("without C28: 12 V plugged in", NO_C28),
+        ("without C28: 20 V plugged in", dict(NO_C28, vsrc=20)),
+        ("without C28: USB converter", dict(NO_C28, **USB)),
+    ],
+    "power_replug": [
+        ("12 V, plugged in again after 20 ms", dict(tgap="20m")),
+        ("12 V, plugged in again after 100 ms", dict(tgap="100m")),
+        ("12 V, plugged in again after 300 ms", dict(tgap="300m")),
+        ("12 V, plugged in again after 1 s", dict(tgap=1)),
+        ("20 V, plugged in again after 100 ms", dict(tgap="100m", vsrc=20)),
+        ("20 V, plugged in again after 1 s", dict(tgap=1, vsrc=20)),
     ],
     "auto_program": [
         ("esptool reset, gain 200", {}),
@@ -48,9 +57,11 @@ SCENARIOS = {
         ("port opened, RTS 1 us before DTR", dict(mode=1, skew="1u")),
         ("port opened, RTS 10 us before DTR", dict(mode=1, skew="10u")),
         ("port opened, RTS 100 us before DTR", dict(mode=1, skew="100u")),
+        ("port opened, RTS 300 us before DTR", dict(mode=1, skew="300u")),
+        ("port opened, RTS 500 us before DTR", dict(mode=1, skew="500u")),
         ("port opened, RTS 1 ms before DTR", dict(mode=1, skew="1m")),
-        ("fix: esptool reset, 470 ohm in the collector, gain 300", dict(rc2=470, bf=300, rout=25)),
-        ("fix: esptool reset, 470 ohm in the collector, gain 100", dict(rc2=470, bf=100, rout=200)),
+        ("without R43: esptool reset, gain 200", dict(r43="1m")),
+        ("without R43: esptool reset, gain 300, strong isolator output", dict(r43="1m", bf=300, rout=25)),
     ],
     "can_levels": [
         (f"{n} terminator(s), {kind} driver", dict(rload=round(120 / n, 1), rdrv=r))
@@ -78,12 +89,11 @@ SCENARIOS = {
 def run(deck, overrides):
     """Run one deck with parameter overrides and return its measurements."""
     with tempfile.TemporaryDirectory() as tmp:
-        for src in HERE.glob("*.cir"):
-            shutil.copy(src, tmp)
-        shutil.copy(HERE / "models.lib", tmp)
+        for src in HERE.iterdir():
+            if src.suffix in (".cir", ".inc", ".lib"):
+                shutil.copy(src, tmp)
         left = dict(overrides)
-        for name in (f"{deck}.cir", "models.lib"):
-            path = Path(tmp) / name
+        for path in [Path(tmp) / f"{deck}.cir", *sorted(Path(tmp).glob("*.inc")), Path(tmp) / "models.lib"]:
             text = path.read_text()
             for key in list(left):
                 text, hits = re.subn(

@@ -8,7 +8,7 @@
 .param ileak=0
 .include models.lib
 V33   v33 0 3.3
-R26   v33 feed 100
+R26   v33 feed 150
 Bpt   feed sig I = {iph} * tanh(max(v(feed)-v(sig), 0) / 0.15)
 Rpd   sig 0 {rpd}
 Da    sig mid DESD

@@ -5,7 +5,7 @@
 
 .param rout=60        $ output resistance of an isolator channel
 .param c3=1u
-.param rc2=1m         $ resistor in Q2's collector, not on the board in revision A
+.param r43=470        $ in Q2's collector, limits the current when C3 is discharged. 1m for a board without it
 .param mode=0         $ 0: esptool reset sequence, 1: both lines fall, RTS first by skew
 .param skew=1u
 .include models.lib
@@ -27,7 +27,7 @@ Bie   ie2 0 V = -1000 * i(Vie2)
 
 R34   dtr b2 10k
 R35   rts b3 10k
-Rc2   en c2 {rc2}
+R43   en c2 {r43}
 Q2    c2 b2 e2 Q3904
 Q3    boot b3 e3 Q3904
 

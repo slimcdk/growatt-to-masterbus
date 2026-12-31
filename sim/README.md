@@ -15,10 +15,13 @@ sim/run.py power_input     # one deck
 | Deck | Covers | Not covered |
 |---|---|---|
 | `power_input.cir` | Plug-in current, P-channel soft start, bulk capacitor, rail voltage in WiFi bursts on MasterBus and on USB | The buck is a constant-power load with its undervoltage lockout, not a switching model |
+| `power_replug.cir` | The same input when the cable is pulled out and plugged in again after a pause | C28 loses capacitance under bias, which the model leaves out. The real part recovers somewhat faster |
 | `auto_program.cir` | esptool's reset sequence through Q2 and Q3, EN and GPIO9 timing, the current into the isolator, and what happens when DTR and RTS change at different times | The isolator's propagation delay, 11 ns, is left out |
 | `can_levels.cir` | Dominant bus voltage with one to four terminators | Reflections and edge rates |
 | `sense_channel.cir` | Sensor voltage against photocurrent for a choice of pull-down | The phototransistor's spectral response to a given LED |
 | `usb_hotplug.cir` | Overshoot on `USB_5V` when the cable is plugged in | The converter's own input capacitor, which lowers the peak |
+
+`power_stage.inc` is the input circuit that the two power decks share.
 
 `run.py` also prints the buck's inductor ripple and peak current. Those are calculated from the
 datasheet's equations.
@@ -34,7 +37,8 @@ treat it as a prediction to confirm on the first boards.
 
 Each deck declares its parameters as `.param name=value` lines. A scenario in `run.py` is a label and
 the parameters it overrides. The script copies the decks to a temporary folder, rewrites those lines
-and reads back every `name = value` line that ngspice prints.
+and reads back every `name = value` line that ngspice prints. The scenarios named "without C28" and
+"without R43" show the board before those two parts were added.
 
 ## Not simulated
 

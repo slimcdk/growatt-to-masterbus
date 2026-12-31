@@ -8267,7 +8267,7 @@
 	)
 	(text "L1 is 4.7 uH: 3.9 uH from the datasheet table was not found in stock."
 		(exclude_from_sim yes)
-		(at 15.24 327.66 0)
+		(at 15.24 325.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8368,7 +8368,7 @@
 		)
 		(uuid "6d94e640-397b-5ef8-960d-6cee955fd1c7")
 	)
-	(text "Q1 ramps the input slowly, so charging C-bulk stays within the MasterBus current limit."
+	(text "Q1 ramps the input slowly, so charging C-bulk stays within the MasterBus current limit.\nC28 holds Q1 off while a cable is plugged in. C6 then sets the slope."
 		(exclude_from_sim yes)
 		(at 15.24 330.2 0)
 		(effects
@@ -9554,7 +9554,7 @@
 	)
 	(wire
 		(pts
-			(xy 505.46 182.88) (xy 508 182.88)
+			(xy 502.92 182.88) (xy 505.46 182.88)
 		)
 		(stroke
 			(width 0)
@@ -9594,7 +9594,7 @@
 	)
 	(wire
 		(pts
-			(xy 55.88 274.32) (xy 66.04 274.32)
+			(xy 55.88 274.32) (xy 60.96 274.32)
 		)
 		(stroke
 			(width 0)
@@ -12993,7 +12993,7 @@
 		(uuid "d1e9fc3c-f26a-523f-bf43-416a42d87b6d")
 	)
 	(label "ESP_EN"
-		(at 508 182.88 0)
+		(at 518.16 182.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -21686,7 +21686,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "150"
 			(at 215.9 144.78 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21740,7 +21740,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1000T5E"
+		(property "MPN" "0603WAF1500T5E"
 			(at 215.9 142.24 90)
 			(hide yes)
 			(show_name no)
@@ -21751,7 +21751,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C22775"
+		(property "LCSC Part #" "C22808"
 			(at 215.9 142.24 90)
 			(hide yes)
 			(show_name no)
@@ -23424,7 +23424,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Bridged")
-		(at 500.38 182.88 0)
+		(at 510.54 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23434,7 +23434,7 @@
 		(dnp no)
 		(uuid "7e84e2a5-8184-5f35-967d-61284af1b9b1")
 		(property "Reference" "JP2"
-			(at 500.38 180.34 0)
+			(at 510.54 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23444,7 +23444,7 @@
 			)
 		)
 		(property "Value" "Auto-program"
-			(at 500.38 185.42 0)
+			(at 510.54 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23454,7 +23454,7 @@
 			)
 		)
 		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
-			(at 500.38 182.88 0)
+			(at 510.54 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23465,7 +23465,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 500.38 182.88 0)
+			(at 510.54 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23476,7 +23476,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 500.38 182.88 0)
+			(at 510.54 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25380,7 +25380,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 104.14 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -25424,7 +25424,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A106KAYNNNE"
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 104.14 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -25435,7 +25435,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C15850"
+		(property "LCSC Part #" "C13585"
 			(at 104.14 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -34061,7 +34061,7 @@
 		(dnp no)
 		(uuid "f729e464-e70a-5071-88b5-d18d3af6ecfa")
 		(property "Reference" "D14"
-			(at 63.5 269.24 90)
+			(at 66.04 262.89 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34072,7 +34072,7 @@
 			)
 		)
 		(property "Value" "MM3Z10VT1G"
-			(at 63.5 271.78 90)
+			(at 66.04 265.43 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -35702,6 +35702,274 @@
 			(project "mb-growatt-bridge"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR123")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 60.96 274.32) (xy 66.04 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2bcfaae4-f49e-44d6-bebf-9d32c4428583")
+	)
+	(junction
+		(at 60.96 274.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "860cc013-d84a-444d-900d-80a430f60d7f")
+	)
+	(wire
+		(pts
+			(xy 60.96 266.7) (xy 66.04 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "386e2b3e-8b4e-4357-af6c-216da61b569e")
+	)
+	(junction
+		(at 66.04 266.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dc170d0f-0fce-4236-94e1-557a7db4268e")
+	)
+	(wire
+		(pts
+			(xy 515.62 182.88) (xy 518.16 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e8dc21e-8fac-4ba7-bf99-39ff936ec5bc")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 60.96 270.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "66c1a577-72c0-4056-b6cb-676650e90259")
+		(property "Reference" "C28"
+			(at 58.42 269.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "4.7u"
+			(at 58.42 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 60.96 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60.96 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 60.96 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 60.96 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A475KO8NNNC"
+			(at 60.96 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C19666"
+			(at 60.96 270.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "661f33ae-a3ae-4ac0-a3ef-57282c07961b")
+		)
+		(pin "2"
+			(uuid "c9d2a7d6-d1b1-4575-9984-c19f0b59cb34")
+		)
+		(instances
+			(project "mb-growatt-bridge"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "C28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 499.11 182.88 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "626abc59-63f4-4d4d-a45d-082495574431")
+		(property "Reference" "R43"
+			(at 499.11 180.34 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "470"
+			(at 499.11 185.42 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 499.11 182.88 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 499.11 182.88 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 499.11 182.88 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 499.11 182.88 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4700T5E"
+			(at 499.11 182.88 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C23179"
+			(at 499.11 182.88 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba396a72-be61-4489-91be-c6ce311a20d7")
+		)
+		(pin "2"
+			(uuid "1c8c0b13-4949-408d-ade5-754487f2828f")
+		)
+		(instances
+			(project "mb-growatt-bridge"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "R43")
 					(unit 1)
 				)
 			)

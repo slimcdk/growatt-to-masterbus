@@ -1,6 +1,7 @@
 # Schematic review, revision A
 
-Reviewed on 2026-12-31 against commit `f16beae`. The board has not been ordered.
+Reviewed on 2026-12-31 against commit `f16beae`. The board has not been ordered. Findings 1 to 4 were
+changed on the board the same day, and the figures below are for the board after that change.
 
 The review covers the electrical connections, the pins and values around every IC against its
 datasheet, and what the ESPHome configuration can and cannot do with the hardware. `sim/` holds the
@@ -9,30 +10,31 @@ simulations behind the figures quoted here.
 ## Verdict
 
 Every IC, transistor and connector is wired to the right pins, and the firmware's pin assignment
-matches the board. One circuit does not do what it was designed for: the soft start does not limit
-the current when a cable is plugged in. Three smaller points are worth changing while the board is
-still unordered, and five things should be measured on the first boards.
+matches the board. One circuit did not do what it was designed for: the soft start did not limit
+the current when a cable was plugged in. That and three smaller points have been changed. Six things
+should be measured on the first boards.
 
 ## Findings
 
-### Change before ordering
+### Changed after the review
 
-| # | Where | Finding | Proposed change |
+| # | Where | Finding | Change made |
 |---|---|---|---|
-| 1 | Q1, C6, R27, R28 | The soft start does not work when a cable is plugged in. C6 sits between gate and drain, so at the voltage step it holds the gate at the empty bulk capacitor's level and Q1 turns fully on. Simulated: 6.2 A peak at 12 V and 11 A at 20 V, with the input rail at 5.6 V after 100 us. It only limits a supply that rises over tens of milliseconds, which is why the USB path, fed by a converter with its own ramp, stays at 0.3 A. On a weak MasterBus supply the plug-in pulls the bus down for the other devices. | Add 4.7 uF, 16 V, from gate to source, across R27. It holds Q1 off through the step, and C6 then sets the slope as intended. Simulated: 0.20 A at 12 V, 0.25 A at 20 V, 0.18 A on USB, across the threshold range of AO3401A. Start-up takes about 50 ms longer on 12 V and 120 to 190 ms on USB. |
-| 2 | Q2, C3, U6 | When esptool resets the ESP, Q2 discharges C3 (1 uF) into the isolator's RTS output. Simulated: 17 mA for 0.2 ms, 7 to 25 mA across transistor gain and output strength. ISO7741 allows 15 mA absolute maximum on an output and recommends 2 mA. | Put 470 ohm in series with Q2's collector, for example in place of solder jumper JP2. Simulated: 5 to 7 mA, and EN still reaches 0.2 to 0.3 V, below the 0.83 V reset level. |
-| 3 | R26 | 100 ohm in 0603 is rated 100 mW. A shorted sensor cable puts 109 mW in it for as long as the short lasts. | Use an 0805 or 1206 part, or 150 ohm. |
-| 4 | C8 | 10 uF, 25 V, X5R in 0805 on the input rail. The bus may reach 20 V and SMAJ24A clamps at up to 38.9 V. At 12 V the part keeps roughly a third of its capacitance, while the regulator's table asks for 10 uF. | 10 uF, 50 V, X7R in 1206. C7 (35 V) and C9 (50 V) are fine. |
+| 1 | Q1, C6, R27, R28 | The soft start did not work when a cable was plugged in. C6 sits between gate and drain, so at the voltage step it held the gate at the empty bulk capacitor's level and Q1 turned fully on. Simulated: 6.4 A peak at 12 V and 11 A at 20 V, with the input rail at 5.6 V after 100 us. It only limited a supply that rises over tens of milliseconds, such as the USB converter. On a weak MasterBus supply the plug-in pulls the bus down for the other devices. | C28, 4.7 uF, 16 V, from gate to source. It holds Q1 off through the step, and C6 then sets the slope. Simulated: 0.20 A at 12 V, 0.25 A at 20 V and 0.17 to 0.19 A on USB while the bulk capacitor charges, across the threshold range of AO3401A and with C28 at -20 %. A spike of 1.6 to 2.6 A remains for about a microsecond, which is C6 charging. Start-up takes about 50 ms on 12 V and 130 to 190 ms on USB. R28 moved on the board to make room. |
+| 2 | Q2, C3, U6 | When esptool resets the ESP, Q2 discharged C3 (1 uF) into the isolator's RTS output. Simulated: 17 mA for 0.2 ms, up to 25 mA with a strong output and a high-gain transistor. ISO7741 allows 15 mA absolute maximum on an output and recommends 2 mA. | R43, 470 ohm, between Q2's collector and JP2. Simulated: 5 to 7 mA, and EN still reaches 0.2 to 0.3 V, below the 0.83 V reset level. |
+| 3 | R26 | 100 ohm in 0603 is rated 100 mW. A shorted sensor cable put 109 mW in it for as long as the short lasted. | 150 ohm, which takes 73 mW in a short. The three sensors together draw well under 1 mA, so the drop is below 0.1 V. |
+| 4 | C8 | 10 uF, 25 V, X5R in 0805 on the input rail. The bus may reach 20 V and SMAJ24A clamps at up to 38.9 V. At 12 V the part kept roughly a third of its capacitance, while the regulator's table asks for 10 uF. | 10 uF, 50 V in 1206, CL31A106KBHNNNE. It is X5R, not X7R as first proposed: the X7R parts are extended parts at JLCPCB, and at this size and voltage the two keep about the same capacitance under bias. C7 (35 V) and C9 (50 V) were fine. |
 
 ### Measure on the first boards
 
 | # | Where | What the review predicts |
 |---|---|---|
-| 5 | USB serial port | The ESP resets when DTR and RTS differ for more than about 0.1 ms: EN stays at 3.1 V for 10 us, drops to 1.7 V for 100 us and resets at 1 ms. The Linux driver changes both lines in one request when a port is opened or closed, which is safe. A program that changes them one after the other, which is how pyserial applies a setting of its own, resets the ESP. No choice of resistor and capacitor passes both this and esptool's reset, so the answer is how the Pi opens the port, or cutting JP2. |
+| 5 | USB serial port | The ESP resets when DTR and RTS differ for more than about 0.5 ms: with R43 fitted EN stays at 2.8 V for 100 us, drops to 1.4 V for 500 us and resets at 1 ms. The Linux driver changes both lines in one request when a port is opened or closed, which is safe. A program that changes them one after the other, which is how pyserial applies a setting of its own, resets the ESP. No choice of resistor and capacitor passes both this and esptool's reset, so the answer is how the Pi opens the port, or cutting JP2. |
 | 6 | USB_5V at plug-in | 5.3 V peak with a 1 m cable and a typical fuse. 5.7 to 5.8 V with a new fuse at its lowest resistance and a short, thick cable. 6.3 V if the ceramic capacitors keep only 3 uF. CP2102N allows 5.8 V on VREGIN, and both converter datasheets say hot-plugging is not supported. If the peak is high, add a 22 uF electrolytic or tantalum capacitor on USB_5V. |
 | 7 | MasterBus at low voltage | At 12 V the board runs behind 5 ohm of source resistance. At 6 V it runs behind 2 ohm, with the rail at 4.7 V in WiFi bursts, and browns out behind 5 ohm, with the rail at 2.9 V against the regulator's 3.06 V lockout. This is open question 2 in the requirements. |
 | 8 | U11, C27 | SPX3819's datasheet names tantalum and aluminium output capacitors and says nothing about ceramic ones. C27 is a 10 uF ceramic. Look at GW_3V3 with an oscilloscope, loaded and unloaded. |
 | 9 | USB as the only supply | The input rail sits at 4.5 V in WiFi bursts, 4.2 V from a 4.75 V port. Q1 then has only 2.3 V of gate drive, which AO3401A is specified for. The converter delivers 0.38 to 0.41 A in bursts against its 0.4 A rating. |
+| 10 | Cable pulled and plugged in again | C28 discharges through R27 and R28 with a time constant of about 0.24 s. A cable that is plugged in again within about a second finds Q1 still on, and the current peak is the same 6 A at 12 V and 11 A at 20 V as without C28. After 1 s it is 1.6 A at 12 V and 3.1 A at 20 V, and after a few seconds the soft start acts fully again. Wait a few seconds before plugging a MasterBus cable back in. |
 
 ### Firmware against hardware
 
@@ -100,7 +102,8 @@ not from the original part's maker.
 
 | Tool | Result |
 |---|---|
-| `kicad-cli` ERC | 0 violations |
+| `kicad-cli` ERC | 0 violations, before and after the change |
+| `kicad-cli` DRC with schematic parity | After the change: 0 unconnected, 0 parity issues, and the two known footprint differences for U1 and J4 |
 | Schematic analyzer | 0 errors, 4 warnings. All four follow from the design: the Growatt port has no ground pin, and the USB fuse sits between the connector and its capacitors and protection |
 | Generated SPICE benches | 15 pass, 5 informative, 0 fail |
 | `sim/run.py` | Figures quoted above |
@@ -114,4 +117,5 @@ not from the original part's maker.
   and converter output resistance are assumptions.
 - The firmware was compiled but not run. Nothing was sent on MasterBus.
 - Component lifecycle and stock were not checked again.
-- The layout was not reviewed.
+- The layout was not reviewed. The parts added and moved for findings 1, 2 and 4 pass the design
+  rules, and nothing else on the board was moved.

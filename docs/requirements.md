@@ -59,7 +59,8 @@ inverter. The firmware keeps its pin assignment, so the existing ESPHome configu
   which keeps the UART idle and leaves both auto-program inputs equal, so a Pi reboot or a pulled
   cable does not reset the ESP.
 - The auto-program transistors sit on the board side. Normally closed solder jumpers in the EN and
-  GPIO9 lines allow auto-program to be cut.
+  GPIO9 lines allow auto-program to be cut. 470 ohm in the EN line keeps the current into the
+  isolator's output within its rating when the EN capacitor is discharged.
 - Test on the first boards that opening the port and rebooting the Pi do not reset the ESP. A reset
   interrupts battery data to the inverter.
 - 5.1 kohm on each of CC1 and CC2, both D+/D- orientations joined, ESD protection and a VBUS fuse.
@@ -119,7 +120,7 @@ contactor module has an indicator LED, so the board has three sensor channels.
   wire end, so it needs a small carrier board. Collector to 3.3 V, emitter to the signal, and the
   channel's pull-down footprint as load.
 - Each channel brings 3.3 V, signal and ground to a pluggable connector reachable from outside the
-  enclosure. The 3.3 V feed passes through 100 ohm, so a shorted sensor cable cannot pull down the
+  enclosure. The 3.3 V feed passes through 150 ohm, so a shorted sensor cable cannot pull down the
   board's rail.
 - The signals use ADC pins, so firmware can set a threshold against ambient light and filter a
   blinking LED.
@@ -157,6 +158,8 @@ outputs, and GPIO0 and 1 can also be analog inputs.
   load. A 1206 load footprint is provided but left unpopulated, because a fitted load would draw
   from the Pi all the time. Measure the unloaded output on the first boards.
 - A P-channel soft start after the OR diodes limits inrush into the bulk capacitor from both sources.
+  A capacitor from gate to source keeps it off while a cable is plugged in. It needs a few seconds
+  without a source to reset, so a cable plugged in again at once is not limited.
   Keep the draw within what the Pi's USB port can supply.
 - Buck: AP63203WU, 3.8 to 32 V input. Its datasheet recommends 3.9 uH. The schematic uses 4.7 uH
   because no 3.9 uH part was found in stock. Confirm this on the first boards.
