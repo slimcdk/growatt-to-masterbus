@@ -35,6 +35,8 @@ It never changes a setting on the battery bank. It does send read requests on Ma
 | Indicators | Power, status, MasterBus link and Growatt link |
 | Board | 100 x 72 mm, four layers, all parts on the top side |
 
+The full schematic is in [docs/schematic.pdf](docs/schematic.pdf).
+
 If the unit is the last device on the bus, put a MasterBus terminator in the free port.
 
 All three RJ45 ports look alike. Check the label before you plug in a cable.
@@ -76,6 +78,7 @@ Before you connect the inverter:
 | Path | Contents |
 |---|---|
 | `docs/requirements.md` | What the board must do, and what is still open |
+| `docs/schematic.pdf` | The schematic, exported from KiCad |
 | `docs/index.html` | The project's web page |
 | `kicad/` | KiCad 10 project and design rules |
 | `kicad/libs/` | Symbols, footprints and 3D models specific to this board |

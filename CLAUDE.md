@@ -64,6 +64,12 @@ kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/mb-growatt-bri
 ERC should be clean. DRC should report only `lib_footprint_mismatch` for U1 and J4, whose silkscreen
 was removed on the board because it crosses the board edge.
 
+Export the schematic again after changing it:
+
+```bash
+kicad-cli sch export pdf -n -o docs/schematic.pdf kicad/mb-growatt-bridge.kicad_sch
+```
+
 Rebuild the enclosure after moving connectors, LEDs, holes or tall parts: update
 `enclosure/board_envelope.json`, then run `enclosure/build_enclosure.py` with `freecadcmd`.
 
