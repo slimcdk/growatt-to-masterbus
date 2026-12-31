@@ -26771,6 +26771,17 @@
 			)
 		)
 	)
+	(gr_text "VER ${VERSION}"
+		(at 183 134 0)
+		(layer "F.SilkS")
+		(uuid "74293b3a-895f-49a5-9aff-7ddf8d57148a")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.16)
+			)
+		)
+	)
 	(segment
 		(start 128.5 112.1)
 		(end 128.495 112.095)

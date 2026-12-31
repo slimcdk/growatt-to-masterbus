@@ -5,7 +5,7 @@ MasterBus and presents it to the inverter as a Pylontech low-voltage battery ove
 
 This repository holds the circuit board, the 3D-printed enclosure and the ESPHome configuration.
 
-![The unit mounted on a wooden panel](docs/images/enclosure.png)
+![The unit mounted on a wooden panel](docs/images/enclosure.jpg)
 
 > **Status: prototype design.** The board has not been manufactured, and the enclosure has not been
 > printed. The open points are listed in [docs/requirements.md](docs/requirements.md#open).
@@ -22,7 +22,7 @@ It never changes a setting on the battery bank. It does send read requests on Ma
 
 ## Hardware
 
-![The circuit board](docs/images/pcb.png)
+![The circuit board](docs/images/pcb.jpg)
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ All three RJ45 ports look alike. Check the label before you plug in a cable.
 
 ## Enclosure
 
-![Exploded view of the enclosure](docs/images/exploded.png)
+![Exploded view of the enclosure](docs/images/exploded.jpg)
 
 The enclosure is two printed parts, a base and a lid, 106 x 92.4 x 33.4 mm without the ears. The raised
 bay keeps the walls away from the antenna.
@@ -116,6 +116,10 @@ DRC reports two known `lib_footprint_mismatch` warnings, for U1 and J4.
 
 The parts list and placement file are in JLCPCB's format and hold only the SMD parts. Check the part
 rotations in JLCPCB's preview before you order.
+
+The board's silkscreen carries its version: the Git commit and its date, for example
+`VER ba8bd9a 2026-12-31`. The Production files workflow fills it in. Gerbers made any other way say
+`VER dev`.
 
 Mastervolt, MasterBus, Growatt and Pylontech are trademarks of their owners. This project is not
 affiliated with them.

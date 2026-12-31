@@ -753,7 +753,8 @@
   "sheets": [],
   "text_variables": {
     "ESPRESSIF_3DMODELS": "${KIPRJMOD}/libs/slimcdk/espressif-kicad-libraries/3dmodels/espressif.3dshapes",
-    "SLIMC_3DMODELS": "${KIPRJMOD}/libs/slimcdk/slimc/3d-packages"
+    "SLIMC_3DMODELS": "${KIPRJMOD}/libs/slimcdk/slimc/3d-packages",
+    "VERSION": "dev"
   },
   "tuning_profiles": {
     "meta": {

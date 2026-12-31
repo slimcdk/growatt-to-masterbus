@@ -214,6 +214,8 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
   are functional isolation for these low-voltage circuits, not safety isolation.
 - A notch in the top edge, 46 x 6 mm from x = 8 to 54 mm, leaves the ESP32-C6 antenna free.
 - F.Cu and B.Cu have ground pours in the board domain, tied to the ground plane with stitching vias.
+- The silkscreen shows the version as Git commit and date, through the text variable `VERSION`. The
+  Production files workflow sets it, and it reads `dev` in the project itself.
 - USB-C and RJ45 3D models are in `kicad/libs/3dmodels/`, with their origin in `SOURCES.md` there.
 - Four 3.2 mm holes at (4, 4), (96, 4), (3.7, 68.3) and (96.3, 68.3) mm from the top left corner.
 
