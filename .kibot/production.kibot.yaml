@@ -1,0 +1,111 @@
+# Production files for JLCPCB: assembled SMD parts, with the through-hole parts soldered by hand.
+kibot:
+  version: 1
+
+preflight:
+  # Printed on the silkscreen. Files made without this workflow say "dev" instead.
+  set_text_variables:
+    - name: VERSION
+      command: git log -1 --abbrev=7 --format='%h %cs'
+
+global:
+  output: "%f-%i.%x"
+  field_lcsc_part: "LCSC Part #"
+
+filters:
+  - name: smd_only
+    comment: Parts that JLCPCB assembles
+    type: generic
+    exclude_tht: true
+    exclude_virtual: true
+
+outputs:
+  - name: gerbers
+    type: gerber
+    dir: gerbers
+    layers: [copper, F.SilkS, B.SilkS, F.Mask, B.Mask, F.Paste, Edge.Cuts]
+    options:
+      output: "%f-%i.%x"
+      use_protel_extensions: true
+      subtract_mask_from_silk: true
+      use_gerber_x2_attributes: true
+      create_gerber_job_file: false
+
+  - name: drill
+    type: excellon
+    dir: gerbers
+    options:
+      output: "%f-%i.%x"
+      pth_and_npth_single_file: false
+
+  - name: gerbers_zip
+    comment: Upload this file to JLCPCB
+    type: compress
+    options:
+      output: "%f-gerbers.%x"
+      format: ZIP
+      files:
+        - from_output: gerbers
+          dest: /
+        - from_output: drill
+          dest: /
+
+  - name: bom
+    comment: Parts list in JLCPCB's format
+    type: bom
+    options:
+      output: "%f-bom.%x"
+      exclude_filter: smd_only
+      ref_separator: ","
+      group_fields: ["MPN", "Footprint"]
+      columns:
+        - field: MPN
+          name: Comment
+        - field: References
+          name: Designator
+        - Footprint
+        - field: "LCSC Part #"
+          name: "JLCPCB Part #"
+      csv:
+        hide_pcb_info: true
+        hide_stats_info: true
+        quote_all: true
+
+  - name: placement
+    comment: Placement file in JLCPCB's format, with rotations corrected for its library
+    type: position
+    options:
+      output: "%f-cpl.%x"
+      pre_transform: _rot_footprint
+      format: CSV
+      units: millimeters
+      separate_files_for_front_and_back: false
+      only_smd: true
+      columns:
+        - {id: Ref, name: Designator}
+        - {id: Val, name: Val}
+        - {id: Package, name: Package}
+        - {id: PosX, name: Mid X}
+        - {id: PosY, name: Mid Y}
+        - {id: Rot, name: Rotation}
+        - {id: Side, name: Layer}
+
+  - name: schematic
+    type: pdf_sch_print
+    options:
+      output: "%f-schematic.%x"
+
+  - name: assembly_guide
+    comment: Interactive parts guide for hand soldering
+    type: ibom
+    options:
+      output: "%f-assembly-guide.%x"
+      extra_fields: "MPN,LCSC Part #"
+      group_fields: "Value,Footprint,MPN"
+      dark_mode: false
+
+  - name: board_3d
+    type: export_3d
+    options:
+      output: "%f.%x"
+      download_lcsc: false

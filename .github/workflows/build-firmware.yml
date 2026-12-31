@@ -1,0 +1,37 @@
+name: Build firmware
+
+on:
+  push:
+    branches: [main]
+    paths: ["esphome/**", ".github/workflows/build-firmware.yml"]
+  pull_request:
+    paths: ["esphome/**", ".github/workflows/build-firmware.yml"]
+  schedule:
+    # Finds changes in ESPHome or the external components that break the configuration.
+    - cron: "17 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  esphome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      # Placeholders. The firmware is only built to check it, and is not kept.
+      - name: Write placeholder secrets
+        run: |
+          cat > esphome/secrets.yaml <<EOF
+          wifi_ssid: "placeholder"
+          wifi_password: "placeholder"
+          api_encryption_key: "$(openssl rand -base64 32)"
+          ota_password: "placeholder"
+          EOF
+
+      - uses: esphome/build-action@v8
+        with:
+          yaml-file: esphome/growatt-to-masterbus.yaml
+          version: latest

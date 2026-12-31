@@ -82,6 +82,7 @@ Before you connect the inverter:
 | `enclosure/` | FreeCAD model, STEP and STL files, and the scripts that build and render them |
 | `esphome/` | ESPHome configuration |
 | `production/` | Fabrication output, one folder per revision |
+| `.github/`, `.kibot/` | GitHub Actions, and what they produce |
 | `.claude/skills/` | Third-party agent skills, sources in `.claude/skill-licenses/SOURCES.md` |
 
 KiCad's own libraries come first, then `kicad/libs/slimcdk`, a submodule of
@@ -104,6 +105,17 @@ kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/mb-growatt-bri
 ```
 
 DRC reports two known `lib_footprint_mismatch` warnings, for U1 and J4.
+
+### GitHub Actions
+
+| Workflow | Runs | Does |
+|---|---|---|
+| Check board | when `kicad/` changes | ERC and DRC, failing on anything but the two known warnings |
+| Build firmware | when `esphome/` changes, and monthly | Compiles the ESPHome configuration with placeholder secrets |
+| Production files | on a tag such as `rev-a`, or by hand | Makes Gerbers, parts list, placement file, schematic, assembly guide and STEP file. A tag also publishes them as a release, with the enclosure's STL files |
+
+The parts list and placement file are in JLCPCB's format and hold only the SMD parts. Check the part
+rotations in JLCPCB's preview before you order.
 
 Mastervolt, MasterBus, Growatt and Pylontech are trademarks of their owners. This project is not
 affiliated with them.

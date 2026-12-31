@@ -1,0 +1,44 @@
+name: Check board
+
+on:
+  push:
+    branches: [main]
+    paths: ["kicad/**", ".gitmodules", ".github/workflows/check-board.yml", ".github/scripts/**"]
+  pull_request:
+    paths: ["kicad/**", ".gitmodules", ".github/workflows/check-board.yml", ".github/scripts/**"]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # Keep this at the version the board is edited with. Another version may report other violations.
+  KICAD_IMAGE: kicad/kicad:10.0.4
+
+jobs:
+  erc-and-drc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch KiCad libraries
+        run: .github/scripts/fetch_libraries.sh
+
+      - name: Run ERC and DRC
+        run: |
+          mkdir -m 777 reports
+          kicad() { docker run --rm -v "$PWD:/work" -w /work "$KICAD_IMAGE" kicad-cli "$@"; }
+          kicad sch erc -o reports/erc.rpt --exit-code-violations kicad/mb-growatt-bridge.kicad_sch || erc_failed=1
+          kicad pcb drc --schematic-parity --format json -o reports/drc.json kicad/mb-growatt-bridge.kicad_pcb
+          cat reports/erc.rpt
+          python3 .github/scripts/check_drc.py reports/drc.json
+          test -z "${erc_failed:-}"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports
+          path: reports/
+          retention-days: 30
