@@ -33,7 +33,6 @@ jobs:
           ota_password: "placeholder"
           EOF
 
-      - uses: esphome/build-action@v8.2.0
-        with:
-          yaml-file: esphome/growatt-to-masterbus.yaml
-          version: latest
+      # Not esphome/build-action: it cannot reach the job's temporary files on our own runner.
+      - name: Compile
+        run: docker run --rm --pull always -v "$PWD/esphome:/config" ghcr.io/esphome/esphome:latest compile growatt-to-masterbus.yaml
