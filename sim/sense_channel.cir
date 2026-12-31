@@ -1,0 +1,24 @@
+* Contactor sensor channel: phototransistor from the 3.3 V feed to the signal, pull-down as load
+*
+* iph is the photocurrent. The phototransistor is a current source that saturates near the feed
+* voltage. ileak is the leakage of the ESD diode and the pin, which adds an offset on a large pull-down.
+
+.param rpd=47k
+.param iph=50u
+.param ileak=0
+.include models.lib
+V33   v33 0 3.3
+R26   v33 feed 100
+Bpt   feed sig I = {iph} * tanh(max(v(feed)-v(sig), 0) / 0.15)
+Rpd   sig 0 {rpd}
+Da    sig mid DESD
+Db    0 mid DESD
+Ileak v33 sig {ileak}
+R8    sig gpio 330
+Cpin  gpio 0 10p
+.op
+.control
+run
+print v(sig) v(gpio)
+.endc
+.end

@@ -1,0 +1,21 @@
+* CAN bus levels: one TCAN3413 driving dominant into different numbers of terminators
+*
+* The driver is two resistors to its rails, sized for the datasheet's weakest case: 1.5 V into 50 ohm.
+* A receiver sees dominant above 0.9 V. rload is all terminators on the bus in parallel.
+
+.param rload=60
+.param rdrv=30
+Vcc  vcc 0 3.3
+Rh   vcc canh {rdrv}
+Rl   canl 0 {rdrv}
+Rt   canh canl {rload}
+* two other nodes' inputs, 40 kohm each side to the 1.9 V recessive bias
+Vb   bias 0 1.9
+Ri1  canh bias 20k
+Ri2  canl bias 20k
+.op
+.control
+run
+print v(canh) v(canl) v(canh)-v(canl)
+.endc
+.end

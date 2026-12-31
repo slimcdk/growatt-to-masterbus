@@ -1,0 +1,51 @@
+* Auto-program circuit: DTR and RTS through the isolator, Q2 and Q3, EN with its RC, and GPIO9
+*
+* dtr and rts are the isolator's outputs on the board side. The default sequence is esptool's
+* classic reset. With skew set, both lines fall together instead, as when a program opens the port.
+
+.param rout=60        $ output resistance of an isolator channel
+.param c3=1u
+.param rc2=1m         $ resistor in Q2's collector, not on the board in revision A
+.param mode=0         $ 0: esptool reset sequence, 1: both lines fall, RTS first by skew
+.param skew=1u
+.include models.lib
+
+V33   v33 0 3.3
+* esptool classic reset: RTS low at 10 ms, DTR low at 110 ms, RTS high 1 ms later, DTR high at 161 ms
+Vdtr0 dtr0 0 PWL(0 3.3 110m 3.3 110.001m 0 161m 0 161.001m 3.3)
+Vrts0 rts0 0 PWL(0 3.3 10m 3.3 10.001m 0 111m 0 111.001m 3.3)
+* port opened: both go low and stay low
+Vdtr1 dtr1 0 PWL(0 3.3 {10m+skew} 3.3 {10m+skew+0.1u} 0)
+Vrts1 rts1 0 PWL(0 3.3 10m 3.3 10.0001m 0)
+Bdtr  dtrs 0 V = {mode} > 0.5 ? v(dtr1) : v(dtr0)
+Brts  rtss 0 V = {mode} > 0.5 ? v(rts1) : v(rts0)
+Rod   dtrs dtr {rout}
+Ror   rtss rts {rout}
+Vie2  rts e2 0
+Vie3  dtr e3 0
+Bie   ie2 0 V = -1000 * i(Vie2)
+
+R34   dtr b2 10k
+R35   rts b3 10k
+Rc2   en c2 {rc2}
+Q2    c2 b2 e2 Q3904
+Q3    boot b3 e3 Q3904
+
+R1    v33 en 10k
+C3    en 0 {c3} ic=3.3
+* GPIO9: 45 kohm internal pull-up and pin capacitance
+Rpu   v33 boot 45k
+Cb    boot 0 10p ic=3.3
+
+.tran 2u 200m uic
+.control
+run
+meas tran en_min min v(en)
+meas tran i_isolator_peak_ma max v(ie2)
+meas tran t_en_low when v(en)=0.825 fall=1
+meas tran t_en_released when v(en)=2.475 rise=1
+meas tran boot_when_en_released find v(boot) when v(en)=2.475 rise=1
+meas tran boot_low_until when v(boot)=1.65 rise=last
+meas tran boot_end find v(boot) at=199m
+.endc
+.end

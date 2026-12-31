@@ -79,6 +79,8 @@ Before you connect the inverter:
 |---|---|
 | `docs/requirements.md` | What the board must do, and what is still open |
 | `docs/schematic.pdf` | The schematic, exported from KiCad |
+| `docs/schematic-review.md` | Review of the schematic against the datasheets and the firmware |
+| `sim/` | SPICE simulations of the power input, auto-program circuit, CAN levels, sensor channel and USB plug-in |
 | `docs/index.html` | The project's web page |
 | `kicad/` | KiCad 10 project and design rules |
 | `kicad/libs/` | Symbols, footprints and 3D models specific to this board |

@@ -70,6 +70,13 @@ Export the schematic again after changing it:
 kicad-cli sch export pdf -n -o docs/schematic.pdf kicad/mb-growatt-bridge.kicad_sch
 ```
 
+Run the simulations again after changing the power input, the auto-program circuit, the
+termination or a sensor channel. They need ngspice, and `sim/README.md` explains the decks:
+
+```bash
+sim/run.py
+```
+
 Rebuild the enclosure after moving connectors, LEDs, holes or tall parts: update
 `enclosure/board_envelope.json`, then run `enclosure/build_enclosure.py` with `freecadcmd`.
 
