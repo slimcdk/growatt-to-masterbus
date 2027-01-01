@@ -1190,7 +1190,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "mb_bridge:WirePads_8_3_P2.0mm"
+		(property "Footprint" "mb_bridge:WirePads_8_3_Staggered"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

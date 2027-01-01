@@ -48,10 +48,11 @@ All three RJ45 ports look alike. Check the label before you plug in a cable.
 ### Pins of the inverter port
 
 The inverter port suits other inverters than Growatt as far as the hardware goes. Eleven solder pads
-beside it, JP5, decide which pins carry the bus: one pad for each of the eight pins, numbered on the
+behind it, JP5, decide which pins carry the bus: one pad for each of the eight pins, numbered on the
 board, and one each for CAN_H, CAN_L and the port's isolated ground, marked H, L and GND. A short wire
 soldered from H, L or GND to a pin pad makes the connection, and pins without a wire stay unconnected.
-A new board has no wires, so the port does nothing until two are fitted.
+Use thin insulated wire: the holes are 1.0 mm, and a wire to an even pin passes between two other
+pads. A new board has no wires, so the port does nothing until two are fitted.
 
 | Use | CAN_H | CAN_L | Ground |
 |---|---|---|---|

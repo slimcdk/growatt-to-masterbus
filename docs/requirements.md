@@ -25,25 +25,29 @@ inverter. The firmware keeps its pin assignment, so the existing ESPHome configu
 
 ### Inverter port (RJ45, isolated CAN)
 
-The port is not tied to one make of inverter. Eleven solder pads beside it, JP5, decide which of the
+The port is not tied to one make of inverter. Eleven solder pads behind it, JP5, decide which of the
 eight pins carry the bus. Each connector pin has a pad, and the board has one pad each for CAN_H,
 CAN_L and the port's isolated ground. A short wire soldered from one of those three to a pin pad
 connects that pin, and a pin without a wire is not connected. Bit rate and protocol are set in the
 firmware.
 
-The pin pads stand in a column, numbered 8 to 1 on the silkscreen. `L` and `GND` are on its left and
-`H` on its right:
+The pin pads lie behind the connector in the order of its pins, 8 on the left, in two staggered
+rows: the even pins in the row at the connector and the odd pins in the row behind it. One line of
+numbers on the silkscreen names them, each number in front of its pad. `L`, `H` and `GND` are in a
+third row behind those:
 
-| Pad | Connected to | Beside pin |
+| Pad | Connected to | Stands behind pin |
 |---|---|---|
-| L | CAN_L | 5 |
-| GND | isolated ground of the port | 3 |
+| L | CAN_L | 6 |
 | H | CAN_H | 4 |
+| GND | isolated ground of the port | 2 |
 | 8 to 1 | the connector pin of that number | |
 
-Every pad has a 0.8 mm plated hole for a wire of up to 0.6 mm, such as the cut-off lead of a
-resistor. The three bus pads are 4 mm from the column. A new board has no wires, so the port does
-nothing until two are fitted.
+Every pad has a 1.0 mm plated hole. The pin pads are 2.2 mm across and the bus pads 2.4 mm. No
+other part has a solder pad within 3 mm of them, and the connector housing is 3.5 mm away, so a
+soldering iron reaches every pad. A wire to an even pin passes between two pads of the odd row,
+which are 1.2 mm apart, so use insulated wire with a conductor of up to 0.8 mm. Each bus pad is in
+line with such a gap. A new board has no wires, so the port does nothing until two are fitted.
 
 | Use | CAN_H | CAN_L | Ground |
 |---|---|---|---|
@@ -261,9 +265,11 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
   `build_models.py`. `SOURCES.md` there lists them.
 - Eight test points, bare 1.5 mm pads named on the silkscreen: VIN, 3V3, GND, USB5V, EN, IO9, INV3V3
   and INVGND. Measure INV3V3 against INVGND and the others against GND.
-- JP5 is eleven round pads with 0.8 mm plated holes beside the inverter port, inside the enclosure:
-  a column of eight pin pads at 2 mm pitch, with the three bus pads 4 mm to its sides. It has no
-  parts. No track runs on the front between the column and a bus pad, where the wires lie.
+- JP5 is eleven round pads with 1.0 mm plated holes behind the inverter port, inside the enclosure:
+  eight pin pads of 2.2 mm in two staggered rows 2.6 mm apart, 1.7 mm from one pin to the next, and
+  three bus pads of 2.4 mm in a row 4.5 mm behind them. It has no parts. Other parts keep 3 mm from
+  its pads for the soldering iron. That is why the transceiver stands beside the isolator and the
+  termination in a row along the isolation gap.
 - The reset and boot buttons and the EN, IO9, GND and 3V3 test points are in the corner beside the
   module.
 - Four 3.2 mm holes at (4, 4), (96, 4), (3.7, 68.3) and (96.3, 68.3) mm from the top left corner.

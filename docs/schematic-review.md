@@ -130,9 +130,13 @@ not from the original part's maker.
   rules, and nothing else on the board was moved. The parts added on 2027-01-01 pass them too. Ten
   ground stitching vias were removed to make room for them.
 - The wire pads JP5 came after the review, and the nets of the inverter domain were renamed from
-  `GW` to `INV`. The isolated area is unchanged. The termination parts moved below the pads and R37
-  to the other side of the connector. The electrical and design rule checks pass. With wires to
-  pins 4 and 5 the circuit is the one reviewed here. The pair no longer runs side by side on the
-  board: from the transceiver to the connector CAN_H is about 50 mm and CAN_L about 59 mm, wires
-  included, a difference under 0.1 ns against a 2 us bit. The tracks of unused pins, up to 56 mm,
-  hang on the cable's unused wires and not on the bus.
+  `GW` to `INV`. The isolated area is unchanged. To keep 3 mm free around the pads for a soldering
+  iron, the transceiver was turned and moved beside the isolator, the termination parts were put in
+  a row along the isolation gap, the regulator of the isolated rail moved beside the connector with
+  its capacitor and load resistor, and the two test points moved to the board edge. The decoupling
+  capacitors of the transceiver and of the isolator moved with them and stay at their supply pins.
+  The electrical and design rule checks pass. With wires to pins 4 and 5 the circuit is the one
+  reviewed here. The pair no longer runs side by side on the board: from the transceiver to the
+  connector CAN_H is about 33 mm and CAN_L about 49 mm, wires included, a difference of about
+  0.1 ns against a 2 us bit. The tracks of unused pins, up to 31 mm, hang on the cable's unused
+  wires and not on the bus.

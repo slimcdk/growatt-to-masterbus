@@ -34,8 +34,9 @@ comments, commit messages, pull requests, documentation and file names - is in E
 - 12 V comes from the MasterBus cable. USB-C is a second power source, diode-ORed ahead of one buck.
 - The inverter port is galvanically isolated. JP5 is eleven solder pads: one for each of its eight
   pins, and one each for CAN_H, CAN_L and the isolated ground. A wire soldered between two pads
-  connects a pin, and a new board has none. Growatt uses pin 4 (blue, CAN_H) and pin 5 (blue/white,
-  CAN_L) and no ground. Nets and labels of this domain are named `INV`, not after a make of inverter.
+  connects a pin, and a new board has none. Other parts keep 3 mm from these pads, so a soldering
+  iron reaches them. Growatt uses pin 4 (blue, CAN_H) and pin 5 (blue/white, CAN_L) and no ground.
+  Nets and labels of this domain are named `INV`, not after a make of inverter.
 - USB-C reaches the ESP through a CP2102N on UART0, not through native USB, so it keeps working when
   the firmware has crashed. The cable stays in the Raspberry Pi, so data and power are isolated.
 - All three RJ45 connectors and USB-C sit on the same board edge.
