@@ -13,7 +13,7 @@ simulations behind the figures quoted here.
 
 Every IC, transistor and connector is wired to the right pins, and the firmware's pin assignment
 matches the board. One circuit did not do what it was designed for: the soft start did not limit
-the current when a cable was plugged in. That and three smaller points have been changed. Six things
+the current when a cable was plugged in. That and three smaller points have been changed. Seven things
 should be measured on the first boards.
 
 ## Findings
@@ -37,6 +37,7 @@ should be measured on the first boards.
 | 8 | U11, C27 | SPX3819's datasheet names tantalum and aluminium output capacitors and says nothing about ceramic ones. C27 is a 10 uF ceramic. Look at GW_3V3 with an oscilloscope, loaded and unloaded. |
 | 9 | USB as the only supply | The input rail sits at 4.5 V in WiFi bursts, 4.2 V from a 4.75 V port. Q1 then has only 2.3 V of gate drive, which AO3401A is specified for. The converter delivers 0.38 to 0.41 A in bursts against its 0.4 A rating. |
 | 10 | Cable pulled and plugged in again | C28 discharges through R27 and R28 with a time constant of about 0.24 s. A cable that is plugged in again within about a second finds Q1 still on, and the current peak is the same 6 A at 12 V and 11 A at 20 V as without C28. After 1 s it is 1.6 A at 12 V and 3.1 A at 20 V, and after a few seconds the soft start acts fully again. Wait a few seconds before plugging a MasterBus cable back in. |
+| 11 | D13, R36, TP4 | Found on 2027-01-01. With MasterBus powering the board, D13 is reverse biased and leaks into USB_ISO_5V. R36 is not fitted and the converter's output only sources current, so nothing holds the net down, and it can drift toward the bus voltage, up to 20 V. B5819W allows 1 mA of leakage at 40 V. Measure TP4 with only MasterBus connected. A bleeder in R36, about 2.2 kohm, or a 5.6 V Zener on the net removes the question. |
 
 ### Firmware against hardware
 
@@ -75,8 +76,10 @@ should be measured on the first boards.
 - There was no reset or boot button, so the auto-program circuit and a power cycle were the only ways
   to reset the ESP. Added after the review: SW1 on EN and SW2 on GPIO9. The pads of TS-1187A were
   checked against its drawing.
-- 4.7 uH against the recommended 3.9 uH gives 1.0 A of ripple at 12 V. At the full 2 A the peak is at most
-  2.8 A, below the inductor's 3.1 A. At the board's real load the peak is about 1.3 A.
+- 4.7 uH against the recommended 3.9 uH gives 0.46 A of ripple at 12 V, at the regulator's 1.1 MHz. At the
+  full 2 A the peak is at most 2.4 A, below the inductor's 3.1 A. At the board's real load the peak is about
+  0.8 A. The figures first written here, 1.0 A, 2.8 A and 1.3 A, were calculated with 500 kHz, which is
+  the frequency of AP63200 and AP63201.
 
 ## Checked against the datasheets
 

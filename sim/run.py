@@ -120,7 +120,7 @@ def buck():
     print("\n## buck (calculated, not simulated)\n")
     print("| input | ripple | peak at 0.5 A | peak at 2 A | output ripple |")
     print("|---|---|---|---|---|")
-    vout, fsw, cout = 3.3, 500e3, 40e-6
+    vout, fsw, cout = 3.3, 1.1e6, 40e-6
     for vin in (4.5, 6, 12, 20):
         cells = []
         for inductance in (4.7e-6 * 0.7, 4.7e-6):
