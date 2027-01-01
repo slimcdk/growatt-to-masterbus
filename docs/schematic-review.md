@@ -132,5 +132,7 @@ not from the original part's maker.
 - The jumper field J7 came after the review, and the nets of the inverter domain were renamed from
   `GW` to `INV`. The isolated area grew by a corner of about 17 x 5 mm for it, the termination parts and R37
   moved, and four more stitching vias went. The electrical and design rule checks pass. With the
-  jumpers on pins 4 and 5 the circuit is the one reviewed here, with up to 62 mm of open stub on each
-  unused pin.
+  jumpers on pins 4 and 5 the circuit is the one reviewed here. The pair no longer runs side by side
+  on the board: CAN_H is about 28 mm and CAN_L about 55 mm from J7 to the connector, a difference
+  under 0.2 ns against a 2 us bit. The tracks of unused pins, up to 62 mm, hang on the cable's unused
+  wires and not on the bus.
