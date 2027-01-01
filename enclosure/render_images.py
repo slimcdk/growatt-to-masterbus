@@ -4,7 +4,7 @@ Needs Blender as a Python module, "pip install bpy", and a board model exported 
 
     kicad-cli pcb export glb -f --subst-models --no-dnp --include-tracks --include-pads \\
         --include-zones --include-silkscreen --include-soldermask -o board.glb \\
-        kicad/mb-growatt-bridge.kicad_pcb
+        kicad/masterbus-to-inverter.kicad_pcb
     python enclosure/render_images.py board.glb docs/images
 
 Add pcb, enclosure or exploded to render only that image, and --draft for a quick look. Coordinates are

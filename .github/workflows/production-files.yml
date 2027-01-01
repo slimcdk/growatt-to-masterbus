@@ -27,14 +27,14 @@ jobs:
         uses: INTI-CMNB/KiBot@v2_k10
         with:
           config: .kibot/production.kibot.yaml
-          schema: kicad/mb-growatt-bridge.kicad_sch
-          board: kicad/mb-growatt-bridge.kicad_pcb
+          schema: kicad/masterbus-to-inverter.kicad_sch
+          board: kicad/masterbus-to-inverter.kicad_pcb
           dir: exports
 
       - name: Collect files
         run: |
           mkdir release
-          cp exports/mb-growatt-bridge* release/
+          cp exports/masterbus-to-inverter* release/
           cp enclosure/base.stl release/enclosure-base.stl
           cp enclosure/lid.stl release/enclosure-lid.stl
           ls -l release

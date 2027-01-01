@@ -30,8 +30,8 @@ jobs:
         run: |
           mkdir -m 777 reports
           kicad() { docker run --rm -v "$PWD:/work" -w /work "$KICAD_IMAGE" kicad-cli "$@"; }
-          kicad sch erc -o reports/erc.rpt --exit-code-violations kicad/mb-growatt-bridge.kicad_sch || erc_failed=1
-          kicad pcb drc --schematic-parity --format json -o reports/drc.json kicad/mb-growatt-bridge.kicad_pcb
+          kicad sch erc -o reports/erc.rpt --exit-code-violations kicad/masterbus-to-inverter.kicad_sch || erc_failed=1
+          kicad pcb drc --schematic-parity --format json -o reports/drc.json kicad/masterbus-to-inverter.kicad_pcb
           cat reports/erc.rpt
           python3 .github/scripts/check_drc.py reports/drc.json
           test -z "${erc_failed:-}"

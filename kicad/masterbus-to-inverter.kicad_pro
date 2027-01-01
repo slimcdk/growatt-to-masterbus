@@ -488,7 +488,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "mb-growatt-bridge.kicad_pro",
+    "filename": "masterbus-to-inverter.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -742,8 +742,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "mb-growatt-bridge.kicad_sch",
-        "name": "mb-growatt-bridge",
+        "filename": "masterbus-to-inverter.kicad_sch",
+        "name": "masterbus-to-inverter",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ],

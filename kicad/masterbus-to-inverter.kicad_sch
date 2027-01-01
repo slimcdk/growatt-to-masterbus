@@ -13822,7 +13822,7 @@
 			(uuid "7d54863d-78b6-50eb-ac7e-1cd77e456028")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR023")
 					(unit 1)
@@ -13936,7 +13936,7 @@
 			(uuid "feb8b293-69fb-564d-941d-58482c781451")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R41")
 					(unit 1)
@@ -14050,7 +14050,7 @@
 			(uuid "7c54fccd-a4e0-5318-aa74-c09339dd8d45")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D9")
 					(unit 1)
@@ -14127,7 +14127,7 @@
 			(uuid "269479b9-1861-5beb-9695-caa4ff33cc36")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR083")
 					(unit 1)
@@ -14204,7 +14204,7 @@
 			(uuid "03656dfd-3c52-5702-bf07-e188576baab3")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR049")
 					(unit 1)
@@ -14281,7 +14281,7 @@
 			(uuid "dfce7da4-043d-507d-865e-8aeac1c14064")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#FLG04")
 					(unit 1)
@@ -14395,7 +14395,7 @@
 			(uuid "41a8e0ee-a74d-522b-aa1a-f6c1a3b1b15f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C2")
 					(unit 1)
@@ -14509,7 +14509,7 @@
 			(uuid "27611c30-b3bf-5a06-a58c-0bde77fa4ac8")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C6")
 					(unit 1)
@@ -14623,7 +14623,7 @@
 			(uuid "563a1dc4-2d08-5b56-987d-a1428c31972d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C21")
 					(unit 1)
@@ -14700,7 +14700,7 @@
 			(uuid "373710bf-05e2-50ae-8456-a13693e8605e")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR030")
 					(unit 1)
@@ -14779,7 +14779,7 @@
 			(uuid "e03cd4d9-450f-57d8-95dc-5ef73c0c0714")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "JP3")
 					(unit 1)
@@ -14856,7 +14856,7 @@
 			(uuid "9d10c7df-74a4-5dd1-b5e5-a716b37ddc98")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR026")
 					(unit 1)
@@ -14933,7 +14933,7 @@
 			(uuid "0e4f4b2e-9165-55c4-9a3b-65126a444102")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR039")
 					(unit 1)
@@ -15047,7 +15047,7 @@
 			(uuid "14cd5ff3-6805-55a0-bc5e-b695bb886502")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C12")
 					(unit 1)
@@ -15124,7 +15124,7 @@
 			(uuid "2ec54cb5-c4d2-5638-a568-f89463602b62")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR104")
 					(unit 1)
@@ -15201,7 +15201,7 @@
 			(uuid "4b43fe46-9ae0-5f3c-b92e-ff7a26e4c831")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR010")
 					(unit 1)
@@ -15278,7 +15278,7 @@
 			(uuid "6d6e5a53-734a-52ac-bbfd-581ecaf26e33")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR052")
 					(unit 1)
@@ -15355,7 +15355,7 @@
 			(uuid "405b79ea-7476-51e1-9ce2-c504759cf48e")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR095")
 					(unit 1)
@@ -15432,7 +15432,7 @@
 			(uuid "20f61678-e1d0-51a1-9440-6d7b49226050")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR111")
 					(unit 1)
@@ -15509,7 +15509,7 @@
 			(uuid "2854c7f5-3903-53b7-9911-07257137ba9b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR046")
 					(unit 1)
@@ -15623,7 +15623,7 @@
 			(uuid "c64335f7-2b1c-5417-886e-00418e1d15e6")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C17")
 					(unit 1)
@@ -15735,7 +15735,7 @@
 			(uuid "9f1476e6-afa4-5cc6-9d2e-fde0848fc44c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "F1")
 					(unit 1)
@@ -15849,7 +15849,7 @@
 			(uuid "45eb7f01-cf94-5ce2-ab78-8391c6455d6b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C20")
 					(unit 1)
@@ -15926,7 +15926,7 @@
 			(uuid "190444ef-8403-5076-a4f0-bc3d598b1409")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR118")
 					(unit 1)
@@ -16040,7 +16040,7 @@
 			(uuid "384e66cf-ac87-555e-b99d-8c2fab63c9e5")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D6")
 					(unit 1)
@@ -16117,7 +16117,7 @@
 			(uuid "180ca7ec-3320-52e4-a3b3-131d60788526")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR044")
 					(unit 1)
@@ -16194,7 +16194,7 @@
 			(uuid "7575778d-0cd7-5665-96bd-a9647fdca7a4")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR001")
 					(unit 1)
@@ -16271,7 +16271,7 @@
 			(uuid "31fb1131-c240-5614-b917-f8fac8d0842e")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR040")
 					(unit 1)
@@ -16385,7 +16385,7 @@
 			(uuid "af8dded6-43ca-5a21-a867-db9d016c7c7e")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C11")
 					(unit 1)
@@ -16462,7 +16462,7 @@
 			(uuid "150a6c88-933b-579e-ab77-44c36c42528d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR079")
 					(unit 1)
@@ -16539,7 +16539,7 @@
 			(uuid "a91516fd-2593-5c22-829a-7d3e03ee833c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR090")
 					(unit 1)
@@ -16693,7 +16693,7 @@
 			(uuid "35429944-221d-5466-b06c-312a04def545")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U6")
 					(unit 1)
@@ -16770,7 +16770,7 @@
 			(uuid "1d63ce43-7113-5baf-a109-3c9e95783777")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR043")
 					(unit 1)
@@ -16891,7 +16891,7 @@
 			(uuid "69c062e2-1cec-533c-bf8a-4855f66def7d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U11")
 					(unit 1)
@@ -16968,7 +16968,7 @@
 			(uuid "1595af92-d7b1-5271-b9a9-1523db1409f9")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR053")
 					(unit 1)
@@ -17080,7 +17080,7 @@
 			(uuid "f41ad8d5-abe2-5de3-a0f6-b36463e4c77b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D3")
 					(unit 1)
@@ -17228,7 +17228,7 @@
 			(uuid "8c4f6997-dae3-5766-a349-265d23f010ea")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "J5")
 					(unit 1)
@@ -17409,7 +17409,7 @@
 			(uuid "d53b41c9-897e-5fd6-bbe1-341bc3e73d22")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U5")
 					(unit 1)
@@ -17486,7 +17486,7 @@
 			(uuid "0c82c2fd-d60d-5d39-8252-410dd4b75f34")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR013")
 					(unit 1)
@@ -17563,7 +17563,7 @@
 			(uuid "b1948abd-3beb-556a-903f-1b12a8139684")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#FLG01")
 					(unit 1)
@@ -17640,7 +17640,7 @@
 			(uuid "607c05f2-2e2b-553e-8da5-6bf4cfff21e0")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR068")
 					(unit 1)
@@ -17717,7 +17717,7 @@
 			(uuid "8ee5818a-dfa3-5d65-8a19-4f9d1876da85")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR106")
 					(unit 1)
@@ -17794,7 +17794,7 @@
 			(uuid "f1706d04-ebf2-5d00-894b-cc35cfe0e46d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR098")
 					(unit 1)
@@ -17906,7 +17906,7 @@
 			(uuid "d3a3a18e-26e2-5d40-bb72-5436e6a62826")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D1")
 					(unit 1)
@@ -18020,7 +18020,7 @@
 			(uuid "d1688cb0-f6e2-5c96-a66e-a26fba17e517")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C26")
 					(unit 1)
@@ -18097,7 +18097,7 @@
 			(uuid "21df0b00-3e08-55f2-b233-3e58d2ae4e7b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR091")
 					(unit 1)
@@ -18209,7 +18209,7 @@
 			(uuid "e8fc24ce-00b9-5a65-9b76-bc8ec13bb501")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R3")
 					(unit 1)
@@ -18286,7 +18286,7 @@
 			(uuid "0586bbe8-c770-5478-bb0b-7328ca4c77e7")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR031")
 					(unit 1)
@@ -18400,7 +18400,7 @@
 			(uuid "ce8a236e-6770-5b79-8cfa-d34a0cd5be78")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C10")
 					(unit 1)
@@ -18477,7 +18477,7 @@
 			(uuid "ef45b29c-547c-55bb-b202-0767ec016f51")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR076")
 					(unit 1)
@@ -18554,7 +18554,7 @@
 			(uuid "32eef8a3-f57c-5adc-b473-b194714eb813")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR009")
 					(unit 1)
@@ -18631,7 +18631,7 @@
 			(uuid "588dd464-4309-5b3c-8676-784a7dff37bc")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#FLG06")
 					(unit 1)
@@ -18708,7 +18708,7 @@
 			(uuid "82f84a75-17af-57be-8edb-e656edc0fca9")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR007")
 					(unit 1)
@@ -18785,7 +18785,7 @@
 			(uuid "bfdd3af8-d536-522c-a765-7c6907773807")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR089")
 					(unit 1)
@@ -18862,7 +18862,7 @@
 			(uuid "167fb732-02c0-5c2a-aece-19227acb702e")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR006")
 					(unit 1)
@@ -18939,7 +18939,7 @@
 			(uuid "d51340aa-d7cb-5a48-b5a1-82f887dd8400")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#FLG02")
 					(unit 1)
@@ -19053,7 +19053,7 @@
 			(uuid "9b0e173d-6e08-5ba2-8d19-665587d7ea38")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C1")
 					(unit 1)
@@ -19167,7 +19167,7 @@
 			(uuid "24167c43-1cba-51cb-8534-655631b4df80")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C9")
 					(unit 1)
@@ -19244,7 +19244,7 @@
 			(uuid "94d5be13-18ee-5961-884c-d25aaa7487a1")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR021")
 					(unit 1)
@@ -19321,7 +19321,7 @@
 			(uuid "a9a35381-ef7f-50e1-819c-485432c7c509")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR119")
 					(unit 1)
@@ -19435,7 +19435,7 @@
 			(uuid "5e851a63-903d-5a08-b7ee-ef3f989f4129")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D5")
 					(unit 1)
@@ -19512,7 +19512,7 @@
 			(uuid "8ecfabd9-64ac-51a0-9c57-d6c04f9eb904")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#FLG05")
 					(unit 1)
@@ -19593,7 +19593,7 @@
 			(uuid "8714aab8-d220-5c45-904e-4d77ce3d3b19")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R36")
 					(unit 1)
@@ -19674,7 +19674,7 @@
 			(uuid "76f11aae-0958-573d-81b2-8bd8e107a3f5")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R18")
 					(unit 1)
@@ -19755,7 +19755,7 @@
 			(uuid "e3d41797-96ab-5e22-b721-dc679fa967c2")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R12")
 					(unit 1)
@@ -19867,7 +19867,7 @@
 			(uuid "2aa5add4-259f-5901-a258-93b665c55f6d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D12")
 					(unit 1)
@@ -19944,7 +19944,7 @@
 			(uuid "8818091e-4ac3-5cc4-9d7a-01cee33c1dba")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR086")
 					(unit 1)
@@ -20074,7 +20074,7 @@
 			(uuid "ac8c50e3-bee5-501b-8911-5e1f4b151b5e")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U2")
 					(unit 1)
@@ -20151,7 +20151,7 @@
 			(uuid "c08db294-83a8-5eab-b748-382102b81af7")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR033")
 					(unit 1)
@@ -20228,7 +20228,7 @@
 			(uuid "6a1e92fc-ffa0-5249-9445-0d5516f468c4")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR070")
 					(unit 1)
@@ -20305,7 +20305,7 @@
 			(uuid "0902d74e-fed9-5028-87a4-ba82cfff5048")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR103")
 					(unit 1)
@@ -20419,7 +20419,7 @@
 			(uuid "010ae99a-d572-58ac-a5b7-9f41a7503e08")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C16")
 					(unit 1)
@@ -20496,7 +20496,7 @@
 			(uuid "07eaa843-83a0-5972-94fd-d88207da1841")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR116")
 					(unit 1)
@@ -20573,7 +20573,7 @@
 			(uuid "07c33475-83d1-5716-abec-58e72f7ac178")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR058")
 					(unit 1)
@@ -20650,7 +20650,7 @@
 			(uuid "84ca6c5c-1adf-5c63-9163-ae5d96d4f8cb")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR066")
 					(unit 1)
@@ -20727,7 +20727,7 @@
 			(uuid "d36b12b3-0d9c-5dbd-9d80-4bc160196f54")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR050")
 					(unit 1)
@@ -20857,7 +20857,7 @@
 			(uuid "e3dc76ed-f4ef-5d16-b7db-1a61209ecf0d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U9")
 					(unit 1)
@@ -21050,7 +21050,7 @@
 			(uuid "519c4a9a-41b4-5687-b126-5f2e7c0e7f48")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U1")
 					(unit 1)
@@ -21127,7 +21127,7 @@
 			(uuid "9be3b04b-afd3-5a3e-a33f-f37f310c79a7")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR085")
 					(unit 1)
@@ -21204,7 +21204,7 @@
 			(uuid "51d690ed-d671-5661-ba81-48e1611c4d70")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR073")
 					(unit 1)
@@ -21352,7 +21352,7 @@
 			(uuid "29d3658d-290e-5fc0-80b0-4723e3bf0ab3")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "J1")
 					(unit 1)
@@ -21466,7 +21466,7 @@
 			(uuid "7175c16d-5094-5784-9df7-5fc72a3681d5")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C13")
 					(unit 1)
@@ -21543,7 +21543,7 @@
 			(uuid "dd7c8fd6-4868-5581-a4e4-26edd98b93e2")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR064")
 					(unit 1)
@@ -21620,7 +21620,7 @@
 			(uuid "eac64189-14a9-5f5f-ab1e-3f2ff2d81037")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR114")
 					(unit 1)
@@ -21732,7 +21732,7 @@
 			(uuid "1e7b9c11-e7e7-55ed-9bf7-a16d2bdec12c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R7")
 					(unit 1)
@@ -21809,7 +21809,7 @@
 			(uuid "934b2ebf-2ed5-5a64-81f1-1febb1205888")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR025")
 					(unit 1)
@@ -21886,7 +21886,7 @@
 			(uuid "3be4c459-b96b-5473-ba42-9e59e30ea18e")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR099")
 					(unit 1)
@@ -21967,7 +21967,7 @@
 			(uuid "9fd48586-be94-5ecb-8826-e997ffd39c00")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R15")
 					(unit 1)
@@ -22044,7 +22044,7 @@
 			(uuid "dc0d211c-050d-519e-b88a-4e18f0f61bba")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR042")
 					(unit 1)
@@ -22158,7 +22158,7 @@
 			(uuid "e0ced720-27ee-5ba3-8e5e-253fa100ee0f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D10")
 					(unit 1)
@@ -22270,7 +22270,7 @@
 			(uuid "4627a69e-6fad-5c29-9518-63c46e425b53")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R26")
 					(unit 1)
@@ -22384,7 +22384,7 @@
 			(uuid "eef52525-a890-58f3-9dd9-f435f8f2cfb9")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R28")
 					(unit 1)
@@ -22461,7 +22461,7 @@
 			(uuid "19c6f379-9b75-53a6-80bc-0135fb45ac79")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR094")
 					(unit 1)
@@ -22538,7 +22538,7 @@
 			(uuid "fecb7f45-4414-577d-90b8-9cb0a034e9ed")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR014")
 					(unit 1)
@@ -22650,7 +22650,7 @@
 			(uuid "1c92339f-0944-5746-a7e3-f214f0b3761f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D4")
 					(unit 1)
@@ -22727,7 +22727,7 @@
 			(uuid "b0b7185d-74a8-58ba-ac94-3971f79d61ba")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR100")
 					(unit 1)
@@ -22804,7 +22804,7 @@
 			(uuid "fbb7e453-cfb0-5916-adb3-41b3203395b9")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR022")
 					(unit 1)
@@ -22881,7 +22881,7 @@
 			(uuid "bec71482-1d98-55cb-b432-a98fb98eeabf")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR108")
 					(unit 1)
@@ -22958,7 +22958,7 @@
 			(uuid "17a63e4e-c3b2-5940-b2fd-6d479e0aa5f5")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR067")
 					(unit 1)
@@ -23072,7 +23072,7 @@
 			(uuid "eba9a4d5-6b97-5d33-a9bc-1a5e4a8d8462")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R31")
 					(unit 1)
@@ -23186,7 +23186,7 @@
 			(uuid "03609b6e-9bb4-5983-98db-88a77845416d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R29")
 					(unit 1)
@@ -23298,7 +23298,7 @@
 			(uuid "00f5541b-bcb7-5127-bdac-fe78473995a5")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R23")
 					(unit 1)
@@ -23416,7 +23416,7 @@
 			(uuid "a7e27efd-854d-59b7-b43d-77bd99e11d82")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U7")
 					(unit 1)
@@ -23493,7 +23493,7 @@
 			(uuid "badba21a-11ad-51ed-8e1a-56452c9ef776")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR041")
 					(unit 1)
@@ -23570,7 +23570,7 @@
 			(uuid "4c219fd6-ed89-5db8-8719-e472cedfdb6b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR105")
 					(unit 1)
@@ -23647,7 +23647,7 @@
 			(uuid "149b2a1b-06b6-51b5-aef0-6a5c79e1097a")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR038")
 					(unit 1)
@@ -23761,7 +23761,7 @@
 			(uuid "8b792e43-dd08-5db6-9e8c-3be55e5ce857")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R1")
 					(unit 1)
@@ -23838,7 +23838,7 @@
 			(uuid "171dab39-b927-5dad-899f-177f220b9349")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR035")
 					(unit 1)
@@ -23915,7 +23915,7 @@
 			(uuid "1b98bccb-c865-56fc-a2a2-d86067bc2938")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR110")
 					(unit 1)
@@ -23994,7 +23994,7 @@
 			(uuid "0a1f29b6-3a73-514f-af8a-d86b6a1ef21b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "JP2")
 					(unit 1)
@@ -24108,7 +24108,7 @@
 			(uuid "cf431b5a-1614-5a0f-ac73-5499b7fc976f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R2")
 					(unit 1)
@@ -24220,7 +24220,7 @@
 			(uuid "0d1300a5-3e48-5110-8b7d-b126b81bb0fb")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R11")
 					(unit 1)
@@ -24297,7 +24297,7 @@
 			(uuid "18256a78-3fe3-5017-9f9b-5700fdeb1bd4")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR080")
 					(unit 1)
@@ -24378,7 +24378,7 @@
 			(uuid "e2a42187-c110-5615-bde7-a7cd3375a73b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R19")
 					(unit 1)
@@ -24492,7 +24492,7 @@
 			(uuid "8453cfa4-aaf2-5ee5-8a7a-d6478d3b80dd")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R33")
 					(unit 1)
@@ -24569,7 +24569,7 @@
 			(uuid "333634e9-2fec-5c47-a948-57e49a1fdeb9")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR003")
 					(unit 1)
@@ -24683,7 +24683,7 @@
 			(uuid "a4d6ecc9-dfa4-5897-90c0-11b6893585b1")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R39")
 					(unit 1)
@@ -24795,7 +24795,7 @@
 			(uuid "bb4a26e6-1e88-5f1f-8c96-e5e6be6267a3")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R14")
 					(unit 1)
@@ -24872,7 +24872,7 @@
 			(uuid "d6049ce1-4910-549e-bdc8-429b7e6f606c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR037")
 					(unit 1)
@@ -24949,7 +24949,7 @@
 			(uuid "05a0eae1-ed04-5757-b57b-7e3721866b4c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR054")
 					(unit 1)
@@ -25063,7 +25063,7 @@
 			(uuid "372d41e7-a922-519d-bc9a-80bba0273f2c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R30")
 					(unit 1)
@@ -25140,7 +25140,7 @@
 			(uuid "93e9581f-5809-5771-8c49-4a43a2c58fac")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR008")
 					(unit 1)
@@ -25221,7 +25221,7 @@
 			(uuid "317073be-677d-51bc-8499-990f0a903212")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C24")
 					(unit 1)
@@ -25378,7 +25378,7 @@
 			(uuid "266169f0-cafd-5c1e-b26e-91f27683b60b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "J4")
 					(unit 1)
@@ -25459,7 +25459,7 @@
 			(uuid "9634e84e-3279-5c29-a4bf-edb8e43a1b1b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R37")
 					(unit 1)
@@ -25536,7 +25536,7 @@
 			(uuid "4aa97af9-8a29-5ede-874a-e4683b90a1c0")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR019")
 					(unit 1)
@@ -25651,7 +25651,7 @@
 			(uuid "2cf0304e-dd43-56dd-8637-25b8b46348bc")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "Q1")
 					(unit 1)
@@ -25763,7 +25763,7 @@
 			(uuid "8f243470-7ec9-5caa-86cd-54bbabee7141")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R6")
 					(unit 1)
@@ -25840,7 +25840,7 @@
 			(uuid "cbeeb88d-a948-57ca-a789-384342ea30bc")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR004")
 					(unit 1)
@@ -25954,7 +25954,7 @@
 			(uuid "9eb33d3f-4348-51be-943b-9a1ce0c5d7a7")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C8")
 					(unit 1)
@@ -26066,7 +26066,7 @@
 			(uuid "7e9f7179-12a3-543a-91e1-78d8bbcabc0d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R4")
 					(unit 1)
@@ -26143,7 +26143,7 @@
 			(uuid "b1cf1298-e454-5b1b-83db-a24863a1d054")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR011")
 					(unit 1)
@@ -26220,7 +26220,7 @@
 			(uuid "dc5922f2-5657-5ca5-8fa7-9024222aab8a")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR078")
 					(unit 1)
@@ -26297,7 +26297,7 @@
 			(uuid "81d54750-af14-593c-8e71-b72af67c119b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR077")
 					(unit 1)
@@ -26411,7 +26411,7 @@
 			(uuid "9afeb74b-a8d6-5376-977b-d30dbb3fe4e0")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C18")
 					(unit 1)
@@ -26488,7 +26488,7 @@
 			(uuid "43484f96-146f-5854-9f38-c4ffa14274ab")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR074")
 					(unit 1)
@@ -26565,7 +26565,7 @@
 			(uuid "aec79fd1-6696-5eaa-9484-28d22deda10c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR109")
 					(unit 1)
@@ -26677,7 +26677,7 @@
 			(uuid "10f2dd88-a57a-5dff-9fb9-3033d6360f62")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R8")
 					(unit 1)
@@ -26791,7 +26791,7 @@
 			(uuid "5f70ca1f-42d2-5d79-8ddf-be48af7fc660")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C19")
 					(unit 1)
@@ -26868,7 +26868,7 @@
 			(uuid "005d3f85-89e0-502d-943e-98b88f17fd7f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR092")
 					(unit 1)
@@ -26945,7 +26945,7 @@
 			(uuid "61cffe6c-130a-51e1-a0ed-cf9e43b5ef35")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR062")
 					(unit 1)
@@ -27026,7 +27026,7 @@
 			(uuid "fea612f1-6f18-5b8e-a1cd-283f69d86149")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R25")
 					(unit 1)
@@ -27140,7 +27140,7 @@
 			(uuid "b4c83a95-45f2-547a-a173-b7fa074b4228")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R27")
 					(unit 1)
@@ -27169,7 +27169,7 @@
 				)
 			)
 		)
-		(property "Value" "STATUS"
+		(property "Value" "STAT"
 			(at 350.52 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27252,7 +27252,7 @@
 			(uuid "b26325b6-4491-5a5f-8fa4-8adaa20c1f8b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D2")
 					(unit 1)
@@ -27366,7 +27366,7 @@
 			(uuid "cb5f7108-aa1f-5567-b8a8-b0686c619608")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D8")
 					(unit 1)
@@ -27443,7 +27443,7 @@
 			(uuid "ccc8d087-de4f-529f-9be1-028d480155cf")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR018")
 					(unit 1)
@@ -27520,7 +27520,7 @@
 			(uuid "8adcfadc-c402-5f60-bc93-a276db77114a")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#FLG03")
 					(unit 1)
@@ -27597,7 +27597,7 @@
 			(uuid "2e8fec40-30b5-5daf-be1d-ed7e65fc4375")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR065")
 					(unit 1)
@@ -27674,7 +27674,7 @@
 			(uuid "6e8e8a82-1e45-5427-bdcd-e1425373b679")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR088")
 					(unit 1)
@@ -27751,7 +27751,7 @@
 			(uuid "3f5fbaaf-757d-5799-888e-e37025df08bd")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR047")
 					(unit 1)
@@ -27863,7 +27863,7 @@
 			(uuid "88ebe9a2-a259-58c6-92a5-42d812de40c0")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R20")
 					(unit 1)
@@ -27942,7 +27942,7 @@
 			(uuid "351a4001-f588-5bd0-a6ed-c2ea9ce795f6")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "JP4")
 					(unit 1)
@@ -28019,7 +28019,7 @@
 			(uuid "0fbb8b79-607a-5348-87eb-b59cd40ee308")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR012")
 					(unit 1)
@@ -28137,7 +28137,7 @@
 			(uuid "918833c5-e5bd-5e9f-af77-a4e10b415cfc")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U10")
 					(unit 1)
@@ -28214,7 +28214,7 @@
 			(uuid "d2f7b39f-705f-52e9-bda0-c0dfd9ce60ec")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR082")
 					(unit 1)
@@ -28328,7 +28328,7 @@
 			(uuid "7d3a55a8-3a97-5440-bf41-37712974041e")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R32")
 					(unit 1)
@@ -28442,7 +28442,7 @@
 			(uuid "d40a64f2-a3cb-5398-a897-86ab422ac134")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C3")
 					(unit 1)
@@ -28519,7 +28519,7 @@
 			(uuid "94ca462e-3ffd-55a2-8acf-0be0d9053657")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR069")
 					(unit 1)
@@ -28596,7 +28596,7 @@
 			(uuid "9135226b-9c7d-5c8e-a1ca-7c665734a984")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR107")
 					(unit 1)
@@ -28729,7 +28729,7 @@
 			(uuid "1a600650-944f-5d87-ad11-3bb88d80a290")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "J2")
 					(unit 1)
@@ -28810,7 +28810,7 @@
 			(uuid "eaabef17-27fd-5805-bf85-82615cb031ea")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R16")
 					(unit 1)
@@ -28887,7 +28887,7 @@
 			(uuid "e9ac255f-85b6-5ca0-9705-d433dc38c869")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR032")
 					(unit 1)
@@ -29001,7 +29001,7 @@
 			(uuid "83dccc11-67ed-505a-b210-7b54560da9eb")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C7")
 					(unit 1)
@@ -29078,7 +29078,7 @@
 			(uuid "7ecd6589-d399-5c84-b409-ceb7db7b6eaa")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR084")
 					(unit 1)
@@ -29192,7 +29192,7 @@
 			(uuid "70ed760b-baa9-53b8-8f32-6020cc5b4a7b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C15")
 					(unit 1)
@@ -29269,7 +29269,7 @@
 			(uuid "da931ce6-92e5-5883-b1c8-433e2137da1b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR055")
 					(unit 1)
@@ -29383,7 +29383,7 @@
 			(uuid "715d6b0f-8505-52e2-ac59-63de3e727edf")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C14")
 					(unit 1)
@@ -29497,7 +29497,7 @@
 			(uuid "68c85a0e-43f5-5607-9a4f-086c46f0c077")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C22")
 					(unit 1)
@@ -29574,7 +29574,7 @@
 			(uuid "88cf78a7-d4c7-5459-97ac-1c579beae83f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR057")
 					(unit 1)
@@ -29651,7 +29651,7 @@
 			(uuid "668f0111-432a-52dc-bcd6-c0b4473d6f2c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR056")
 					(unit 1)
@@ -29732,7 +29732,7 @@
 			(uuid "1696fb57-f4a8-588f-9c93-3dd5d2834ce6")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R22")
 					(unit 1)
@@ -29809,7 +29809,7 @@
 			(uuid "34590055-5bdb-5884-83d3-e44badb17788")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR061")
 					(unit 1)
@@ -29886,7 +29886,7 @@
 			(uuid "1b1cb4c0-b92e-5247-bb23-71eeaf6f6c96")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR115")
 					(unit 1)
@@ -30010,7 +30010,7 @@
 			(uuid "1c8a24d6-1696-54ef-8ec1-32f9befb6002")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U4")
 					(unit 1)
@@ -30124,7 +30124,7 @@
 			(uuid "bb27fb1a-63ed-5376-9438-090203b637c1")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C5")
 					(unit 1)
@@ -30205,7 +30205,7 @@
 			(uuid "50238025-5c38-582a-a686-6ad57c5d0938")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R21")
 					(unit 1)
@@ -30282,7 +30282,7 @@
 			(uuid "ee4eb1a5-c022-5a1e-b134-ea78ff7b7eac")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR081")
 					(unit 1)
@@ -30359,7 +30359,7 @@
 			(uuid "4b2fbeaf-4faa-5790-8133-a10ac8ba6fb7")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR117")
 					(unit 1)
@@ -30436,7 +30436,7 @@
 			(uuid "84e810b4-b32f-5bc0-ae4a-58af014f1cd9")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR060")
 					(unit 1)
@@ -30550,7 +30550,7 @@
 			(uuid "2d89a355-3665-5029-9f3b-665c490b50d1")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D7")
 					(unit 1)
@@ -30662,7 +30662,7 @@
 			(uuid "6eb0142b-b69b-5b86-9908-ff2628991bc5")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "L1")
 					(unit 1)
@@ -30739,7 +30739,7 @@
 			(uuid "8c6a92fb-8640-5526-8a54-ccfd7af7c16b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR016")
 					(unit 1)
@@ -30816,7 +30816,7 @@
 			(uuid "4ba8967d-0ef1-5e21-9877-f367273e9bff")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR071")
 					(unit 1)
@@ -30930,7 +30930,7 @@
 			(uuid "83d5276d-d670-56a0-af10-fb1189c1f919")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D11")
 					(unit 1)
@@ -31018,7 +31018,7 @@
 			(uuid "06bdeee5-865c-5f06-bb11-9bfc77a39cc4")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "J3")
 					(unit 1)
@@ -31095,7 +31095,7 @@
 			(uuid "cf52dc03-802a-5856-b811-b9f9f1a8aee7")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR101")
 					(unit 1)
@@ -31207,7 +31207,7 @@
 			(uuid "16f30778-2191-58fc-99f9-99254420d80f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R17")
 					(unit 1)
@@ -31284,7 +31284,7 @@
 			(uuid "fd999609-57be-527e-ade5-d01fd44fbf32")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR029")
 					(unit 1)
@@ -31398,7 +31398,7 @@
 			(uuid "661052ca-b52b-558a-8bcb-a90e16cdf33b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R42")
 					(unit 1)
@@ -31512,7 +31512,7 @@
 			(uuid "035c013f-138e-53c1-aa74-49217503bd3d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R38")
 					(unit 1)
@@ -31589,7 +31589,7 @@
 			(uuid "847d32df-1e81-580d-a437-01debd1ced7b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR093")
 					(unit 1)
@@ -31666,7 +31666,7 @@
 			(uuid "99ace5d7-3034-5e32-b06a-65a2b85b955d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR096")
 					(unit 1)
@@ -31780,7 +31780,7 @@
 			(uuid "296e093a-fab6-5431-b410-372db0c08865")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C4")
 					(unit 1)
@@ -31857,7 +31857,7 @@
 			(uuid "7f8f07ef-0971-5fe7-a3a0-fc011402a87a")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR045")
 					(unit 1)
@@ -31969,7 +31969,7 @@
 			(uuid "a7c9f816-a9f5-5e3f-bba3-ec1f830bb13f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D13")
 					(unit 1)
@@ -32046,7 +32046,7 @@
 			(uuid "f5759f7a-43c1-5982-9d96-c4f2223d38cf")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR034")
 					(unit 1)
@@ -32160,7 +32160,7 @@
 			(uuid "76ea508a-7a4a-59b1-a85b-4a0598b951a1")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C25")
 					(unit 1)
@@ -32237,7 +32237,7 @@
 			(uuid "5dd77737-bbb5-539e-a50a-6e76013b8a9c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR113")
 					(unit 1)
@@ -32314,7 +32314,7 @@
 			(uuid "60e894ed-a135-5dd4-8bf1-61b2c00c92d1")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR120")
 					(unit 1)
@@ -32391,7 +32391,7 @@
 			(uuid "376f9e1b-fb1e-5877-b550-50b41711210d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR102")
 					(unit 1)
@@ -32468,7 +32468,7 @@
 			(uuid "cf86cd11-43a8-5d3d-9992-47b8e6fe362c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR028")
 					(unit 1)
@@ -32583,7 +32583,7 @@
 			(uuid "0132edef-9cf8-5707-bf47-cea9a9d90ede")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "Q2")
 					(unit 1)
@@ -32660,7 +32660,7 @@
 			(uuid "887fcb5a-a399-5b2b-9cb5-44e17f4f2c3a")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR059")
 					(unit 1)
@@ -32737,7 +32737,7 @@
 			(uuid "c6591b9e-b9d6-51da-8a46-953b7e54c2a2")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR024")
 					(unit 1)
@@ -32818,7 +32818,7 @@
 			(uuid "57328b1a-bbc2-55c6-b3e5-b8171c8a969a")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R9")
 					(unit 1)
@@ -32895,7 +32895,7 @@
 			(uuid "3770b84b-2c4a-539f-a8b1-2fc7e0abfb18")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#FLG07")
 					(unit 1)
@@ -32972,7 +32972,7 @@
 			(uuid "7dbb7e13-6e9f-5342-b9bf-30884ef99160")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR087")
 					(unit 1)
@@ -33084,7 +33084,7 @@
 			(uuid "60128a53-cb51-5f1a-b505-3f148b08a8ca")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R5")
 					(unit 1)
@@ -33214,7 +33214,7 @@
 			(uuid "c69c7d09-c913-517d-a074-056d7207340f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U8")
 					(unit 1)
@@ -33295,7 +33295,7 @@
 			(uuid "504b0d9b-0d02-509a-b30b-80c9a191e9bb")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R24")
 					(unit 1)
@@ -33419,7 +33419,7 @@
 			(uuid "f59d8df8-47d2-5185-b89d-396327f20693")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "U3")
 					(unit 1)
@@ -33496,7 +33496,7 @@
 			(uuid "fd410fed-7f5c-505c-91be-7a1a9b2a5daa")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR027")
 					(unit 1)
@@ -33575,7 +33575,7 @@
 			(uuid "378cc104-73b0-50cc-b92a-5e8ae2d1c287")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "JP1")
 					(unit 1)
@@ -33690,7 +33690,7 @@
 			(uuid "6c5c9354-780a-53c1-9731-4ff1ed167d48")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "Q3")
 					(unit 1)
@@ -33767,7 +33767,7 @@
 			(uuid "0c31bbd6-d918-5dd6-a211-5f344f76a1ae")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR097")
 					(unit 1)
@@ -33844,7 +33844,7 @@
 			(uuid "50d6d927-bc16-54cf-8677-b318c8d65479")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR112")
 					(unit 1)
@@ -33958,7 +33958,7 @@
 			(uuid "9feb00c0-6e0d-5a55-8c5f-b0cd2806f8dc")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C23")
 					(unit 1)
@@ -34035,7 +34035,7 @@
 			(uuid "9bac67d3-f45d-557a-a3a5-695f4e2c6790")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR015")
 					(unit 1)
@@ -34112,7 +34112,7 @@
 			(uuid "64551185-7205-59ef-b5e4-283695bbbf7d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR020")
 					(unit 1)
@@ -34189,7 +34189,7 @@
 			(uuid "02d483d5-7412-5aa8-8d5a-e150180e98d0")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR017")
 					(unit 1)
@@ -34266,7 +34266,7 @@
 			(uuid "156a27ac-6e10-5d51-83f9-df075035ea30")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR063")
 					(unit 1)
@@ -34347,7 +34347,7 @@
 			(uuid "ffb3483e-b3c3-53ba-91de-3b0432977c3a")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R13")
 					(unit 1)
@@ -34461,7 +34461,7 @@
 			(uuid "78d9e5b1-e7be-5851-a47b-828e0472967b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R40")
 					(unit 1)
@@ -34542,7 +34542,7 @@
 			(uuid "df189216-887c-5ab5-b7c1-9c69b8a1fedf")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R10")
 					(unit 1)
@@ -34656,7 +34656,7 @@
 			(uuid "dc3f50d9-6fb9-56a2-a0cc-e09e1deea785")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "D14")
 					(unit 1)
@@ -34768,7 +34768,7 @@
 			(uuid "051c2f84-ea38-5a00-b0b9-524fffa2a474")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "F2")
 					(unit 1)
@@ -34845,7 +34845,7 @@
 			(uuid "32033976-8fff-5c9d-85b1-c0edb0f72bc0")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR048")
 					(unit 1)
@@ -34922,7 +34922,7 @@
 			(uuid "3ce36aab-c952-52e7-b1fb-ee84a7bc08d0")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR051")
 					(unit 1)
@@ -34999,7 +34999,7 @@
 			(uuid "3a637a41-f566-5c74-8d93-df1b4d3e64de")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR075")
 					(unit 1)
@@ -35076,7 +35076,7 @@
 			(uuid "13869aec-84ad-50ee-bfd6-d567f4259d27")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR072")
 					(unit 1)
@@ -35153,7 +35153,7 @@
 			(uuid "28e15c0f-e74c-5d5b-b323-c62195f32e78")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR005")
 					(unit 1)
@@ -35265,7 +35265,7 @@
 			(uuid "0b388b78-cbd4-5b92-835a-006082617603")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R35")
 					(unit 1)
@@ -35377,7 +35377,7 @@
 			(uuid "e515f734-5376-54ca-af27-34a5e8bdaa6c")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R34")
 					(unit 1)
@@ -35491,7 +35491,7 @@
 			(uuid "2fa94800-0142-567c-a324-efd0573c8759")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C27")
 					(unit 1)
@@ -35568,7 +35568,7 @@
 			(uuid "cfbcf939-1437-5a08-b56d-e651871830bc")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR036")
 					(unit 1)
@@ -35645,7 +35645,7 @@
 			(uuid "8133a989-cf12-53c0-8098-42186b91cbc8")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR002")
 					(unit 1)
@@ -35969,7 +35969,7 @@
 			(uuid "d199452e-b545-4c85-b209-3c1e78eeb1cc")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "J6")
 					(unit 1)
@@ -36046,7 +36046,7 @@
 			(uuid "2d2f980e-107c-438c-bb95-01f5a2eca7e3")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR121")
 					(unit 1)
@@ -36123,7 +36123,7 @@
 			(uuid "fca1a108-ac55-4abf-a82b-6ba093ea53bd")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR122")
 					(unit 1)
@@ -36200,7 +36200,7 @@
 			(uuid "aca6a890-ccf3-4362-af44-e51c153ff70f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR123")
 					(unit 1)
@@ -36356,7 +36356,7 @@
 			(uuid "c9d2a7d6-d1b1-4575-9984-c19f0b59cb34")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C28")
 					(unit 1)
@@ -36468,7 +36468,7 @@
 			(uuid "1c8c0b13-4949-408d-ade5-754487f2828f")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R43")
 					(unit 1)
@@ -36638,7 +36638,7 @@
 			(uuid "5790e0e8-209e-4ee1-8f7d-b5622a105c92")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R44")
 					(unit 1)
@@ -36752,7 +36752,7 @@
 			(uuid "830909f8-a8f8-44c0-9b95-432d06244d38")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R45")
 					(unit 1)
@@ -36866,7 +36866,7 @@
 			(uuid "7938158b-b5a7-4dd6-9fcc-f3db317304ea")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C29")
 					(unit 1)
@@ -37045,7 +37045,7 @@
 			(uuid "cad680b8-5c4a-4d74-887e-145848ac7cae")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR124")
 					(unit 1)
@@ -37132,7 +37132,7 @@
 			(uuid "03cfd137-295b-4c05-8fe4-c81f83c1fd48")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR125")
 					(unit 1)
@@ -37255,7 +37255,7 @@
 			(uuid "6b0a501f-6b51-4422-8971-ad07bb7a1ef0")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "SW1")
 					(unit 1)
@@ -37372,7 +37372,7 @@
 			(uuid "d72a4863-b845-4781-85a8-994305733a87")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR126")
 					(unit 1)
@@ -37484,7 +37484,7 @@
 			(uuid "22dfca02-a3c9-4c4f-8c26-43c29fe2daba")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "SW2")
 					(unit 1)
@@ -37601,7 +37601,7 @@
 			(uuid "a64e2ee4-ce59-4cfa-a099-9fe5e456a5b6")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR127")
 					(unit 1)
@@ -37713,7 +37713,7 @@
 			(uuid "51f40ef0-4002-4294-a680-eaabb2444dcb")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "TP1")
 					(unit 1)
@@ -37810,7 +37810,7 @@
 			(uuid "26df147e-cf2b-42d5-9f11-346cdb2a9f6d")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "TP2")
 					(unit 1)
@@ -37897,7 +37897,7 @@
 			(uuid "6092d082-77b9-4129-865b-7b0e3ad7fd41")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR128")
 					(unit 1)
@@ -37974,7 +37974,7 @@
 			(uuid "16afcf1d-d8f5-49d2-b8c5-5f7d86e77d3e")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "TP3")
 					(unit 1)
@@ -38061,7 +38061,7 @@
 			(uuid "7b517c49-3748-450b-9b9a-0f7b53a6f6f4")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR129")
 					(unit 1)
@@ -38138,7 +38138,7 @@
 			(uuid "d366d198-a02d-4dcc-a785-d99a401ddf8a")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "TP4")
 					(unit 1)
@@ -38235,7 +38235,7 @@
 			(uuid "8887a733-8148-4f92-9184-958ca2166142")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "TP5")
 					(unit 1)
@@ -38332,7 +38332,7 @@
 			(uuid "a2cbcd5d-72b2-416d-88e9-65383f8b913b")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "TP6")
 					(unit 1)
@@ -38429,7 +38429,7 @@
 			(uuid "8e47feeb-8bf7-446e-8179-e9fc7675e98a")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "TP7")
 					(unit 1)
@@ -38516,7 +38516,7 @@
 			(uuid "8c89bb82-091f-4cb9-a678-f2427fd0a8c1")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR130")
 					(unit 1)
@@ -38593,7 +38593,7 @@
 			(uuid "2a4342df-e91d-4365-ade7-496b32b48061")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "TP8")
 					(unit 1)
@@ -38680,7 +38680,7 @@
 			(uuid "095104af-511b-411c-8188-7bc9e3ca3508")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR131")
 					(unit 1)
@@ -38786,7 +38786,7 @@
 			(uuid "6dcc07f6-72ba-467b-aa73-56a46b4ca5d3")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "JP5")
 					(unit 1)
@@ -39083,7 +39083,7 @@
 			(uuid "c85b649d-9e1f-473b-8030-d90c71bee1a4")
 		)
 		(instances
-			(project "mb-growatt-bridge"
+			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "#PWR132")
 					(unit 1)

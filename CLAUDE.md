@@ -1,9 +1,9 @@
 # Working in this repository
 
 PCB and 3D-printed enclosure for a MasterBus to inverter bridge built around an ESP32-C6. It was made
-for a Growatt inverter, and the project keeps that name. KiCad 10 for
-the board, FreeCAD for the enclosure, JLCPCB for fabrication and assembly. The owner prints the
-enclosure.
+for a Growatt inverter, and only the ESPHome configuration and the local folder still carry that
+name. KiCad 10 for the board, FreeCAD for the enclosure, JLCPCB for fabrication and assembly. The
+owner prints the enclosure.
 
 The owner writes in Danish and reads replies in Danish. Everything written down - schematics, code,
 comments, commit messages, pull requests, documentation and file names - is in English.
@@ -57,14 +57,14 @@ comments, commit messages, pull requests, documentation and file names - is in E
   symbols name a footprint without a library, and their 3D model paths do not resolve, so both are
   set when the part is placed.
 - Do not change files inside the submodule from this repository.
-- `kicad/mb-growatt-bridge.kicad_dru` is the authority on JLCPCB limits. Where a skill quotes other
+- `kicad/masterbus-to-inverter.kicad_dru` is the authority on JLCPCB limits. Where a skill quotes other
   figures, check JLCPCB's capabilities page and update the rules if they have changed.
 
 ## Checks
 
 ```bash
-kicad-cli sch erc --exit-code-violations kicad/mb-growatt-bridge.kicad_sch
-kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/mb-growatt-bridge.kicad_pcb
+kicad-cli sch erc --exit-code-violations kicad/masterbus-to-inverter.kicad_sch
+kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/masterbus-to-inverter.kicad_pcb
 ```
 
 ERC should be clean. DRC should report only `lib_footprint_mismatch` for U1 and J4, whose silkscreen
@@ -73,7 +73,7 @@ was removed on the board because it crosses the board edge.
 Export the schematic again after changing it:
 
 ```bash
-kicad-cli sch export pdf -n -o docs/schematic.pdf kicad/mb-growatt-bridge.kicad_sch
+kicad-cli sch export pdf -n -o docs/schematic.pdf kicad/masterbus-to-inverter.kicad_sch
 ```
 
 Run the simulations again after changing the power input, the auto-program circuit, the

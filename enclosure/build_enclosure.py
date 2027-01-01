@@ -247,7 +247,7 @@ def main():
         doc.addObject("Part::Feature", name).Shape = shape
     doc.addObject("Part::Feature", "ComponentEnvelopes").Shape = Part.makeCompound(list(parts.values()))
     doc.recompute()
-    doc.saveAs(os.path.join(HERE, "mb-growatt-bridge-enclosure.FCStd"))
+    doc.saveAs(os.path.join(HERE, "masterbus-to-inverter-enclosure.FCStd"))
     base.exportStep(os.path.join(HERE, "base.step"))
     lid.exportStep(os.path.join(HERE, "lid.step"))
     meshes = {}

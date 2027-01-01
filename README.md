@@ -1,7 +1,8 @@
-# Growatt to MasterBus
+# MasterBus to inverter
 
-A small unit that lets a Growatt inverter use a Mastervolt lithium battery bank. It reads the bank over
-MasterBus and presents it to the inverter as a Pylontech low-voltage battery over CAN.
+A small unit that lets an inverter use a Mastervolt lithium battery bank. It reads the bank over
+MasterBus and presents it to the inverter as a Pylontech low-voltage battery over CAN. It was built
+for a Growatt inverter.
 
 This repository holds the circuit board, the 3D-printed enclosure and the ESPHome configuration.
 
@@ -49,8 +50,9 @@ All three RJ45 ports look alike. Check the label before you plug in a cable.
 
 The inverter port suits other inverters than Growatt as far as the hardware goes. Eleven solder pads
 behind it, JP5, decide which pins carry the bus: one pad for each of the eight pins, numbered on the
-board, and one each for CAN_H, CAN_L and the port's isolated ground, marked H, L and GND. A short wire
-soldered from H, L or GND to a pin pad makes the connection, and pins without a wire stay unconnected.
+board, and one each for CAN_H, CAN_L and the port's isolated ground, marked H, L and INVGND. A short
+wire soldered from one of them to a pin pad makes the connection, and pins without a wire stay
+unconnected.
 Use thin insulated wire: the holes are 1.0 mm, and a wire to an even pin passes between two other
 pads. A new board has no wires, so the port does nothing until two are fitted.
 
@@ -126,8 +128,8 @@ git -C kicad/libs/slimcdk submodule update --init --depth 1 espressif-kicad-libr
 Checks:
 
 ```bash
-kicad-cli sch erc --exit-code-violations kicad/mb-growatt-bridge.kicad_sch
-kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/mb-growatt-bridge.kicad_pcb
+kicad-cli sch erc --exit-code-violations kicad/masterbus-to-inverter.kicad_sch
+kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/masterbus-to-inverter.kicad_pcb
 ```
 
 DRC reports two known `lib_footprint_mismatch` warnings, for U1 and J4.

@@ -33,14 +33,14 @@ firmware.
 
 The pin pads lie behind the connector in the order of its pins, 8 on the left, in two staggered
 rows: the even pins in the row at the connector and the odd pins in the row behind it. One line of
-numbers on the silkscreen names them, each number in front of its pad. `L`, `H` and `GND` are in a
-third row behind those:
+numbers on the silkscreen names them, each number in front of its pad. `L`, `H` and `INVGND` are in
+a third row behind those:
 
 | Pad | Connected to | Stands behind pin |
 |---|---|---|
 | L | CAN_L | 6 |
 | H | CAN_H | 4 |
-| GND | isolated ground of the port | 2 |
+| INVGND | isolated ground of the port | 2 |
 | 8 to 1 | the connector pin of that number | |
 
 Every pad has a 1.0 mm plated hole. The pin pads are 2.2 mm across and the bus pads 2.4 mm. No
@@ -57,8 +57,8 @@ line with such a gap. A new board has no wires, so the port does nothing until t
   to the inverter.
 - Other equipment uses other pins: CANopen's RJ45 pinout has the pair on 1 and 2, and Victron's on 7
   and 8. Some ask for a ground as well. Take the pinout from the equipment's manual.
-- Growatt's two wires are straight and 4 mm long. Use insulated wire where a wire passes over
-  another pad or crosses another wire.
+- Growatt's two wires are 7 mm and 5 mm long and do not cross. The one from H to pin 4 runs
+  straight between the pads of pins 5 and 3.
 - Two pins wired to the same pad are joined to each other, so wire only the pins the bus needs.
 - With wires to pins 1 and 2 the port has the pinout of a MasterBus port. A MasterBus cable in it
   would then put the inverter's CAN controller on MasterBus at the wrong bit rate.
@@ -229,6 +229,10 @@ All ports are the same connector, so each cable will eventually land in the wron
 - An inverter cable in a MasterBus port joins the inverter's CAN pair through the two +12 V pins. The
   OR diode keeps the board's rail off it. The inverter link stops until the cable is moved.
 - Label all ports on the silkscreen and on the enclosure.
+- A port carries its full name on the board and on the lid: MASTERBUS, INVERTER, USB and SENSORS.
+  An LED carries a short one, PWR, STAT, MB or INV, because the lid has room for no more between
+  two LEDs. A test point or wire pad carries the name of its net without the underscore, such as
+  INV3V3 and INVGND.
 
 Separately, +12 V sits two pins from the MasterBus CAN pair, so a damaged plug or cable can short
 them. The MasterBus transceiver should tolerate at least 20 V on its bus pins. TCAN33x (+/-14 V) does
@@ -301,7 +305,7 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 - Sourcing order: JLCPCB's stock, then Global Sourcing, then consignment as a last resort.
 - Global Sourcing parts cannot be cancelled once paid and must reach JLCPCB's warehouse before
   assembly, so they are ordered after the schematic is frozen.
-- Design rules are in `kicad/mb-growatt-bridge.kicad_dru`. They are deliberately conservative, so that most
+- Design rules are in `kicad/masterbus-to-inverter.kicad_dru`. They are deliberately conservative, so that most
   manufacturers can build the board: 0.2 mm tracks and clearance, 0.3/0.6 mm vias, 0.5 mm to the board edge.
 
 ## Open
