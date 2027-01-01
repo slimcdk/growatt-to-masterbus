@@ -1156,7 +1156,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "JumperField_5x08"
+	(symbol "SolderJumperField_5x08"
 		(pin_numbers
 			(hide yes)
 		)
@@ -1164,11 +1164,11 @@
 			(offset 1.016)
 		)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "J"
+		(property "Reference" "JP"
 			(at -7.62 12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1179,7 +1179,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "JumperField_5x08"
+		(property "Value" "SolderJumperField_5x08"
 			(at 7.62 12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1190,7 +1190,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "mb_bridge:JumperField_5x08_P2.54mm"
+		(property "Footprint" "mb_bridge:SolderJumperField_5x08_P1.3mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1212,7 +1212,7 @@
 				)
 			)
 		)
-		(property "Description" "Jumper field, five rows of eight pins: each connector pin can be jumpered to CAN_H, CAN_L or ground"
+		(property "Description" "Field of solder jumpers: a solder bridge connects each connector pin to CAN_H, CAN_L or ground"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1223,7 +1223,7 @@
 				)
 			)
 		)
-		(symbol "JumperField_5x08_0_1"
+		(symbol "SolderJumperField_5x08_0_1"
 			(rectangle
 				(start -7.62 11.43)
 				(end 7.62 -11.43)
@@ -1236,7 +1236,7 @@
 				)
 			)
 		)
-		(symbol "JumperField_5x08_1_1"
+		(symbol "SolderJumperField_5x08_1_1"
 			(pin passive line
 				(at -10.16 8.89 0)
 				(length 2.54)

@@ -25,34 +25,35 @@ inverter. The firmware keeps its pin assignment, so the existing ESPHome configu
 
 ### Inverter port (RJ45, isolated CAN)
 
-The port is not tied to one make of inverter. A jumper field, J7, decides which of the eight pins
-carry the bus. Each pin can be jumpered to CAN_H, CAN_L or the port's isolated ground, and a pin
-without a jumper is not connected. Bit rate and protocol are set in the firmware.
+The port is not tied to one make of inverter. A field of solder jumpers, JP5, decides which of the
+eight pins carry the bus. A solder bridge connects a pin to CAN_H, CAN_L or the port's isolated
+ground, and a pin without a bridge is not connected. Bit rate and protocol are set in the firmware.
 
-J7 has five columns of eight pins, marked L, H and G on the silkscreen, with the rows numbered as
+JP5 has five columns of eight pads, marked L, H and G on the silkscreen, with the rows numbered as
 the connector's pins:
 
 | Column | Connected to |
 |---|---|
 | L | CAN_L |
-| unmarked, between L and H | connector pins 8 to 1 |
+| unmarked, between L and H | connector pins 8 to 1, pads with a small hole |
 | H | CAN_H |
 | unmarked, between H and G | the same connector pins |
 | G | isolated ground of the port |
 
-A jumper cap between a pin and the column beside it makes the connection.
+A blob of solder across the gap between a pin pad and the pad beside it makes the connection. All
+bridges are open on a new board. Solder wick opens one again.
 
 | Use | CAN_H | CAN_L | Ground |
 |---|---|---|---|
-| Growatt with the Pylontech protocol, as in this installation | 4 (blue) | 5 (blue/white) | none |
+| Growatt with the Pylontech protocol, as in this installation, printed beside the field | 4 (blue) | 5 (blue/white) | none |
 
 - The installation uses only this pair, at 500 kbit/s with standard identifiers. No ground wire runs
   to the inverter.
 - Other equipment uses other pins: CANopen's RJ45 pinout has the pair on 1 and 2, and Victron's on 7
   and 8. Some ask for a ground as well. Take the pinout from the equipment's manual.
-- Pins jumpered to the same column are joined to each other, so fit jumpers only on the pins the bus
-  needs.
-- With jumpers on pins 1 and 2 the port has the pinout of a MasterBus port. A MasterBus cable in it
+- Pins bridged to the same column are joined to each other, so bridge only the pins the bus needs.
+- A pinout the field does not cover can be wired by hand: the hole in a pin pad takes a thin wire.
+- With bridges on pins 1 and 2 the port has the pinout of a MasterBus port. A MasterBus cable in it
   would then put the inverter's CAN controller on MasterBus at the wrong bit rate.
 - The port is data only. The inverter has its own supply, and the board delivers no power to it. The
   isolated supply in this domain feeds only the bus side of the board's own transceiver, which cannot
@@ -204,7 +205,7 @@ outputs, and GPIO0 and 1 can also be analog inputs.
 | Domain | Contains |
 |---|---|
 | Board | ESP32-C6, MasterBus transceiver, buck, MasterBus 0 V |
-| Inverter | Bus side of the isolated transceiver, its isolated supply and the jumper field |
+| Inverter | Bus side of the isolated transceiver, its isolated supply and the solder jumper field |
 | USB | USB-C connector, ESD protection, fuse, USB-UART bridge, USB side of the digital isolator and of the 5 V converter |
 The inverter port uses an ISO7721 digital isolator and a TCAN3413 on an isolated 3.3 V rail, made by a
 B0305S-1WR3 and an SPX3819 LDO. This replaces ISO1044, which would need a regulated isolated 5 V. A
@@ -215,7 +216,7 @@ fitted 470 ohm resistor gives the module part of its 10 % minimum load.
 All ports are the same connector, so each cable will eventually land in the wrong one.
 
 - A MasterBus cable in the inverter port puts +12 V on pins 4 and 5 and 0 V on pins 3 and 6. With
-  jumpers on 4 and 5 only, the isolated side floats and no current path exists. With a ground jumper
+  bridges on 4 and 5 only, the isolated side floats and no current path exists. With a ground bridge
   on pin 3 or 6 as well, the transceiver sees 12 V between its bus pins and its ground, which is
   inside their +/-58 V rating.
 - An inverter cable in a MasterBus port joins the inverter's CAN pair through the two +12 V pins. The
@@ -257,8 +258,9 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
   `build_models.py`. `SOURCES.md` there lists them.
 - Eight test points, bare 1.5 mm pads named on the silkscreen: VIN, 3V3, GND, USB5V, EN, IO9, INV3V3
   and INVGND. Measure INV3V3 against INVGND and the others against GND.
-- J7 is one 40-pin header strip cut into five rows of eight, soldered by hand, with 2.54 mm jumper
-  caps. It stands beside the inverter port inside the enclosure, 9 mm tall.
+- JP5 is 40 pads of 1.0 x 1.5 mm with 0.3 mm gaps, 6.2 x 15.5 mm in all, beside the inverter port
+  inside the enclosure. It has no parts. The two pin pads of a row are joined on the back through a
+  0.4 mm plated hole in each.
 - The reset and boot buttons and the EN, IO9, GND and 3V3 test points are in the corner beside the
   module.
 - Four 3.2 mm holes at (4, 4), (96, 4), (3.7, 68.3) and (96.3, 68.3) mm from the top left corner.
