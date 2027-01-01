@@ -1,7 +1,7 @@
 name: Publish site
 
-# Builds the web site from docs/ and the board. It publishes the site on GitHub Pages once Pages is
-# turned on for the repository with GitHub Actions as its source. Until then it only builds.
+# Builds the web site from docs/ and the board and publishes it on GitHub Pages. In a fork without
+# Pages it only builds.
 on:
   push:
     branches: [main]

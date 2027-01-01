@@ -5,6 +5,9 @@ MasterBus and presents it to the inverter as a Pylontech low-voltage battery ove
 
 This repository holds the circuit board, the 3D-printed enclosure and the ESPHome configuration.
 
+The [project's web page](https://slimcdk.github.io/growatt-to-masterbus/) shows the board in 3D, with its layout and
+schematic: [explore the design](https://slimcdk.github.io/growatt-to-masterbus/explore.html).
+
 ![The unit mounted on a wooden panel](docs/images/enclosure.jpg)
 
 > **Status: prototype design.** The board has not been manufactured, and the enclosure has not been
@@ -120,7 +123,7 @@ DRC reports two known `lib_footprint_mismatch` warnings, for U1 and J4.
 | Check board | when `kicad/` changes | ERC and DRC, failing on anything but the two known warnings |
 | Build firmware | when `esphome/` changes, and monthly | Compiles the ESPHome configuration with placeholder secrets |
 | Production files | on a tag such as `rev-a`, or by hand | Makes Gerbers, parts list, placement file, schematic, assembly guide and STEP file. A tag also publishes them as a release, with the enclosure's STL files |
-| Publish site | when `docs/` or `kicad/` changes | Builds the web page with the board in 3D, and publishes it on GitHub Pages when Pages is turned on |
+| Publish site | when `docs/` or `kicad/` changes | Builds the web page with the board in 3D and publishes it on GitHub Pages |
 
 The parts list and placement file are in JLCPCB's format and hold only the SMD parts. Check the part
 rotations in JLCPCB's preview before you order.
