@@ -51,7 +51,7 @@ line with such a gap. A new board has no wires, so the port does nothing until t
 
 | Use | CAN_H | CAN_L | Ground |
 |---|---|---|---|
-| Growatt with the Pylontech protocol, as in this installation, printed beside the pads | 4 (blue) | 5 (blue/white) | none |
+| Growatt with the Pylontech protocol, as in this installation | 4 (blue) | 5 (blue/white) | none |
 
 - The installation uses only this pair, at 500 kbit/s with standard identifiers. No ground wire runs
   to the inverter.
@@ -258,7 +258,9 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 - A notch in the top edge, 46 x 6 mm from x = 8 to 54 mm, leaves the ESP32-C6 antenna free.
 - F.Cu and B.Cu have ground pours in the board domain, tied to the ground plane with stitching vias.
 - The silkscreen shows the version as Git commit and date, through the text variable `VERSION`. The
-  Production files workflow sets it, and it reads `dev` in the project itself.
+  Production files workflow sets it, and it reads `dev` in the project itself. The address of the
+  repository is printed under it. The board carries no product name and no pin assignment of one
+  make of inverter.
 - Every part with a body has a 3D model. Those that KiCad's library lacks are in
   `kicad/libs/3dmodels/`: the USB-C model is taken from another project, and the RJ45 jack, the sensor
   terminal, the two converters, the buttons and the inductor are drawn from their datasheets by

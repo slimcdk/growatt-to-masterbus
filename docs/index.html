@@ -7,7 +7,7 @@
 <meta name="description" content="Open hardware that lets a Growatt inverter use a Mastervolt lithium battery bank.">
 <meta property="og:title" content="Growatt to MasterBus">
 <meta property="og:description" content="A small unit that lets a Growatt inverter use a Mastervolt lithium battery bank.">
-<meta property="og:image" content="https://slimcdk.github.io/growatt-to-masterbus/images/enclosure.jpg">
+<meta property="og:image" content="https://slimcdk.github.io/masterbus-to-inverter/images/enclosure.jpg">
 <style>
 :root { --ink: #1d2a30; --muted: #54656d; --line: #d5dde0; --tint: #f3f5f7; --accent: #1f6b4f; }
 * { box-sizing: border-box; }
@@ -43,7 +43,7 @@ footer { padding-top: 26px; padding-bottom: 48px; color: var(--muted); font-size
   <div>
     <h1>Growatt to MasterBus</h1>
     <p class="lead">A small unit that lets a Growatt inverter use a Mastervolt lithium battery bank.</p>
-    <p><a class="button" href="https://github.com/slimcdk/growatt-to-masterbus">View the project on GitHub</a></p>
+    <p><a class="button" href="https://github.com/slimcdk/masterbus-to-inverter">View the project on GitHub</a></p>
   </div>
   <img src="images/enclosure.jpg" width="1600" height="1200" alt="Rendering of the white enclosure screwed to a wooden panel, connectors pointing down">
 </section>
@@ -91,14 +91,14 @@ footer { padding-top: 26px; padding-bottom: 48px; color: var(--muted); font-size
       <li>Four 4 mm wood screws hold the base</li>
       <li>Four M3 × 25 mm screws hold the lid and board</li>
     </ul>
-    <p><a href="https://github.com/slimcdk/growatt-to-masterbus/tree/main/enclosure">STL, STEP and FreeCAD files</a></p>
+    <p><a href="https://github.com/slimcdk/masterbus-to-inverter/tree/main/enclosure">STL, STEP and FreeCAD files</a></p>
   </div>
   <img src="images/exploded.jpg" width="1400" height="1700" loading="lazy" alt="Exploded view: base, circuit board, lid and four screws">
 </section>
 
 <section>
   <h2>The firmware</h2>
-  <p>The unit runs ESPHome. The repository has a <a href="https://github.com/slimcdk/growatt-to-masterbus/blob/main/esphome/growatt-to-masterbus.yaml">complete configuration</a>. Set these before you connect the inverter:</p>
+  <p>The unit runs ESPHome. The repository has a <a href="https://github.com/slimcdk/masterbus-to-inverter/blob/main/esphome/growatt-to-masterbus.yaml">complete configuration</a>. Set these before you connect the inverter:</p>
   <ol>
     <li>The address of your battery on MasterBus.</li>
     <li>Voltages and current limits from the battery's own specification. The inverter trusts these numbers, so both current limits are 0 A until you change them.</li>

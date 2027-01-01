@@ -5,8 +5,8 @@ MasterBus and presents it to the inverter as a Pylontech low-voltage battery ove
 
 This repository holds the circuit board, the 3D-printed enclosure and the ESPHome configuration.
 
-The [project's web page](https://slimcdk.github.io/growatt-to-masterbus/) shows the board in 3D, with its layout and
-schematic: [explore the design](https://slimcdk.github.io/growatt-to-masterbus/explore.html).
+The [project's web page](https://slimcdk.github.io/masterbus-to-inverter/) shows the board in 3D, with its layout and
+schematic: [explore the design](https://slimcdk.github.io/masterbus-to-inverter/explore.html).
 
 ![The unit mounted on a wooden panel](docs/images/enclosure.jpg)
 

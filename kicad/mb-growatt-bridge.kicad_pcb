@@ -29603,6 +29603,17 @@
 		(layer "Edge.Cuts")
 		(uuid "2d225cf1-6fc3-46af-aaf2-f73979b2b271")
 	)
+	(gr_text "github.com/slimcdk/masterbus-to-inverter"
+		(at 184.15 134 0)
+		(layer "F.SilkS")
+		(uuid "90c9989f-8416-4bce-81f7-06774ac1b1da")
+		(effects
+			(font
+				(size 1 0.85)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "EN"
 		(at 102 124.6 0)
 		(layer "F.SilkS")
@@ -29691,17 +29702,6 @@
 			)
 		)
 	)
-	(gr_text "GROWATT L-5 H-4"
-		(at 198.3 152.5 90)
-		(layer "F.SilkS")
-		(uuid "910ea709-7bca-47fb-ae7a-ae94416fd795")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
 	(gr_text "RESET"
 		(at 106 109 0)
 		(layer "F.SilkS")
@@ -29728,17 +29728,6 @@
 		(at 112.725262 159.161386 0)
 		(layer "F.SilkS")
 		(uuid "e07c581a-47ad-43db-acf6-4a2a15d4311b")
-		(effects
-			(font
-				(size 1.1 1.1)
-				(thickness 0.16)
-			)
-		)
-	)
-	(gr_text "MB-INVERTER BRIDGE A"
-		(at 129.5 128.399966 0)
-		(layer "F.SilkS")
-		(uuid "a37bbecb-053c-4d2a-acd4-dd438700c17f")
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -29944,17 +29933,6 @@
 			)
 		)
 	)
-	(gr_text "VER ${VERSION}"
-		(at 183 134 0)
-		(layer "F.SilkS")
-		(uuid "74293b3a-895f-49a5-9aff-7ddf8d57148a")
-		(effects
-			(font
-				(size 1.1 1.1)
-				(thickness 0.16)
-			)
-		)
-	)
 	(gr_text "S2PD"
 		(at 184.2 112.7 0)
 		(layer "F.SilkS")
@@ -29985,6 +29963,17 @@
 			(font
 				(size 1.1 1.1)
 				(thickness 0.16)
+			)
+		)
+	)
+	(gr_text "VER ${VERSION}"
+		(at 184.15 130.8 0)
+		(layer "F.SilkS")
+		(uuid "74293b3a-895f-49a5-9aff-7ddf8d57148a")
+		(effects
+			(font
+				(size 1.5 1.35)
+				(thickness 0.22)
 			)
 		)
 	)
