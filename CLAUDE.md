@@ -82,6 +82,9 @@ sim/run.py
 Rebuild the 3D models that KiCad's library lacks after changing `kicad/libs/3dmodels/build_models.py`,
 with `freecadcmd`. `SOURCES.md` beside it lists them. A new part without a model gets one there.
 
+The web site is `docs/` plus the KiCad files and a 3D export of the board. Build it with
+`.github/scripts/build_site.sh <directory>` and serve that directory to look at `explore.html`.
+
 Rebuild the enclosure after moving connectors, LEDs, holes or tall parts: update
 `enclosure/board_envelope.json`, then run `enclosure/build_enclosure.py` with `freecadcmd`.
 

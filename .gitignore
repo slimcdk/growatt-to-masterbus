@@ -18,6 +18,9 @@ fp-info-cache
 *.FCBak
 *.FCStd1
 
+# The web site as built by .github/scripts/build_site.sh
+_site/
+
 # Reports from local checks
 *.rpt
 drc.json

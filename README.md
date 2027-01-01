@@ -83,6 +83,7 @@ Before you connect the inverter:
 | `docs/schematic-review.md` | Review of the schematic against the datasheets and the firmware |
 | `sim/` | SPICE simulations of the power input, auto-program circuit, CAN levels, sensor channel and USB plug-in |
 | `docs/index.html` | The project's web page |
+| `docs/explore.html` | The board in 3D, its layout and its schematic, for the web page. `.github/scripts/build_site.sh` builds the site with the files it needs |
 | `kicad/` | KiCad 10 project and design rules |
 | `kicad/libs/` | Symbols, footprints and 3D models specific to this board |
 | `enclosure/` | FreeCAD model, STEP and STL files, and the scripts that build and render them |

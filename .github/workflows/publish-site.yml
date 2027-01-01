@@ -1,0 +1,58 @@
+name: Publish site
+
+# Builds the web site from docs/ and the board. It publishes the site on GitHub Pages once Pages is
+# turned on for the repository with GitHub Actions as its source. Until then it only builds.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "kicad/**", ".gitmodules", ".github/workflows/publish-site.yml", ".github/scripts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-site
+  cancel-in-progress: true
+
+env:
+  # The image with KiCad's 3D models, at the version the board is edited with.
+  KICAD_IMAGE: kicad/kicad:10.0.4-full
+
+jobs:
+  build:
+    # Our own runner is a privileged container on a home network. Once the repository is public, or when
+    # Dependabot proposes a change, the code may be a stranger's, so GitHub's runner takes the job.
+    runs-on: ${{ (github.event.repository.visibility == 'public' || github.event.pull_request.user.login == 'dependabot[bot]') && 'ubuntu-latest' || fromJSON('["self-hosted", "growatt"]') }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch KiCad libraries
+        run: .github/scripts/fetch_libraries.sh
+
+      - name: Build site
+        run: |
+          mkdir -p -m 777 _site/design
+          KICAD_CLI="docker run --rm -v $PWD:/work -w /work $KICAD_IMAGE kicad-cli" .github/scripts/build_site.sh _site
+          # Without the parts' 3D models the board alone is well under 2 MB.
+          test "$(stat -c %s _site/design/board.glb)" -gt 4000000
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.event.repository.has_pages
+    needs: build
+    runs-on: ${{ (github.event.repository.visibility == 'public' || github.event.pull_request.user.login == 'dependabot[bot]') && 'ubuntu-latest' || fromJSON('["self-hosted", "growatt"]') }}
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
