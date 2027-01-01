@@ -31,7 +31,7 @@ It never changes a setting on the battery bank. It does send read requests on Ma
 |---|---|
 | Controller | ESP32-C6-WROOM-1-N8, with the antenna over a notch in the board |
 | MasterBus | Two RJ45 ports connected pin to pin, so the bus continues through the unit. Not terminated in the unit |
-| Inverter | One RJ45 port, galvanically isolated, with 120 ohm termination. Solder jumpers choose which pins carry CAN |
+| Inverter | One RJ45 port, galvanically isolated, with 120 ohm termination. Wire jumpers on solder pads choose which pins carry CAN |
 | USB-C | Isolated serial port for programming and logs, and a second power source |
 | Power | 12 V from the MasterBus cable, or USB. The firmware reports the MasterBus voltage |
 | Sensors | Pluggable terminal for three phototransistors, and three spare IO pins inside |
@@ -47,17 +47,17 @@ All three RJ45 ports look alike. Check the label before you plug in a cable.
 
 ### Pins of the inverter port
 
-The inverter port suits other inverters than Growatt as far as the hardware goes. A field of solder
-jumpers beside it, JP5, connects any of the eight pins to CAN_H, CAN_L or the port's isolated ground.
-Its rows carry the pin numbers, and its columns are marked L, H and G. A blob of solder across the gap
-between a pin pad and the pad beside it makes the connection, and pins without one stay unconnected.
-All bridges are open on a new board, so the port does nothing until two are made.
+The inverter port suits other inverters than Growatt as far as the hardware goes. Eleven solder pads
+beside it, JP5, decide which pins carry the bus: one pad for each of the eight pins, numbered on the
+board, and one each for CAN_H, CAN_L and the port's isolated ground, marked H, L and GND. A short wire
+soldered from H, L or GND to a pin pad makes the connection, and pins without a wire stay unconnected.
+A new board has no wires, so the port does nothing until two are fitted.
 
 | Use | CAN_H | CAN_L | Ground |
 |---|---|---|---|
 | Growatt with the Pylontech protocol | 4 | 5 | none |
 
-Take the pins for other equipment from its manual, and bridge only the pins the bus needs.
+Take the pins for other equipment from its manual, and wire only the pins the bus needs.
 The firmware in this repository speaks the Pylontech protocol that Growatt expects.
 
 ## Enclosure

@@ -7240,7 +7240,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "mb_bridge:SolderJumperField_5x08"
+		(symbol "mb_bridge:WirePads_8_3"
 			(pin_numbers
 				(hide yes)
 			)
@@ -7263,7 +7263,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "SolderJumperField_5x08"
+			(property "Value" "WirePads_8_3"
 				(at 7.62 12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7274,7 +7274,7 @@
 					(justify right)
 				)
 			)
-			(property "Footprint" "mb_bridge:SolderJumperField_5x08_P1.3mm"
+			(property "Footprint" "mb_bridge:WirePads_8_3_P2.0mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7296,7 +7296,7 @@
 					)
 				)
 			)
-			(property "Description" "Field of solder jumpers: a solder bridge connects each connector pin to CAN_H, CAN_L or ground"
+			(property "Description" "Solder pads for wire jumpers: one pad for each of eight connector pins, and one each for CAN_H, CAN_L and ground"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7307,7 +7307,7 @@
 					)
 				)
 			)
-			(symbol "SolderJumperField_5x08_0_1"
+			(symbol "WirePads_8_3_0_1"
 				(rectangle
 					(start -7.62 11.43)
 					(end 7.62 -11.43)
@@ -7320,7 +7320,7 @@
 					)
 				)
 			)
-			(symbol "SolderJumperField_5x08_1_1"
+			(symbol "WirePads_8_3_1_1"
 				(pin passive line
 					(at -10.16 8.89 0)
 					(length 2.54)
@@ -7331,25 +7331,7 @@
 							)
 						)
 					)
-					(number "A1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 8.89 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B1"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7367,25 +7349,7 @@
 							)
 						)
 					)
-					(number "A2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 6.35 0)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B2"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7403,25 +7367,7 @@
 							)
 						)
 					)
-					(number "A3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 3.81 0)
-					(length 2.54)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B3"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7439,25 +7385,7 @@
 							)
 						)
 					)
-					(number "A4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 1.27 0)
-					(length 2.54)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B4"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7475,25 +7403,7 @@
 							)
 						)
 					)
-					(number "A5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 -1.27 0)
-					(length 2.54)
-					(name "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B5"
+					(number "5"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7511,25 +7421,7 @@
 							)
 						)
 					)
-					(number "A6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 -3.81 0)
-					(length 2.54)
-					(name "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B6"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7547,25 +7439,7 @@
 							)
 						)
 					)
-					(number "A7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 -6.35 0)
-					(length 2.54)
-					(name "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B7"
+					(number "7"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7583,25 +7457,7 @@
 							)
 						)
 					)
-					(number "A8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 -8.89 0)
-					(length 2.54)
-					(name "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "B8"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7619,133 +7475,7 @@
 							)
 						)
 					)
-					(number "H1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "CAN_H"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "H2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "CAN_H"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "H3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "CAN_H"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "H4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "CAN_H"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "H5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "CAN_H"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "H6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "CAN_H"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "H7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "CAN_H"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "H8"
+					(number "H"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7763,133 +7493,7 @@
 							)
 						)
 					)
-					(number "L1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "CAN_L"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "L2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "CAN_L"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "L3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "CAN_L"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "L4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "CAN_L"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "L5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "CAN_L"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "L6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "CAN_L"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "L7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "CAN_L"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "L8"
+					(number "L"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7907,133 +7511,7 @@
 							)
 						)
 					)
-					(number "G1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -5.08 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "G2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -5.08 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "G3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -5.08 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "G4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -5.08 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "G5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -5.08 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "G6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -5.08 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "G7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 -5.08 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "G8"
+					(number "G"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -39211,7 +38689,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mb_bridge:SolderJumperField_5x08")
+		(lib_id "mb_bridge:WirePads_8_3")
 		(at 553.72 289.56 0)
 		(unit 1)
 		(body_style 1)
@@ -39220,7 +38698,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "46b3ccd7-d875-4702-86fd-23274cf0c564")
+		(uuid "9bf1d058-6ae3-40f8-a72e-488af4d73ac5")
 		(property "Reference" "JP5"
 			(at 548.64 275.59 0)
 			(show_name no)
@@ -39241,7 +38719,7 @@
 				)
 			)
 		)
-		(property "Footprint" "mb_bridge:SolderJumperField_5x08_P1.3mm"
+		(property "Footprint" "mb_bridge:WirePads_8_3_P2.0mm"
 			(at 553.72 289.56 0)
 			(hide yes)
 			(show_name no)
@@ -39274,125 +38752,38 @@
 				)
 			)
 		)
-		(pin "A1"
-			(uuid "0c8df230-99e1-464a-a39b-618dcd24c264")
+		(pin "1"
+			(uuid "9686b146-9387-4534-954f-42a6dad360ba")
 		)
-		(pin "B1"
-			(uuid "763e2753-63d6-4f9c-b342-495e7f074439")
+		(pin "2"
+			(uuid "67152f75-d3e6-4f0a-9c90-acfa3bfaf330")
 		)
-		(pin "A2"
-			(uuid "66c99c81-7791-42a8-b082-1e1f70c49c3c")
+		(pin "3"
+			(uuid "1cb3a0b6-80d7-45dd-9660-706226102f66")
 		)
-		(pin "B2"
-			(uuid "2db9a75b-d34f-4de9-a06d-fa0597966996")
+		(pin "4"
+			(uuid "b19e9b04-2088-4535-a1b7-ee065b7fc01f")
 		)
-		(pin "A3"
-			(uuid "cd15cc61-ef4d-470a-8181-815f0265ad33")
+		(pin "5"
+			(uuid "c795a59d-cffa-4656-91dc-13c69dc915fd")
 		)
-		(pin "B3"
-			(uuid "b55135b9-380e-44b4-87df-25984a7b22db")
+		(pin "6"
+			(uuid "b5fddbd5-2073-4b32-a6dd-b4a04bac9e91")
 		)
-		(pin "A4"
-			(uuid "5267581f-3cc2-4d74-b621-0ea8c5e1a26f")
+		(pin "7"
+			(uuid "043da81a-b8f3-40af-b0b2-2b27ef64d3fe")
 		)
-		(pin "B4"
-			(uuid "1763eafa-172c-4875-af5d-5457904e0fb9")
+		(pin "8"
+			(uuid "deb51f86-64cb-48a5-b2aa-ec2fb566f5ed")
 		)
-		(pin "A5"
-			(uuid "74a36c99-41bc-4edf-b190-c3414bdd08f3")
+		(pin "H"
+			(uuid "5ffacfa0-8e22-4d07-9bad-ea8a82b03ae3")
 		)
-		(pin "B5"
-			(uuid "32919f5f-1821-4a4c-bb17-97edab28d0c8")
+		(pin "L"
+			(uuid "dfb4dbdf-336c-49e5-ab3f-9fed60f2d73b")
 		)
-		(pin "A6"
-			(uuid "cd6a8757-05fb-4f60-ab49-2e6d258dc32c")
-		)
-		(pin "B6"
-			(uuid "c4b20399-0a7a-4b31-a66e-e5271e754821")
-		)
-		(pin "A7"
-			(uuid "d3943982-3144-4394-bef2-6bafda3995a1")
-		)
-		(pin "B7"
-			(uuid "20106c5d-c4d4-402e-969c-2dac53055337")
-		)
-		(pin "A8"
-			(uuid "eeb7f0a6-eab5-48b7-a0f0-f13966a5f74e")
-		)
-		(pin "B8"
-			(uuid "c9fe248d-5257-4bf6-aa1f-faf854de674b")
-		)
-		(pin "H1"
-			(uuid "9c4cbf9a-6427-4e8c-b693-8de1c7fcb107")
-		)
-		(pin "H2"
-			(uuid "4fcc079d-2eae-4259-8c1f-2a15745d1c5b")
-		)
-		(pin "H3"
-			(uuid "076d55ec-50af-4f63-8678-c0cd1e86ee6f")
-		)
-		(pin "H4"
-			(uuid "867192b0-bef8-41d3-8d89-554af67670ef")
-		)
-		(pin "H5"
-			(uuid "a39dc6f4-145e-46ba-82e4-097c67aab472")
-		)
-		(pin "H6"
-			(uuid "a426f82b-4e57-43ad-8ea1-5415a2cfba45")
-		)
-		(pin "H7"
-			(uuid "9689b085-08bd-4edf-9cca-29a92d209bf7")
-		)
-		(pin "H8"
-			(uuid "6b02f18f-502d-471b-a829-19530d4a6eb0")
-		)
-		(pin "L1"
-			(uuid "a58f1ec3-a90f-4052-a843-d54aca4bed74")
-		)
-		(pin "L2"
-			(uuid "e3811c6c-46e2-40d8-9a03-ab81404e2d7e")
-		)
-		(pin "L3"
-			(uuid "e35690c9-ae19-4b31-9a90-d5cdf4a08dee")
-		)
-		(pin "L4"
-			(uuid "e4cedf6b-8acf-4a01-b475-3ad65fc2579f")
-		)
-		(pin "L5"
-			(uuid "694b435f-4bac-4b3f-b08b-572184905fa3")
-		)
-		(pin "L6"
-			(uuid "759090ba-d6d5-4ef2-b753-9b023f6b0c17")
-		)
-		(pin "L7"
-			(uuid "eac7f86e-7b2f-4a1e-a44d-0741ca143466")
-		)
-		(pin "L8"
-			(uuid "6fabe32c-387d-4423-9a56-8d11c483719d")
-		)
-		(pin "G1"
-			(uuid "a89cdbb3-420f-430f-ad7b-6faab9a18c57")
-		)
-		(pin "G2"
-			(uuid "2823fc73-e7e4-4594-bf4e-ca44b1da2320")
-		)
-		(pin "G3"
-			(uuid "1badcac3-7b76-46cd-9a24-ea3dd14d6637")
-		)
-		(pin "G4"
-			(uuid "4612d7ed-1da9-480d-812a-67d8b84b7fb6")
-		)
-		(pin "G5"
-			(uuid "5453d917-68ad-49cf-94c1-b0e7389b0657")
-		)
-		(pin "G6"
-			(uuid "337a7b9e-0ec3-4d3b-950c-b69382d71273")
-		)
-		(pin "G7"
-			(uuid "edb3f8b6-2226-421a-b9d9-98b1295e5d84")
-		)
-		(pin "G8"
-			(uuid "642bb567-ddde-4b61-b79f-fd68ddf21588")
+		(pin "G"
+			(uuid "6dcc07f6-72ba-467b-aa73-56a46b4ca5d3")
 		)
 		(instances
 			(project "mb-growatt-bridge"
@@ -39411,7 +38802,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b84761d7-7a0d-4e04-8f28-7e5cdbe87814")
+		(uuid "8b17c115-1403-4e96-b7b5-c7a548ff5051")
 	)
 	(label "INV_P1"
 		(at 533.4 280.67 0)
@@ -39421,7 +38812,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c4babab5-43ea-4f2e-8022-ae0f37243432")
+		(uuid "12638406-8d73-4e19-a63a-1419ab6288f4")
 	)
 	(wire
 		(pts
@@ -39431,7 +38822,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6499bef1-1bf6-45e8-8f50-572d5e505b82")
+		(uuid "c9138ea1-332b-41f9-821f-dbbe87b71ff4")
 	)
 	(label "INV_P2"
 		(at 533.4 283.21 0)
@@ -39441,7 +38832,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4b5f0f8d-04ba-41d3-b6b6-264c9c2f3721")
+		(uuid "ee273514-8de0-4183-aab7-be041821ec65")
 	)
 	(wire
 		(pts
@@ -39451,7 +38842,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "10d81748-a0f0-48b3-8c23-1d8af3f8e73d")
+		(uuid "95669005-23f6-4ef7-abc5-2ef2929eb6e5")
 	)
 	(label "INV_P3"
 		(at 533.4 285.75 0)
@@ -39461,7 +38852,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4390dde8-8883-4fbc-a4aa-cdbbc5635413")
+		(uuid "e3812ea1-0ecb-46cc-b336-9e1130d16a5f")
 	)
 	(wire
 		(pts
@@ -39471,7 +38862,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "05f1af4d-137a-4581-a24c-a5301e9afd67")
+		(uuid "2e6f2efe-020a-40f6-9f6a-78462bbca815")
 	)
 	(label "INV_P4"
 		(at 533.4 288.29 0)
@@ -39481,7 +38872,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1ddd0248-76f7-4fa5-9df5-4dbc0aeadc89")
+		(uuid "17bec647-bd11-4412-98ac-2b2f07388d8d")
 	)
 	(wire
 		(pts
@@ -39491,7 +38882,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f79f3adb-1d40-49f7-94a0-6a71a5f6a43e")
+		(uuid "da2e32e2-a411-4eef-b94b-21b13d7e8dcc")
 	)
 	(label "INV_P5"
 		(at 533.4 290.83 0)
@@ -39501,7 +38892,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4fb528b3-cd5c-49e3-843f-3003a668a7c5")
+		(uuid "2c1c159e-3c48-4fdf-9671-1f16a73b55e1")
 	)
 	(wire
 		(pts
@@ -39511,7 +38902,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4d250399-cc56-4bde-bf04-d97dec256c15")
+		(uuid "9a075f72-83d3-482e-bb0b-f4986136431a")
 	)
 	(label "INV_P6"
 		(at 533.4 293.37 0)
@@ -39521,7 +38912,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "dc8d2ea9-4ab3-4b7f-b824-8362901f7a0b")
+		(uuid "9e821208-4cf3-484b-9170-7d89262d4aec")
 	)
 	(wire
 		(pts
@@ -39531,7 +38922,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d24c584d-1414-4883-8d5c-4d0a6755de81")
+		(uuid "358a0672-acdd-418a-93a9-b3bb2d0bac4e")
 	)
 	(label "INV_P7"
 		(at 533.4 295.91 0)
@@ -39541,7 +38932,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6108e12d-b496-4854-a373-0ccd2f17904f")
+		(uuid "91e0c54c-51d3-4158-83d5-8b80cbb9501b")
 	)
 	(wire
 		(pts
@@ -39551,7 +38942,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d8c064f3-5266-4662-ad30-f61d4174a641")
+		(uuid "916ddf90-d080-4ac8-83a9-4cf990c7873f")
 	)
 	(label "INV_P8"
 		(at 533.4 298.45 0)
@@ -39561,7 +38952,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fdb70327-1496-4fc2-816d-a6b61fb685d7")
+		(uuid "94c72273-d4b4-42de-8fa8-cfeb0619b67c")
 	)
 	(wire
 		(pts
@@ -39571,7 +38962,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "edb29273-92d0-4140-a9b0-272027c7128b")
+		(uuid "dcedfdac-8d18-452d-a443-aa2f0e49ed8c")
 	)
 	(label "INV_CANH"
 		(at 566.42 284.48 0)
@@ -39581,7 +38972,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8fef6dd7-6b7c-4705-ab04-b0d3cb8c1a03")
+		(uuid "4d310b57-c289-4636-92b6-15d553d1886f")
 	)
 	(wire
 		(pts
@@ -39591,7 +38982,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "45292cfd-2c9a-4247-8366-7781c6a0fa3e")
+		(uuid "740b3b32-d0b4-4530-9e8a-58e6414da173")
 	)
 	(label "INV_CANL"
 		(at 566.42 289.56 0)
@@ -39601,7 +38992,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "275ff353-1dc8-4760-ac8f-31fa2f083b23")
+		(uuid "91d4c980-b52b-4ac4-859f-dc7a69ab868c")
 	)
 	(wire
 		(pts
@@ -39611,7 +39002,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ded390ef-9543-4a5f-a8f6-f90d4450166c")
+		(uuid "1900559d-b426-44f4-ae22-f860178dca52")
 	)
 	(wire
 		(pts
@@ -39621,7 +39012,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "34f9fd83-a01e-49f3-ac42-d6d9798145f1")
+		(uuid "595cdcb2-0874-4456-bca7-ad1dcee5f21c")
 	)
 	(symbol
 		(lib_id "mb_bridge:INV_GND")
@@ -39633,7 +39024,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "84401bf1-4cbc-4f6f-9b5b-76d36e6752e3")
+		(uuid "fa8b02e8-cd60-4e73-a28a-a6ac11aa7888")
 		(property "Reference" "#PWR132"
 			(at 568.96 297.18 0)
 			(hide yes)
@@ -39689,7 +39080,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "bd0652ec-d424-4b8d-bd9e-3ec2023b1f5b")
+			(uuid "c85b649d-9e1f-473b-8030-d90c71bee1a4")
 		)
 		(instances
 			(project "mb-growatt-bridge"
@@ -39700,7 +39091,7 @@
 			)
 		)
 	)
-	(text "JP5 is a field of solder jumpers, all open. A solder bridge from a pin pad to the pad beside it\nconnects that connector pin to CAN_H, CAN_L or the isolated ground. Pins without a bridge are\nleft open. Growatt and Pylontech: pin 4 to H and pin 5 to L, with no ground."
+	(text "JP5 is eleven solder pads: one for each connector pin, and one each for CAN_H, CAN_L and the\nisolated ground. A wire soldered from one of the three to a pin pad connects that pin. Pins\nwithout a wire are left open. Growatt and Pylontech: H to pin 4 and L to pin 5, with no ground."
 		(exclude_from_sim yes)
 		(at 452.12 265.43 0)
 		(effects
@@ -39709,7 +39100,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "576416b0-7a30-4d08-84f9-92f21473a982")
+		(uuid "9b281007-fe79-4c23-8e2e-29cb71fa7b36")
 	)
 	(sheet_instances
 		(path "/"
