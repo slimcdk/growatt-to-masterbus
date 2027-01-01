@@ -3467,7 +3467,7 @@
 			(uuid "3d6d9015-c6bc-4d08-8fb7-2402e4ed52c9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7915,7 +7915,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/KH-RJ45-56-8P8C-D.step"
 			(offset
-				(xyz 0 -0.64 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -18507,7 +18507,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/KH-RJ45-56-8P8C-D.step"
 			(offset
-				(xyz 0 -0.64 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -18964,7 +18964,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/KH-RJ45-56-8P8C-D.step"
 			(offset
-				(xyz 0 -0.64 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -21130,7 +21130,7 @@
 			(uuid "43e3c123-df18-4d46-9541-f29cfcead26c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -23210,7 +23210,7 @@
 			(uuid "199daed1-1223-4b57-9c58-f8a1239d2440")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Taiyo-Yuden_NR-50xx.step"
+		(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/NRS5040.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24805,6 +24805,17 @@
 			(uuid "a67b5c7e-e2c0-4398-88e6-7bbadb7d3d45")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/DB2ERC-3.81-9P.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
@@ -25381,6 +25392,17 @@
 			(uuid "641388fe-a647-4b5e-bab0-c4973cacd70f")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/BxxxxS-2WR3.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -29146,6 +29168,17 @@
 			(uuid "4908491a-4503-4ade-a330-7fd954043c26")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/BxxxxS-1WR3.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(gr_line
 		(start 100 100)

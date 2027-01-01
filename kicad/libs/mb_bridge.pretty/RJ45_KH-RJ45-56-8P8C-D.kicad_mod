@@ -394,7 +394,7 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/KH-RJ45-56-8P8C-D.step"
 		(offset
-			(xyz 0 -0.64 0)
+			(xyz 0 0 0)
 		)
 		(scale
 			(xyz 1 1 1)

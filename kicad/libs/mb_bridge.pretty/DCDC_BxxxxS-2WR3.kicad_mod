@@ -166,4 +166,15 @@
 		(uuid "49cb3adf-868a-424a-98c3-2926fa9e4d00")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/3dmodels/mb_bridge.3dshapes/BxxxxS-2WR3.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

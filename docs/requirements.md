@@ -227,7 +227,10 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 - F.Cu and B.Cu have ground pours in the board domain, tied to the ground plane with stitching vias.
 - The silkscreen shows the version as Git commit and date, through the text variable `VERSION`. The
   Production files workflow sets it, and it reads `dev` in the project itself.
-- USB-C and RJ45 3D models are in `kicad/libs/3dmodels/`, with their origin in `SOURCES.md` there.
+- Every part with a body has a 3D model. Those that KiCad's library lacks are in
+  `kicad/libs/3dmodels/`: the USB-C model is taken from another project, and the RJ45 jack, the sensor
+  terminal, the two converters, the buttons and the inductor are drawn from their datasheets by
+  `build_models.py`. `SOURCES.md` there lists them.
 - Eight test points, bare 1.5 mm pads named on the silkscreen: VIN, 3V3, GND, USB5V, EN, IO9, GW3V3
   and GWGND. Measure GW3V3 against GWGND and the others against GND.
 - The reset and boot buttons and the EN, IO9, GND and 3V3 test points are in the corner beside the
@@ -246,8 +249,8 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 - The lid has light tubes for the four LEDs, side vents and openings for all external connectors.
   The buttons and test points are reached with the lid off.
 - Print the base with its back on the bed and the lid with its top on the bed.
-- `enclosure/board_envelope.json` holds component envelopes taken from the board. Heights of parts
-  without a checked 3D model are estimates.
+- `enclosure/board_envelope.json` holds component envelopes taken from the board. The height of the
+  sensor terminal, 10.5 mm, is an estimate that leaves room for its plug. The header alone is 7.3 mm.
 - `enclosure/render_images.py` makes the images in `docs/images/` from a GLB export of the board and
   the STL files.
 
