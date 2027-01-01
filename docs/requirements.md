@@ -61,6 +61,8 @@ inverter. The firmware keeps its pin assignment, so the existing ESPHome configu
 - The auto-program transistors sit on the board side. Normally closed solder jumpers in the EN and
   GPIO9 lines allow auto-program to be cut. 470 ohm in the EN line keeps the current into the
   isolator's output within its rating when the EN capacitor is discharged.
+- A reset button on EN and a boot button on GPIO9 sit on the board, inside the enclosure. They reset
+  the ESP and start the bootloader by hand when the auto-program path cannot.
 - Test on the first boards that opening the port and rebooting the Pi do not reset the ESP. A reset
   interrupts battery data to the inverter.
 - 5.1 kohm on each of CC1 and CC2, both D+/D- orientations joined, ESD protection and a VBUS fuse.
@@ -78,12 +80,14 @@ inverter. The firmware keeps its pin assignment, so the existing ESPHome configu
 | Contactor LED sensors 1 / 2 / 3 (ADC1 channels 2 / 3 / 6) | 2 / 3 / 6 |
 | Spare IO 1 / 2 (ADC1 channels 0 / 1) | 0 / 1 |
 | Spare IO 3 (digital only) | 10 |
+| MasterBus supply voltage (ADC1 channel 4) | 4 |
 
 Module: ESP32-C6-WROOM-1-N8 (LCSC C5366877), 8 MB flash, PCB antenna, 18.0 x 25.5 x 3.1 mm. Every pin
 above is on this module. It has no GPIO14. GPIO11 is also free.
 
-The pins avoid the strapping pins GPIO4, 5, 8, 9 and 15 and the USB pins GPIO12 and 13. GPIO6 and 7
-double as JTAG, which this board does not use.
+The signal pins avoid the strapping pins GPIO8, 9 and 15 and the USB pins GPIO12 and 13. GPIO4 and 5
+are strapping pins only for SDIO timing, which this board does not use, so GPIO4 measures the supply
+voltage and GPIO5 is free. GPIO6 and 7 double as JTAG, which this board does not use.
 
 Place the module at a board edge with the antenna outward, no copper under the antenna, and connectors
 and other metal away from it. KiCad's stock libraries lack this module, so its symbol, footprint and
@@ -164,6 +168,10 @@ outputs, and GPIO0 and 1 can also be analog inputs.
 - Buck: AP63203WU, 3.8 to 32 V input. Its datasheet recommends 3.9 uH. The schematic uses 4.7 uH
   because no 3.9 uH part was found in stock. Confirm this on the first boards.
 - MasterBus input protection: 0.35 A resettable fuse and SMAJ24A.
+- The firmware measures the MasterBus voltage after the fuse and ahead of the OR diode: 100 kohm and
+  10 kohm divide it by 11 to GPIO4, with 100 nF at the pin. 20 V gives 1.82 V. It reads 0 V when the
+  board runs from USB alone, so a sagging or missing bus supply shows as a reading and not only as a
+  reboot.
 - Budget against the 200 mA limit. WiFi peaks of about 350 mA at 3.3 V come to roughly 225 mA from a
   6 V bus before the isolated supply is counted, so input bulk capacitance is required and inrush
   has to be limited.
@@ -220,6 +228,10 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 - The silkscreen shows the version as Git commit and date, through the text variable `VERSION`. The
   Production files workflow sets it, and it reads `dev` in the project itself.
 - USB-C and RJ45 3D models are in `kicad/libs/3dmodels/`, with their origin in `SOURCES.md` there.
+- Eight test points, bare 1.5 mm pads named on the silkscreen: VIN, 3V3, GND, USB5V, EN, IO9, GW3V3
+  and GWGND. Measure GW3V3 against GWGND and the others against GND.
+- The reset and boot buttons and the EN, IO9, GND and 3V3 test points are in the corner beside the
+  module.
 - Four 3.2 mm holes at (4, 4), (96, 4), (3.7, 68.3) and (96.3, 68.3) mm from the top left corner.
 
 ## Enclosure
@@ -232,6 +244,7 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 - Mount it on wood or another non-metallic surface, and keep metal away from the bay.
 - Four M3 x 25 mm screws pass through the lid and board into 2.5 mm pilot holes in the base.
 - The lid has light tubes for the four LEDs, side vents and openings for all external connectors.
+  The buttons and test points are reached with the lid off.
 - Print the base with its back on the bed and the lid with its top on the bed.
 - `enclosure/board_envelope.json` holds component envelopes taken from the board. Heights of parts
   without a checked 3D model are estimates.

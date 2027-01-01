@@ -177,6 +177,18 @@ sensor:
     update_interval: 1s
     entity_category: diagnostic
 
+  # MasterBus voltage after the fuse, through 100 kohm and 10 kohm. It reads 0 V on USB power alone.
+  - platform: adc
+    id: masterbus_supply
+    pin: GPIO4
+    name: MasterBus supply voltage
+    attenuation: 12db
+    update_interval: 10s
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    filters:
+      - multiply: 11.0
+
 binary_sensor:
   - platform: bms_emulator
     inverter_online:

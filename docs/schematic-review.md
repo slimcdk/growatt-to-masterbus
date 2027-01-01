@@ -1,7 +1,9 @@
 # Schematic review, revision A
 
 Reviewed on 2026-12-31 against commit `f16beae`. The board has not been ordered. Findings 1 to 4 were
-changed on the board the same day, and the figures below are for the board after that change.
+changed on the board the same day, and the figures below are for the board after that change. The
+input voltage divider, the test points and the two buttons named under the observations were added
+on 2027-01-01.
 
 The review covers the electrical connections, the pins and values around every IC against its
 datasheet, and what the ESPHome configuration can and cannot do with the hardware. `sim/` holds the
@@ -46,6 +48,7 @@ should be measured on the first boards.
 | Log and flashing | GPIO16 TX, GPIO17 RX, ISO7741, CP2102N | `logger` on UART0 | Match |
 | LEDs | GPIO18, 19 and 7, active high, 1.4 mA | `status_led` and two `gpio` outputs, not inverted | Match |
 | Contactor sensors | GPIO2, 3 and 6, ADC1 channels 2, 3 and 6 | `adc` at 12 dB, threshold 1.0 V | Match, see below |
+| MasterBus supply voltage | GPIO4, ADC1 channel 4, through 100 kohm and 10 kohm | `adc` at 12 dB, multiplied by 11 | Added after the review |
 | Boot | GPIO8 pulled up, GPIO9 on its internal pull-up, EN with 10 kohm and 1 uF | | EN rises 14 ms after the rail, 50 us needed |
 
 - The sensor inputs float until the pull-down resistors R10, R16 and R22 are fitted by hand. Until
@@ -53,22 +56,25 @@ should be measured on the first boards.
   1.0 V at about 20 uA and saturates near 70 uA. 10 kohm gives 1.0 V at 100 uA.
 - ESP-IDF turns the pad's pull resistors off when a pin is used by the ADC, so the internal pull-down
   cannot replace the resistor.
-- The firmware cannot measure the input voltage. A divider from the input rail to GPIO4 or GPIO5
-  would let it report a sagging MasterBus supply, which is otherwise only seen as a reboot.
+- The firmware could not measure the input voltage, so a sagging MasterBus supply was only seen as a
+  reboot. Added after the review: R44 and R45 divide the voltage after the fuse by 11 to GPIO4, with
+  C29 at the pin. 6 V gives 0.55 V, 12 V gives 1.09 V and 20 V gives 1.82 V. At the 38.9 V clamp level
+  of SMAJ24A the pin sees 3.5 V through 100 kohm, which is harmless.
 - STB on both transceivers is tied low, so the firmware cannot silence a transceiver in hardware.
   `mode: LISTENONLY` does it in software.
-- The spare channels GPIO0, 1 and 10 and the free pins GPIO4, 5, 11 and 15 are unused.
+- The spare channels GPIO0, 1 and 10 and the free pins GPIO5, 11 and 15 are unused.
 
 ### Smaller observations
 
-- The board has no test points. Pads on the input rail, 3.3 V, EN, GPIO9, GW_3V3 and USB_ISO_5V would
-  make the measurements above much easier.
+- The board had no test points. Added after the review: VIN, 3V3, GND, USB5V, EN, IO9, GW3V3 and
+  GWGND, which cover the measurements above.
 - The Growatt domain has no path to bleed off static charge. That follows from the requirement that
   it floats. A 1 Mohm resistor across the barrier is a common addition if it ever causes trouble.
 - The CAN lines have no external protection or filtering. TCAN3413 itself withstands 58 V and 10 kV
   contact discharge on its bus pins.
-- There is no reset or boot button. The auto-program circuit and a power cycle are the only ways to
-  reset the ESP.
+- There was no reset or boot button, so the auto-program circuit and a power cycle were the only ways
+  to reset the ESP. Added after the review: SW1 on EN and SW2 on GPIO9. The pads of TS-1187A were
+  checked against its drawing.
 - 4.7 uH against the recommended 3.9 uH gives 1.0 A of ripple at 12 V. At the full 2 A the peak is at most
   2.8 A, below the inductor's 3.1 A. At the board's real load the peak is about 1.3 A.
 
@@ -107,7 +113,7 @@ not from the original part's maker.
 | Schematic analyzer | 0 errors, 4 warnings. All four follow from the design: the Growatt port has no ground pin, and the USB fuse sits between the connector and its capacitors and protection |
 | Generated SPICE benches | 15 pass, 5 informative, 0 fail |
 | `sim/run.py` | Figures quoted above |
-| Board analyzer, EMC and thermal checks | Run, not reviewed here. They report no fiducials, no test points and parts close to the board edge |
+| Board analyzer, EMC and thermal checks | Run, not reviewed here. They reported no fiducials, no test points and parts close to the board edge. Test points have since been added |
 
 ## Not done
 
@@ -118,4 +124,5 @@ not from the original part's maker.
 - The firmware was compiled but not run. Nothing was sent on MasterBus.
 - Component lifecycle and stock were not checked again.
 - The layout was not reviewed. The parts added and moved for findings 1, 2 and 4 pass the design
-  rules, and nothing else on the board was moved.
+  rules, and nothing else on the board was moved. The parts added on 2027-01-01 pass them too. Ten
+  ground stitching vias were removed to make room for them.

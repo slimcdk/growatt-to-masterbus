@@ -18,6 +18,10 @@ Rdamp n1 n2 50
 Rfuse n2 fz {rfuse}
 D11   0 fz DTVS
 D12   fz vs DSCH
+* MasterBus voltage monitor to GPIO4. It sits ahead of D12 and loads only the MasterBus source
+R44   fz mon 100k
+R45   mon 0 10k
+C29   mon 0 100n
 
 M1    vin g vs AO3401A
 R27   g vs {r27}

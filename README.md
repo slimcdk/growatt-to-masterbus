@@ -30,9 +30,10 @@ It never changes a setting on the battery bank. It does send read requests on Ma
 | MasterBus | Two RJ45 ports connected pin to pin, so the bus continues through the unit. Not terminated in the unit |
 | Growatt | One RJ45 port, galvanically isolated, with 120 ohm termination |
 | USB-C | Isolated serial port for programming and logs, and a second power source |
-| Power | 12 V from the MasterBus cable, or USB |
+| Power | 12 V from the MasterBus cable, or USB. The firmware reports the MasterBus voltage |
 | Sensors | Pluggable terminal for three phototransistors, and three spare IO pins inside |
 | Indicators | Power, status, MasterBus link and Growatt link |
+| Service | Reset and boot buttons and eight test points, inside the enclosure |
 | Board | 100 x 72 mm, four layers, all parts on the top side |
 
 The full schematic is in [docs/schematic.pdf](docs/schematic.pdf).

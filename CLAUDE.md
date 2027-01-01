@@ -43,6 +43,8 @@ comments, commit messages, pull requests, documentation and file names - is in E
 - Three phototransistor channels read the LEDs on the contactor modules, whose state MasterBus does
   not report. Nothing is wired into the modules. Three spare GPIOs go to an internal header.
 - All six IO channels have hand-soldered pull-up and pull-down footprints, left unpopulated.
+- GPIO4 measures the MasterBus voltage after the fuse, through a 100 kohm and 10 kohm divider.
+- Reset and boot buttons and eight test points are for service and sit inside the enclosure.
 - Every symbol carries `Manufacturer` and `MPN`. `LCSC Part #` is added when JLCPCB stocks the part.
 - KiCad's stock libraries come first, then the owner's `slimcdk/kicad-libraries`, a submodule at
   `kicad/libs/slimcdk`, then `kicad/libs/mb_bridge.*`. Its Espressif, `slimc` and `generated-lcsc`
