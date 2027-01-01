@@ -55,7 +55,7 @@
   "self_intersections": false
  },
  "lid_mesh": {
-  "facets": 13722,
+  "facets": 13070,
   "solid": true,
   "non_manifold": false,
   "self_intersections": false

@@ -1,6 +1,7 @@
 # Working in this repository
 
-PCB and 3D-printed enclosure for a MasterBus to Growatt bridge built around an ESP32-C6. KiCad 10 for
+PCB and 3D-printed enclosure for a MasterBus to inverter bridge built around an ESP32-C6. It was made
+for a Growatt inverter, and the project keeps that name. KiCad 10 for
 the board, FreeCAD for the enclosure, JLCPCB for fabrication and assembly. The owner prints the
 enclosure.
 
@@ -31,15 +32,16 @@ comments, commit messages, pull requests, documentation and file names - is in E
 - The firmware pin assignment in `docs/requirements.md` is fixed. Do not swap MCU pins to ease
   routing, whatever a skill suggests.
 - 12 V comes from the MasterBus cable. USB-C is a second power source, diode-ORed ahead of one buck.
-- The Growatt port is galvanically isolated and uses only pin 4 (blue, CAN_H) and pin 5 (blue/white,
-  CAN_L).
+- The inverter port is galvanically isolated. The jumper field J7 connects any of its eight pins to
+  CAN_H, CAN_L or the isolated ground. Growatt uses pin 4 (blue, CAN_H) and pin 5 (blue/white, CAN_L)
+  and no ground. Nets and labels of this domain are named `INV`, not after a make of inverter.
 - USB-C reaches the ESP through a CP2102N on UART0, not through native USB, so it keeps working when
   the firmware has crashed. The cable stays in the Raspberry Pi, so data and power are isolated.
 - All three RJ45 connectors and USB-C sit on the same board edge.
 - MasterBus has two ports connected pin to pin, so the bus passes through. The unit does not terminate
-  it: JP1 is an open solder jumper. The Growatt port has 120 ohm end termination, active by default
+  it: JP1 is an open solder jumper. The inverter port has 120 ohm end termination, active by default
   through a closed solder jumper.
-- Four status LEDs: power, status, MasterBus link and Growatt link.
+- Four status LEDs: power, status, MasterBus link and inverter link.
 - Three phototransistor channels read the LEDs on the contactor modules, whose state MasterBus does
   not report. Nothing is wired into the modules. Three spare GPIOs go to an internal header.
 - All six IO channels have hand-soldered pull-up and pull-down footprints, left unpopulated.

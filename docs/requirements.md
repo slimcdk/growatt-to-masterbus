@@ -23,15 +23,37 @@ inverter. The firmware keeps its pin assignment, so the existing ESPHome configu
   The fuse protects only this unit.
 - Bus power is weak: about 200 mA per device at most, and it sags under load.
 
-### Growatt port (RJ45, 500 kbit/s, standard identifiers)
+### Inverter port (RJ45, isolated CAN)
 
-| Pin | Wire in a patch cable | Signal |
-|---|---|---|
-| 4 | blue | CAN_H |
-| 5 | blue/white | CAN_L |
-| all others | | not connected |
+The port is not tied to one make of inverter. A jumper field, J7, decides which of the eight pins
+carry the bus. Each pin can be jumpered to CAN_H, CAN_L or the port's isolated ground, and a pin
+without a jumper is not connected. Bit rate and protocol are set in the firmware.
 
-- The installation uses only this pair. No ground wire runs to the inverter.
+J7 has five columns of eight pins, marked L, H and G on the silkscreen, with the rows numbered as
+the connector's pins:
+
+| Column | Connected to |
+|---|---|
+| L | CAN_L |
+| unmarked, between L and H | connector pins 8 to 1 |
+| H | CAN_H |
+| unmarked, between H and G | the same connector pins |
+| G | isolated ground of the port |
+
+A jumper cap between a pin and the column beside it makes the connection.
+
+| Use | CAN_H | CAN_L | Ground |
+|---|---|---|---|
+| Growatt with the Pylontech protocol, as in this installation | 4 (blue) | 5 (blue/white) | none |
+
+- The installation uses only this pair, at 500 kbit/s with standard identifiers. No ground wire runs
+  to the inverter.
+- Other equipment uses other pins: CANopen's RJ45 pinout has the pair on 1 and 2, and Victron's on 7
+  and 8. Some ask for a ground as well. Take the pinout from the equipment's manual.
+- Pins jumpered to the same column are joined to each other, so fit jumpers only on the pins the bus
+  needs.
+- With jumpers on pins 1 and 2 the port has the pinout of a MasterBus port. A MasterBus cable in it
+  would then put the inverter's CAN controller on MasterBus at the wrong bit rate.
 - The port is data only. The inverter has its own supply, and the board delivers no power to it. The
   isolated supply in this domain feeds only the bus side of the board's own transceiver, which cannot
   draw power through the barrier's signal path or from the cable.
@@ -72,11 +94,11 @@ inverter. The firmware keeps its pin assignment, so the existing ESPHome configu
 | Function | GPIO |
 |---|---|
 | MasterBus TX / RX | 20 / 21 |
-| Growatt TX / RX | 22 / 23 |
+| Inverter CAN TX / RX | 22 / 23 |
 | UART0 TX / RX (log and flashing) | 16 / 17 |
 | Status LED | 18 |
 | MasterBus LED | 19 |
-| Growatt LED | 7 |
+| Inverter LED | 7 |
 | Contactor LED sensors 1 / 2 / 3 (ADC1 channels 2 / 3 / 6) | 2 / 3 / 6 |
 | Spare IO 1 / 2 (ADC1 channels 0 / 1) | 0 / 1 |
 | Spare IO 3 (digital only) | 10 |
@@ -106,7 +128,7 @@ All four sit in the board domain, at about 1 mA each, and must be visible throug
 | Power | 3.3 V rail | Board is powered |
 | Status | Firmware | Device state, through ESPHome's status LED |
 | MasterBus | Firmware | MasterBus link is up |
-| Growatt | Firmware | Inverter link is up |
+| Inverter | Firmware | Inverter link is up |
 
 The bus LEDs show link state rather than blink per frame. MasterBus alone carries about 190 frames
 a second, so a per-frame LED would look constantly lit and add work to the firmware.
@@ -182,9 +204,9 @@ outputs, and GPIO0 and 1 can also be analog inputs.
 | Domain | Contains |
 |---|---|
 | Board | ESP32-C6, MasterBus transceiver, buck, MasterBus 0 V |
-| Growatt | Bus side of the isolated transceiver and its isolated supply |
+| Inverter | Bus side of the isolated transceiver, its isolated supply and the jumper field |
 | USB | USB-C connector, ESD protection, fuse, USB-UART bridge, USB side of the digital isolator and of the 5 V converter |
-The Growatt port uses an ISO7721 digital isolator and a TCAN3413 on an isolated 3.3 V rail, made by a
+The inverter port uses an ISO7721 digital isolator and a TCAN3413 on an isolated 3.3 V rail, made by a
 B0305S-1WR3 and an SPX3819 LDO. This replaces ISO1044, which would need a regulated isolated 5 V. A
 fitted 470 ohm resistor gives the module part of its 10 % minimum load.
 
@@ -192,9 +214,11 @@ fitted 470 ohm resistor gives the module part of its 10 % minimum load.
 
 All ports are the same connector, so each cable will eventually land in the wrong one.
 
-- A MasterBus cable in the Growatt port puts +12 V on both pins 4 and 5. The isolated side floats, so
-  no current path exists.
-- A Growatt cable in a MasterBus port joins the inverter's CAN pair through the two +12 V pins. The
+- A MasterBus cable in the inverter port puts +12 V on pins 4 and 5 and 0 V on pins 3 and 6. With
+  jumpers on 4 and 5 only, the isolated side floats and no current path exists. With a ground jumper
+  on pin 3 or 6 as well, the transceiver sees 12 V between its bus pins and its ground, which is
+  inside their +/-58 V rating.
+- An inverter cable in a MasterBus port joins the inverter's CAN pair through the two +12 V pins. The
   OR diode keeps the board's rail off it. The inverter link stops until the cable is moved.
 - Label all ports on the silkscreen and on the enclosure.
 
@@ -218,7 +242,7 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 ## Board
 
 - 100 x 72 mm, four layers: signals on F.Cu and B.Cu, ground planes on In1.Cu, 3.3 V planes on In2.Cu.
-- All parts sit on the top side. Connector edge: USB-C, two MasterBus RJ45, Growatt RJ45.
+- All parts sit on the top side. Connector edge: USB-C, two MasterBus RJ45, inverter RJ45.
 - Each isolation domain has its own planes. A 1.5 mm copper-free strip separates them, crossed only by
   the isolators and isolated converters.
 - The smallest copper gap across a barrier is 0.74 mm, between the pins of B0305S-1WR3. The barriers
@@ -231,8 +255,10 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
   `kicad/libs/3dmodels/`: the USB-C model is taken from another project, and the RJ45 jack, the sensor
   terminal, the two converters, the buttons and the inductor are drawn from their datasheets by
   `build_models.py`. `SOURCES.md` there lists them.
-- Eight test points, bare 1.5 mm pads named on the silkscreen: VIN, 3V3, GND, USB5V, EN, IO9, GW3V3
-  and GWGND. Measure GW3V3 against GWGND and the others against GND.
+- Eight test points, bare 1.5 mm pads named on the silkscreen: VIN, 3V3, GND, USB5V, EN, IO9, INV3V3
+  and INVGND. Measure INV3V3 against INVGND and the others against GND.
+- J7 is one 40-pin header strip cut into five rows of eight, soldered by hand, with 2.54 mm jumper
+  caps. It stands beside the inverter port inside the enclosure, 9 mm tall.
 - The reset and boot buttons and the EN, IO9, GND and 3V3 test points are in the corner beside the
   module.
 - Four 3.2 mm holes at (4, 4), (96, 4), (3.7, 68.3) and (96.3, 68.3) mm from the top left corner.

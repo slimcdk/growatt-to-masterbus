@@ -29,9 +29,9 @@ BOARD_W, BOARD_H, BOARD_T = 100.0, 72.0, 1.6
 HOLES = [(4.0, 4.0), (96.0, 4.0), (3.7, 68.3), (96.3, 68.3)]  # board coordinates, v measured from the top
 NOTCH = (8.0, 54.0, 6.0)  # antenna notch in the top edge: from u, to u, depth
 ANTENNA = (21.0, 39.0, 0.1, 6.1)  # u0, u1, v0, v1 on the module
-LEDS = [("PWR", 44.0, 13.0), ("STAT", 48.0, 13.0), ("MB", 52.0, 13.0), ("GW", 56.0, 13.0)]
+LEDS = [("PWR", 44.0, 13.0), ("STAT", 48.0, 13.0), ("MB", 52.0, 13.0), ("INV", 56.0, 13.0)]
 
-RJ45_X = (35.0, 56.0, 84.0)  # MasterBus, MasterBus, Growatt
+RJ45_X = (35.0, 56.0, 84.0)  # MasterBus, MasterBus, inverter
 USB_X, USB_HALF = 13.5, 6.8
 
 # Enclosure
@@ -184,7 +184,7 @@ def build_lid():
             tools.append(block(x0, y, Z_PCB_TOP + 4.0, x1, y + 1.6, Z_PCB_TOP + 12.0))
 
     label_z = Z_TOP - 0.6
-    for text, x, y, size in (("USB", USB_X, 5.0, 3.5), ("MASTERBUS", 45.5, 5.0, 3.5), ("GROWATT", 80.0, 5.0, 3.4),
+    for text, x, y, size in (("USB", USB_X, 5.0, 3.5), ("MASTERBUS", 45.5, 5.0, 3.5), ("INVERTER", 80.0, 5.0, 3.4),
                              ("SENSORS", 72.0, 67.0, 3.5)):
         tools.append(text_solid(text, x, y, label_z, size, 1.0))
     tools.append(block(26.5, 0.6, label_z, 64.5, 1.6, Z_TOP + 1))  # one line under both MasterBus ports

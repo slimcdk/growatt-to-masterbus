@@ -1,4 +1,4 @@
-# ESPHome configuration for the MasterBus to Growatt bridge board, revision A.
+# ESPHome configuration for the MasterBus to inverter bridge board, revision A.
 #
 # Reads a Mastervolt lithium battery bank from MasterBus and presents it to a Growatt inverter as a
 # Pylontech low-voltage battery. This configuration only reads from the battery bank: it has no entity
@@ -65,7 +65,7 @@ output:
     id: led_masterbus
     pin: GPIO19
   - platform: gpio
-    id: led_growatt
+    id: led_inverter
     pin: GPIO7
 
 canbus:
@@ -78,7 +78,7 @@ canbus:
     can_id: 0
     rx_queue_len: 32
   - platform: esp32_can
-    id: can_growatt
+    id: can_inverter
     tx_pin: GPIO22
     rx_pin: GPIO23
     bit_rate: 500kbps
@@ -101,7 +101,7 @@ masterbus:
 
 bms_emulator:
   - type: growatt_pylontech
-    canbus_id: can_growatt
+    canbus_id: can_inverter
     voltage_id: bank_voltage
     current_id: bank_current  # must be positive while charging
     state_of_charge_id: bank_state_of_charge
@@ -198,9 +198,9 @@ binary_sensor:
             condition:
               lambda: return x;
             then:
-              - output.turn_on: led_growatt
+              - output.turn_on: led_inverter
             else:
-              - output.turn_off: led_growatt
+              - output.turn_off: led_inverter
 
   - platform: analog_threshold
     name: Contactor 1 LED

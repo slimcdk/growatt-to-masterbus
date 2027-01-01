@@ -34,7 +34,7 @@ should be measured on the first boards.
 | 5 | USB serial port | The ESP resets when DTR and RTS differ for more than about 0.5 ms: with R43 fitted EN stays at 2.8 V for 100 us, drops to 1.4 V for 500 us and resets at 1 ms. The Linux driver changes both lines in one request when a port is opened or closed, which is safe. A program that changes them one after the other, which is how pyserial applies a setting of its own, resets the ESP. No choice of resistor and capacitor passes both this and esptool's reset, so the answer is how the Pi opens the port, or cutting JP2. |
 | 6 | USB_5V at plug-in | 5.3 V peak with a 1 m cable and a typical fuse. 5.7 to 5.8 V with a new fuse at its lowest resistance and a short, thick cable. 6.3 V if the ceramic capacitors keep only 3 uF. CP2102N allows 5.8 V on VREGIN, and both converter datasheets say hot-plugging is not supported. If the peak is high, add a 22 uF electrolytic or tantalum capacitor on USB_5V. |
 | 7 | MasterBus at low voltage | At 12 V the board runs behind 5 ohm of source resistance. At 6 V it runs behind 2 ohm, with the rail at 4.7 V in WiFi bursts, and browns out behind 5 ohm, with the rail at 2.9 V against the regulator's 3.06 V lockout. This is open question 2 in the requirements. |
-| 8 | U11, C27 | SPX3819's datasheet names tantalum and aluminium output capacitors and says nothing about ceramic ones. C27 is a 10 uF ceramic. Look at GW_3V3 with an oscilloscope, loaded and unloaded. |
+| 8 | U11, C27 | SPX3819's datasheet names tantalum and aluminium output capacitors and says nothing about ceramic ones. C27 is a 10 uF ceramic. Look at INV_3V3 with an oscilloscope, loaded and unloaded. |
 | 9 | USB as the only supply | The input rail sits at 4.5 V in WiFi bursts, 4.2 V from a 4.75 V port. Q1 then has only 2.3 V of gate drive, which AO3401A is specified for. The converter delivers 0.38 to 0.41 A in bursts against its 0.4 A rating. |
 | 10 | Cable pulled and plugged in again | C28 discharges through R27 and R28 with a time constant of about 0.24 s. A cable that is plugged in again within about a second finds Q1 still on, and the current peak is the same 6 A at 12 V and 11 A at 20 V as without C28. After 1 s it is 1.6 A at 12 V and 3.1 A at 20 V, and after a few seconds the soft start acts fully again. Wait a few seconds before plugging a MasterBus cable back in. |
 | 11 | D13, R36, TP4 | Found on 2027-01-01. With MasterBus powering the board, D13 is reverse biased and leaks into USB_ISO_5V. R36 is not fitted and the converter's output only sources current, so nothing holds the net down, and it can drift toward the bus voltage, up to 20 V. B5819W allows 1 mA of leakage at 40 V. Measure TP4 with only MasterBus connected. A bleeder in R36, about 2.2 kohm, or a 5.6 V Zener on the net removes the question. |
@@ -44,7 +44,7 @@ should be measured on the first boards.
 | Function | Hardware | ESPHome configuration | Result |
 |---|---|---|---|
 | MasterBus CAN | GPIO20 TX, GPIO21 RX, TCAN3413 | `esp32_can`, 250 kbit/s | Match |
-| Growatt CAN | GPIO22 TX, GPIO23 RX, ISO7721, TCAN3413 | `esp32_can`, 500 kbit/s | Match |
+| Inverter CAN | GPIO22 TX, GPIO23 RX, ISO7721, TCAN3413 | `esp32_can`, 500 kbit/s | Match |
 | Two CAN buses | ESP32-C6 has two TWAI controllers | ESPHome gives each `esp32_can` the next free controller | Works, no setting needed |
 | Log and flashing | GPIO16 TX, GPIO17 RX, ISO7741, CP2102N | `logger` on UART0 | Match |
 | LEDs | GPIO18, 19 and 7, active high, 1.4 mA | `status_led` and two `gpio` outputs, not inverted | Match |
@@ -67,9 +67,9 @@ should be measured on the first boards.
 
 ### Smaller observations
 
-- The board had no test points. Added after the review: VIN, 3V3, GND, USB5V, EN, IO9, GW3V3 and
-  GWGND, which cover the measurements above.
-- The Growatt domain has no path to bleed off static charge. That follows from the requirement that
+- The board had no test points. Added after the review: VIN, 3V3, GND, USB5V, EN, IO9, INV3V3 and
+  INVGND, which cover the measurements above.
+- The inverter domain has no path to bleed off static charge. That follows from the requirement that
   it floats. A 1 Mohm resistor across the barrier is a common addition if it ever causes trouble.
 - The CAN lines have no external protection or filtering. TCAN3413 itself withstands 58 V and 10 kV
   contact discharge on its bus pins.
@@ -102,7 +102,7 @@ Pin numbers were read from each manufacturer's pin table or drawing and compared
 | Q2, Q3 MMBT3904 | Base, emitter, collector | Match |
 | J1, J5, J6 | Footprint pad numbers and positions against the drawing | Match |
 | MasterBus pinout | Against the notes from the installation | Match |
-| Termination | 120 ohm on Growatt through JP4, open JP1 on MasterBus | Match. A fourth terminator still leaves 1.1 V dominant, above the 0.9 V threshold |
+| Termination | 120 ohm on the inverter port through JP4, open JP1 on MasterBus | Match. A fourth terminator still leaves 1.1 V dominant, above the 0.9 V threshold |
 
 The datasheets for U7, U10, D5 to D10 and the fuses come from the manufacturers of the LCSC parts,
 not from the original part's maker.
@@ -113,7 +113,7 @@ not from the original part's maker.
 |---|---|
 | `kicad-cli` ERC | 0 violations, before and after the change |
 | `kicad-cli` DRC with schematic parity | After the change: 0 unconnected, 0 parity issues, and the two known footprint differences for U1 and J4 |
-| Schematic analyzer | 0 errors, 4 warnings. All four follow from the design: the Growatt port has no ground pin, and the USB fuse sits between the connector and its capacitors and protection |
+| Schematic analyzer | 0 errors, 4 warnings. All four follow from the design: the inverter port has no ground connection with its default jumpers, and the USB fuse sits between the connector and its capacitors and protection |
 | Generated SPICE benches | 15 pass, 5 informative, 0 fail |
 | `sim/run.py` | Figures quoted above |
 | Board analyzer, EMC and thermal checks | Run, not reviewed here. They reported no fiducials, no test points and parts close to the board edge. Test points have since been added |
@@ -129,3 +129,8 @@ not from the original part's maker.
 - The layout was not reviewed. The parts added and moved for findings 1, 2 and 4 pass the design
   rules, and nothing else on the board was moved. The parts added on 2027-01-01 pass them too. Ten
   ground stitching vias were removed to make room for them.
+- The jumper field J7 came after the review, and the nets of the inverter domain were renamed from
+  `GW` to `INV`. The isolated area grew by a corner of about 17 x 5 mm for it, the termination parts and R37
+  moved, and four more stitching vias went. The electrical and design rule checks pass. With the
+  jumpers on pins 4 and 5 the circuit is the one reviewed here, with up to 62 mm of open stub on each
+  unused pin.

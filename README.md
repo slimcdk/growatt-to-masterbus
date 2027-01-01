@@ -31,11 +31,11 @@ It never changes a setting on the battery bank. It does send read requests on Ma
 |---|---|
 | Controller | ESP32-C6-WROOM-1-N8, with the antenna over a notch in the board |
 | MasterBus | Two RJ45 ports connected pin to pin, so the bus continues through the unit. Not terminated in the unit |
-| Growatt | One RJ45 port, galvanically isolated, with 120 ohm termination |
+| Inverter | One RJ45 port, galvanically isolated, with 120 ohm termination. Jumpers choose which pins carry CAN |
 | USB-C | Isolated serial port for programming and logs, and a second power source |
 | Power | 12 V from the MasterBus cable, or USB. The firmware reports the MasterBus voltage |
 | Sensors | Pluggable terminal for three phototransistors, and three spare IO pins inside |
-| Indicators | Power, status, MasterBus link and Growatt link |
+| Indicators | Power, status, MasterBus link and inverter link |
 | Service | Reset and boot buttons and eight test points, inside the enclosure |
 | Board | 100 x 72 mm, four layers, all parts on the top side |
 
@@ -44,6 +44,20 @@ The full schematic is in [docs/schematic.pdf](docs/schematic.pdf).
 If the unit is the last device on the bus, put a MasterBus terminator in the free port.
 
 All three RJ45 ports look alike. Check the label before you plug in a cable.
+
+### Pins of the inverter port
+
+The inverter port suits other inverters than Growatt as far as the hardware goes. A field of pin
+headers beside it, J7, connects any of the eight pins to CAN_H, CAN_L or the port's isolated ground.
+Its rows carry the pin numbers, and its columns are marked L, H and G. A jumper cap between a pin and
+the column beside it makes the connection, and pins without one stay unconnected.
+
+| Use | CAN_H | CAN_L | Ground |
+|---|---|---|---|
+| Growatt with the Pylontech protocol | 4 | 5 | none |
+
+Take the pins for other equipment from its manual, and fit jumpers only on the pins the bus needs.
+The firmware in this repository speaks the Pylontech protocol that Growatt expects.
 
 ## Enclosure
 
