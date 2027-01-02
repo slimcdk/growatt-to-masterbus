@@ -151,6 +151,20 @@ kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/masterbus-to-i
 
 DRC reports two known `lib_footprint_mismatch` warnings, for U1 and J4.
 
+The pictures in `docs/images/` are renderings by Blender. Make them again after changing the board or
+the enclosure. The script needs Blender as a Python module, `pip install bpy`, and the board as a 3D
+model:
+
+```bash
+kicad-cli pcb export glb -f --subst-models --no-dnp --include-tracks --include-pads --include-zones \
+    --include-silkscreen --include-soldermask \
+    -D "VERSION=$(git log -1 --abbrev=7 --format='%h %cs' -- kicad/masterbus-to-inverter.kicad_pcb)" \
+    -o board.glb kicad/masterbus-to-inverter.kicad_pcb
+python enclosure/render_images.py board.glb docs/images
+```
+
+The version on the board in the pictures is the commit that last changed the board file.
+
 ### GitHub Actions
 
 | Workflow | Runs | Does |

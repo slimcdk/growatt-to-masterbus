@@ -91,6 +91,11 @@ sim/run.py
 Rebuild the 3D models that KiCad's library lacks after changing `kicad/libs/3dmodels/build_models.py`,
 with `freecadcmd`. `SOURCES.md` beside it lists them. A new part without a model gets one there.
 
+Render the pictures in `docs/images/` again after a change that shows in them: the board, the closed
+enclosure and the exploded view. `enclosure/render_images.py` renders all three with Blender, and its
+head gives the commands. It needs `pip install bpy`. KiCad's own renderer was tried for the board and
+set aside: it shows metal as plain grey, and it cannot render the enclosure.
+
 The web site is `docs/` plus the KiCad files and a 3D export of the board. Build it with
 `.github/scripts/build_site.sh <directory>` and serve that directory to look at `explore.html`.
 

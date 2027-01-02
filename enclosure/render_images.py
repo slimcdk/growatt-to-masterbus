@@ -3,13 +3,18 @@
 Needs Blender as a Python module, "pip install bpy", and a board model exported by KiCad:
 
     kicad-cli pcb export glb -f --subst-models --no-dnp --include-tracks --include-pads \\
-        --include-zones --include-silkscreen --include-soldermask -o board.glb \\
-        kicad/masterbus-to-inverter.kicad_pcb
+        --include-zones --include-silkscreen --include-soldermask \\
+        -D "VERSION=$(git log -1 --abbrev=7 --format='%h %cs' -- kicad/masterbus-to-inverter.kicad_pcb)" \\
+        -o board.glb kicad/masterbus-to-inverter.kicad_pcb
     python enclosure/render_images.py board.glb docs/images
 
-Add pcb, enclosure or exploded to render only that image, and --draft for a quick look. Coordinates are
-those of build_enclosure.py, in millimetres. The sensor terminal, the two converters and the inductor
-have no 3D model and are drawn as simplified bodies with the outer sizes from board_envelope.json.
+VERSION is printed on the board: here the commit that last changed the board file. Without it the board
+says "VER dev".
+
+Name pcb, enclosure or exploded to render only those images, or none for all three. Add --draft for a
+quick look. Coordinates are those of build_enclosure.py, in millimetres. The sensor terminal, the two
+converters and the inductor are also drawn here, as simplified bodies with the outer sizes from
+board_envelope.json, over their models in the board export.
 """
 import json
 import math
