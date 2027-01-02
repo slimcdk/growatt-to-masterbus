@@ -102,6 +102,10 @@ kicad-cli pcb drc --exit-code-violations --schematic-parity kicad/masterbus-to-i
 ERC should be clean. DRC should report only `lib_footprint_mismatch` for U1 and J4, whose silkscreen
 was removed on the board because it crosses the board edge.
 
+Every footprint but the four mounting holes carries the `path` of its symbol, with `sheetname` and
+`sheetfile`. KiCad's "Update PCB from Schematic" pairs the two by it, and KiBot warns when it is missing.
+DRC's parity check pairs by reference and does not notice, so a part added by script gets its path there.
+
 Export the schematic again after changing it:
 
 ```bash
