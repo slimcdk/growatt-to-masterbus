@@ -78,8 +78,25 @@ Do not mount it on metal: that would weaken the WiFi signal.
 
 ## Firmware
 
-[esphome/growatt-to-masterbus.yaml](esphome/growatt-to-masterbus.yaml) is a complete ESPHome
-configuration for the board. Its `masterbus` and `bms_emulator` components are fetched from
+The ESPHome configuration is in two files:
+
+- [esphome/masterbus-to-inverter.yaml](esphome/masterbus-to-inverter.yaml) is the base. It describes the
+  board and reads the battery bank from MasterBus. It says nothing to an inverter, and it has no network
+  and no secrets.
+- [esphome/growatt-to-masterbus.yaml](esphome/growatt-to-masterbus.yaml) is a complete configuration for
+  a Growatt inverter. It imports the base, and adds WiFi, the API, OTA and the Pylontech protocol.
+
+A configuration for another inverter imports the base the same way, and ESPHome fetches it from GitHub:
+
+```yaml
+packages:
+  board: github://slimcdk/masterbus-to-inverter/esphome/masterbus-to-inverter.yaml@main
+```
+
+It overrides the base's substitutions by giving them again: `name`, `friendly_name`, `battery_address`,
+`inverter_bit_rate` and `contactor_led_threshold`. The head of the base file lists the ids it can use.
+
+The `masterbus` and `bms_emulator` components are fetched from
 [slimcdk/esphome](https://github.com/slimcdk/esphome). They are not part of ESPHome itself.
 
 ```bash
@@ -108,7 +125,7 @@ Before you connect the inverter:
 | `kicad/` | KiCad 10 project and design rules |
 | `kicad/libs/` | Symbols, footprints and 3D models specific to this board |
 | `enclosure/` | FreeCAD model, STEP and STL files, and the scripts that build and render them |
-| `esphome/` | ESPHome configuration |
+| `esphome/` | ESPHome base configuration for the board, and the configuration for a Growatt inverter that imports it |
 | `production/` | Fabrication output, one folder per revision |
 | `.github/`, `.kibot/` | GitHub Actions, and what they produce |
 | `.claude/skills/` | Third-party agent skills, sources in `.claude/skill-licenses/SOURCES.md` |
@@ -139,7 +156,7 @@ DRC reports two known `lib_footprint_mismatch` warnings, for U1 and J4.
 | Workflow | Runs | Does |
 |---|---|---|
 | Check board | when `kicad/` changes | ERC and DRC, failing on anything but the two known warnings |
-| Build firmware | when `esphome/` changes, and monthly | Compiles the ESPHome configuration with placeholder secrets |
+| Build firmware | when `esphome/` changes, and monthly | Checks the base configuration and compiles the Growatt configuration against it, with placeholder secrets |
 | Production files | on a tag such as `rev-a`, or by hand | Makes Gerbers, parts list, placement file, schematic, assembly guide and STEP file. A tag also publishes them as a release, with the enclosure's STL files |
 | Publish site | when `docs/` or `kicad/` changes | Builds the web page with the board in 3D and publishes it on GitHub Pages |
 

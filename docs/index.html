@@ -98,7 +98,7 @@ footer { padding-top: 26px; padding-bottom: 48px; color: var(--muted); font-size
 
 <section>
   <h2>The firmware</h2>
-  <p>The unit runs ESPHome. The repository has a <a href="https://github.com/slimcdk/masterbus-to-inverter/blob/main/esphome/growatt-to-masterbus.yaml">complete configuration</a>. Set these before you connect the inverter:</p>
+  <p>The unit runs ESPHome. The repository has a <a href="https://github.com/slimcdk/masterbus-to-inverter/blob/main/esphome/masterbus-to-inverter.yaml">base configuration</a> for the board and MasterBus, and a <a href="https://github.com/slimcdk/masterbus-to-inverter/blob/main/esphome/growatt-to-masterbus.yaml">complete configuration</a> for a Growatt inverter that imports it. Set these before you connect the inverter:</p>
   <ol>
     <li>The address of your battery on MasterBus.</li>
     <li>Voltages and current limits from the battery's own specification. The inverter trusts these numbers, so both current limits are 0 A until you change them.</li>

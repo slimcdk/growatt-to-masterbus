@@ -31,5 +31,15 @@ jobs:
           ota_password: "placeholder"
           EOF
 
+      # The device configuration fetches the base configuration from the main branch on GitHub. Here it
+      # is built against the base configuration of this commit.
+      - name: Use the base configuration of this commit
+        run: |
+          sed -i 's#board: github://slimcdk/masterbus-to-inverter/esphome/masterbus-to-inverter.yaml@main#board: !include masterbus-to-inverter.yaml#' esphome/growatt-to-masterbus.yaml
+          grep -q 'board: !include masterbus-to-inverter.yaml' esphome/growatt-to-masterbus.yaml
+
+      - name: Check the base configuration alone
+        run: docker run --rm --pull always -v "$PWD/esphome:/config" ghcr.io/esphome/esphome:latest config masterbus-to-inverter.yaml
+
       - name: Compile
-        run: docker run --rm --pull always -v "$PWD/esphome:/config" ghcr.io/esphome/esphome:latest compile growatt-to-masterbus.yaml
+        run: docker run --rm -v "$PWD/esphome:/config" ghcr.io/esphome/esphome:latest compile growatt-to-masterbus.yaml

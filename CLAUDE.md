@@ -1,9 +1,9 @@
 # Working in this repository
 
 PCB and 3D-printed enclosure for a MasterBus to inverter bridge built around an ESP32-C6. It was made
-for a Growatt inverter, and only the ESPHome configuration and the local folder still carry that
-name. KiCad 10 for the board, FreeCAD for the enclosure, JLCPCB for fabrication and assembly. The
-owner prints the enclosure.
+for a Growatt inverter, and only the ESPHome configuration for that inverter and the local folder
+still carry that name. KiCad 10 for the board, FreeCAD for the enclosure, JLCPCB for fabrication and
+assembly. The owner prints the enclosure.
 
 The owner writes in Danish and reads replies in Danish. Everything written down - schematics, code,
 comments, commit messages, pull requests, documentation and file names - is in English.
@@ -57,6 +57,11 @@ comments, commit messages, pull requests, documentation and file names - is in E
   symbols name a footprint without a library, and their 3D model paths do not resolve, so both are
   set when the part is placed.
 - Do not change files inside the submodule from this repository.
+- The ESPHome configuration is two files. `esphome/masterbus-to-inverter.yaml` is the base: the board
+  and the MasterBus side, with no network, no secrets and no inverter protocol.
+  `esphome/growatt-to-masterbus.yaml` imports it as a package from the main branch on GitHub, so it
+  sees a change to the base only after a push. The firmware workflow builds it against the base of
+  the commit instead.
 - `kicad/masterbus-to-inverter.kicad_dru` is the authority on JLCPCB limits. Where a skill quotes other
   figures, check JLCPCB's capabilities page and update the rules if they have changed.
 
