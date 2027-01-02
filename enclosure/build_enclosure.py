@@ -14,11 +14,15 @@ sides, away from it.
 The labels on the lid are recesses. A third part, the lid text, fills them exactly, so a printer with
 several colours prints the labels in a second colour in the same job as the lid. A fourth part, the
 lid mark, is a field in a third colour around the name of the two MasterBus ports, with a tab that
-ends above each of them. Neither has clearance, and neither is meant to be printed on its own.
+ends above each of them. The lid also carries ESPHome's logo with its name: the name is part of the lid
+text, and the house is a fifth part, the lid logo, so it can be printed in the logo's own blue. None of
+them has clearance, and none is meant to be printed on its own.
 """
 import json
 import math
 import os
+import re
+from xml.etree import ElementTree
 
 import FreeCAD as App
 import Mesh
@@ -61,6 +65,11 @@ SENSOR_X = (53.7, 90.3)  # the opening for the sensor plug
 MARK_Y = (1.5, 8.5)  # the field around the name of the MasterBus ports
 MARK_EDGE = 0.8  # lid left between a tab and the lid's edge: two lines
 MARK_CORNER = 1.0
+# ESPHome's logo with its name, unchanged from esphome.io/images/logo-text.svg. It is a trademark of the
+# Open Home Foundation.
+LOGO_FILE = "esphome-logo.svg"
+LOGO_W = 60.0  # the lines inside the house are 12 of the logo's 1194 units wide: 0.6 mm at this width
+LOGO_XY = (50.0, 26.0)  # its centre: mid lid, between the MasterBus field and the names of the lights
 
 # Fasteners
 LID_SCREW_CLEAR = 3.4
@@ -142,6 +151,72 @@ def text_solid(text, x, y, z, size, depth, upright=False):
     box = compound.BoundBox
     compound.translate(V(x - box.Center.x, y - (box.YMax if upright else box.Center.y), z))
     return compound.extrude(V(0, 0, depth))
+
+
+def svg_face(d, scale, height):
+    """The face of one SVG path of absolute M, L, H, V, C and Z commands, in millimetres with y up."""
+    tokens = re.findall(r"[A-Za-z]|-?\d*\.?\d+", d)
+    arity = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "Z": 0}
+
+    def point(x, y):
+        return V(x * scale, (height - y) * scale, 0)
+
+    wires, edges, here, start, i = [], [], None, None, 0
+    while i < len(tokens):
+        command = tokens[i]
+        assert command in arity, "SVG command %s is not handled" % command
+        i += 1
+        while True:
+            n = [float(t) for t in tokens[i:i + arity[command]]]
+            assert len(n) == arity[command], command
+            i += len(n)
+            if command == "M":
+                assert not edges, "a path part that is not closed"
+                here = start = (n[0], n[1])
+                command = "L"  # further pairs after a move are lines
+            elif command == "Z":
+                if here != start:
+                    edges.append(Part.LineSegment(point(*here), point(*start)).toShape())
+                wire = Part.Wire(edges)
+                assert wire.isClosed()
+                wires.append(wire)
+                edges, here = [], start
+            elif command == "C":
+                curve = Part.BezierCurve()
+                curve.setPoles([point(*here), point(n[0], n[1]), point(n[2], n[3]), point(n[4], n[5])])
+                edges.append(curve.toShape())
+                here = (n[4], n[5])
+            else:
+                to = {"L": (n[0], n[1]) if command == "L" else None, "H": (n[0], here[1]) if command == "H" else None,
+                      "V": (here[0], n[0]) if command == "V" else None}[command]
+                if to != here:
+                    edges.append(Part.LineSegment(point(*here), point(*to)).toShape())
+                here = to
+            if command == "Z" or i >= len(tokens) or tokens[i] in arity:
+                break
+    assert not edges, "a path part that is not closed"
+    return Part.makeFace(wires, "Part::FaceMakerBullseye")
+
+
+def logo_solids(z, depth):
+    """ESPHome's logo from its file, centred on LOGO_XY: the house, and the letters of the name."""
+    root = ElementTree.parse(os.path.join(HERE, LOGO_FILE)).getroot()
+    ns = "{http://www.w3.org/2000/svg}"
+    x0, y0, width, height = (float(v) for v in root.get("viewBox").split())
+    assert (x0, y0) == (0, 0)
+    scale = LOGO_W / width
+    groups = {g.get("class"): g.findall(ns + "path") for g in root.findall(ns + "g")}
+    assert sorted(groups) == ["casita", "text"] and len(groups["text"]) == 7, "the logo file has changed"
+    house, sign = groups["casita"]
+    # The sign inside the house is drawn in white over it, so on the lid it is the lid's own plastic.
+    assert house.get("fill") is None and sign.get("fill") == "#FFF", "the logo file has changed"
+    faces = [svg_face(house.get("d"), scale, height).cut(svg_face(sign.get("d"), scale, height))]
+    faces += [svg_face(path.get("d"), scale, height) for path in groups["text"]]
+    solids = []
+    for face in faces:
+        face.translate(V(LOGO_XY[0] - LOGO_W / 2, LOGO_XY[1] - height * scale / 2, z))
+        solids.append(face.extrude(V(0, 0, depth)))
+    return solids[0], solids[1:]
 
 
 def ear(x, y):
@@ -229,13 +304,19 @@ def build_lid():
     for text, u, v in LEDS:
         x, y = board_xy(u, v)
         labels.append(text_solid(text, x, y - 3.0, label_z, LABEL_SIZE, 1.0, upright=True))
-    # The lid text is what the labels take out of the lid, so it fills the recesses and ends flush. The lid
-    # mark is its field less the letters that stand in it.
+    house, name = logo_solids(label_z, 1.0)
+    # The lid text is what the labels and the logo's name take out of the lid, so it fills the recesses and
+    # ends flush. The lid mark is its field less the letters that stand in it, and the lid logo is the house.
     plain = cut_all(lid, tools)
-    lid_text = Part.makeCompound([solid for label in labels for solid in plain.common(label).Solids])
+
+    def inlay(shapes):
+        return Part.makeCompound([solid for shape in shapes for solid in plain.common(shape).Solids])
+
     field = mark_outline(label_z, Z_TOP + 1)
-    lid_mark = Part.makeCompound(cut_all(plain.common(field), labels).Solids)
-    return cut_all(lid, tools + labels + [field]), lid_text, lid_mark, plain
+    return {"plain": plain, "lid": cut_all(lid, tools + labels + name + [field, house]),
+            "lid_text": inlay(labels + name),
+            "lid_mark": Part.makeCompound(cut_all(plain.common(field), labels).Solids),
+            "lid_logo": inlay([house]), "labels": inlay(labels), "logo_name": inlay(name)}
 
 
 def envelopes():
@@ -254,7 +335,9 @@ def export_mesh(shape, path):
 
 def main():
     base = build_base()
-    lid, lid_text, lid_mark, plain_lid = build_lid()
+    lid_parts = build_lid()
+    lid, lid_text, lid_mark, lid_logo, plain_lid = (
+        lid_parts[k] for k in ("lid", "lid_text", "lid_mark", "lid_logo", "plain"))
     pcb = block(0, 0, Z_PCB_BOTTOM, BOARD_W, BOARD_H, Z_PCB_TOP)
     for u, v in HOLES:
         pcb = pcb.cut(cylinder(*board_xy(u, v), Z_PCB_BOTTOM - 1, Z_PCB_TOP + 1, 3.2))
@@ -287,7 +370,8 @@ def main():
     report["lid_text"] = {
         "valid": lid_text.isValid(), "solids": len(lid_text.Solids), "mm3": round(lid_text.Volume, 1),
         "overlap_with_lid_mm3": round(lid_text.common(lid).Volume, 3),
-        "recess_left_unfilled_mm3": round(plain_lid.Volume - lid.Volume - lid_text.Volume - lid_mark.Volume, 3),
+        "recess_left_unfilled_mm3": round(
+            plain_lid.Volume - lid.Volume - lid_text.Volume - lid_mark.Volume - lid_logo.Volume, 3) + 0.0,
         "depth_mm": round(lid_text.BoundBox.ZLength, 3), "below_lid_top_mm": round(Z_TOP - lid_text.BoundBox.ZMax, 3) + 0.0}
     box = lid_mark.BoundBox
     report["lid_mark"] = {
@@ -296,13 +380,32 @@ def main():
         "overlap_with_lid_text_mm3": round(lid_mark.common(lid_text).Volume, 3),
         "x_mm": [round(box.XMin, 2), round(box.XMax, 2)], "y_mm": [round(box.YMin, 2), round(box.YMax, 2)],
         "depth_mm": round(box.ZLength, 3), "below_lid_top_mm": round(Z_TOP - box.ZMax, 3) + 0.0}
+    whole = Part.makeCompound([lid_logo, lid_parts["logo_name"]])
+    box, house_box = whole.BoundBox, lid_logo.BoundBox
+    seats = Part.makeCompound([cylinder(*board_xy(u, v), Z_TOP - 1, Z_TOP, LID_SCREW_HEAD) for u, v in HOLES]
+                              + [cylinder(*board_xy(u, v), Z_TOP - 1, Z_TOP, 1.8) for _, u, v in LEDS])
+    report["lid_logo"] = {
+        "valid": lid_logo.isValid(), "solids": len(lid_logo.Solids), "mm3": round(lid_logo.Volume, 1),
+        "overlap_with_lid_mm3": round(lid_logo.common(lid).Volume, 3),
+        "overlap_with_lid_text_mm3": round(lid_logo.common(lid_text).Volume, 3),
+        "overlap_with_lid_mark_mm3": round(lid_logo.common(lid_mark).Volume, 3),
+        "house_x_mm": [round(house_box.XMin, 2), round(house_box.XMax, 2)],
+        "house_y_mm": [round(house_box.YMin, 2), round(house_box.YMax, 2)],
+        "with_name_x_mm": [round(box.XMin, 2), round(box.XMax, 2)],
+        "with_name_y_mm": [round(box.YMin, 2), round(box.YMax, 2)],
+        "name_solids": len(lid_parts["logo_name"].Solids),
+        "line_in_house_mm": round(12 * LOGO_W / 1194, 2),
+        "to_nearest_label_mm": round(whole.distToShape(lid_parts["labels"])[0], 2),
+        "to_masterbus_field_mm": round(whole.distToShape(lid_mark)[0], 2),
+        "to_nearest_screw_or_light_mm": round(whole.distToShape(seats)[0], 2),
+        "depth_mm": round(house_box.ZLength, 3), "below_lid_top_mm": round(Z_TOP - house_box.ZMax, 3) + 0.0}
     wall = base.common(block(SENSOR_X[0] + 0.5, BOARD_H, 0, SENSOR_X[1] - 0.5, Y1, Z_TOP))
     report["base_below_board_top_at_sensor_opening_mm"] = round(Z_PCB_TOP - wall.BoundBox.ZMax, 3)
     report["connectors_checked"] = sorted(connector_refs & set(parts))
 
     doc = App.newDocument("mb_growatt_enclosure")
     for name, shape in (("Base", base), ("Lid", lid), ("LidText", lid_text), ("LidMark", lid_mark),
-                        ("BoardPreview", pcb)):
+                        ("LidLogo", lid_logo), ("BoardPreview", pcb)):
         doc.addObject("Part::Feature", name).Shape = shape
     doc.addObject("Part::Feature", "ComponentEnvelopes").Shape = Part.makeCompound(list(parts.values()))
     doc.recompute()
@@ -311,6 +414,7 @@ def main():
     lid.exportStep(os.path.join(HERE, "lid.step"))
     lid_text.exportStep(os.path.join(HERE, "lid_text.step"))
     lid_mark.exportStep(os.path.join(HERE, "lid_mark.step"))
+    lid_logo.exportStep(os.path.join(HERE, "lid_logo.step"))
     meshes = {}
     meshes["base"] = export_mesh(base, os.path.join(HERE, "base.stl"))
     printed_lid = lid.copy()
@@ -318,8 +422,8 @@ def main():
     drop = -printed_lid.BoundBox.ZMin
     printed_lid.translate(V(0, 0, drop))
     meshes["lid"] = export_mesh(printed_lid, os.path.join(HERE, "lid.stl"))
-    # Turned and moved exactly like the lid, so a slicer that loads all three as one object keeps them together.
-    for name, shape in (("lid_text", lid_text), ("lid_mark", lid_mark)):
+    # Turned and moved exactly like the lid, so a slicer that loads all four as one object keeps them together.
+    for name, shape in (("lid_text", lid_text), ("lid_mark", lid_mark), ("lid_logo", lid_logo)):
         printed = shape.copy()
         printed.rotate(V(0, 0, 0), V(1, 0, 0), 180)
         printed.translate(V(0, 0, drop))

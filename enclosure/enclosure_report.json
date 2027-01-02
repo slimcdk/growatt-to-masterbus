@@ -4,7 +4,7 @@
  "base_solids": 1,
  "lid_solids": 1,
  "base_cm3": 40.8,
- "lid_cm3": 35.2,
+ "lid_cm3": 35.0,
  "outer_mm": [
   106.0,
   92.4,
@@ -43,8 +43,8 @@
  "part_overlaps_mm3": {},
  "lid_text": {
   "valid": true,
-  "solids": 39,
-  "mm3": 133.6,
+  "solids": 46,
+  "mm3": 207.4,
   "overlap_with_lid_mm3": 0.0,
   "recess_left_unfilled_mm3": 0.0,
   "depth_mm": 0.6,
@@ -75,6 +75,41 @@
    0.6
   ]
  },
+ "lid_logo": {
+  "valid": true,
+  "solids": 1,
+  "mm3": 53.7,
+  "overlap_with_lid_mm3": 0.0,
+  "overlap_with_lid_text_mm3": 0.0,
+  "overlap_with_lid_mark_mm3": 0.0,
+  "house_x_mm": [
+   20.0,
+   32.06
+  ],
+  "house_y_mm": [
+   20.27,
+   32.06
+  ],
+  "with_name_x_mm": [
+   20.0,
+   79.98
+  ],
+  "with_name_y_mm": [
+   20.27,
+   32.06
+  ],
+  "name_solids": 7,
+  "line_in_house_mm": 0.6,
+  "to_nearest_label_mm": 13.62,
+  "to_masterbus_field_mm": 11.77,
+  "to_nearest_screw_or_light_mm": 20.46,
+  "depth_mm": 0.6,
+  "below_lid_top_mm": 0.0,
+  "on_the_print_bed_mm": [
+   0.0,
+   0.6
+  ]
+ },
  "base_below_board_top_at_sensor_opening_mm": 1.5,
  "connectors_checked": [
   "J1",
@@ -90,19 +125,25 @@
   "self_intersections": false
  },
  "lid_mesh": {
-  "facets": 10716,
+  "facets": 14400,
   "solid": true,
   "non_manifold": false,
   "self_intersections": false
  },
  "lid_text_mesh": {
-  "facets": 7968,
+  "facets": 10540,
   "solid": true,
   "non_manifold": false,
   "self_intersections": false
  },
  "lid_mark_mesh": {
   "facets": 2448,
+  "solid": true,
+  "non_manifold": false,
+  "self_intersections": false
+ },
+ "lid_logo_mesh": {
+  "facets": 1096,
   "solid": true,
   "non_manifold": false,
   "self_intersections": false

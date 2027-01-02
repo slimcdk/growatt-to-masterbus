@@ -20,6 +20,7 @@ export. The cables are drawn here too: plugs to the sizes of their standards, an
 the panel and out of the picture.
 The labels on the lid are shown in black, as printed in a second colour from lid_text.stl, and the field
 that marks the MasterBus ports in the teal of their cables, as printed in a third from lid_mark.stl.
+The house of ESPHome's logo is shown in the logo's blue, as printed in a fourth from lid_logo.stl.
 """
 import json
 import math
@@ -370,9 +371,11 @@ def printed(name, m):
     return [o]
 
 
-def lid(plastic, ink, mark):
-    """The lid, with the text and the MasterBus field that two more colours print into its recesses."""
-    return printed("lid.stl", plastic) + printed("lid_text.stl", ink) + printed("lid_mark.stl", mark)
+def lid(plastic, ink, mark, logo):
+    """The lid, with the text, the MasterBus field and the logo's house that three more colours print into
+    its recesses."""
+    return (printed("lid.stl", plastic) + printed("lid_text.stl", ink) + printed("lid_mark.stl", mark)
+            + printed("lid_logo.stl", logo))
 
 
 def lid_screws(c, dz=0.0):
@@ -565,6 +568,10 @@ def main():
         teal_rgb = (0.002, 0.27, 0.25)
         mark_plastic = material("lid mark", teal_rgb, rough=0.9)
         mark_plastic.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.15
+        # The house in ESPHome's logo is #18BCF2 in its file. Linear, and darker than that for the same
+        # reason as the teal.
+        logo_plastic = material("lid logo", (0.0, 0.27, 0.5), rough=0.9)
+        logo_plastic.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.15
         pcb = board(glb, c) + simplified_parts(c)
         if name == "pcb":
             frame = bounds(pcb)
@@ -572,7 +579,7 @@ def main():
             shoot(f"{out}/pcb.jpg", (1600, 1100), frame, (0.2, -0.75, 1.0), (0, 1, 0), 1.4, draft)
         elif name == "enclosure":
             printed("base.stl", base_plastic)
-            lid(lid_plastic, text_plastic, mark_plastic)
+            lid(lid_plastic, text_plastic, mark_plastic, logo_plastic)
             lid_screws(c)
             wall_screws(c)
             table(-0.02, wood())
@@ -580,7 +587,7 @@ def main():
                   1.35, draft)
         elif name == "connected":
             printed("base.stl", base_plastic)
-            lid(lid_plastic, text_plastic, mark_plastic)
+            lid(lid_plastic, text_plastic, mark_plastic, logo_plastic)
             lid_screws(c)
             wall_screws(c)
             table(-0.02, wood())
@@ -595,7 +602,7 @@ def main():
             shoot(f"{out}/connected.jpg", (1600, 1500), ((-34, -112, -12), (134, 112, Z_LID)), (0.35, -0.75, 1.1),
                   (0, 1, 0), 1.3, draft)
         else:
-            shown = printed("base.stl", base_plastic) + lift(pcb, 38) + lift(lid(lid_plastic, text_plastic, mark_plastic), 78)
+            shown = printed("base.stl", base_plastic) + lift(pcb, 38) + lift(lid(lid_plastic, text_plastic, mark_plastic, logo_plastic), 78)
             shown += lid_screws(c, 118)
             frame = bounds(shown)
             table(-0.02, paper)
