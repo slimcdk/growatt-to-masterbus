@@ -9,7 +9,7 @@ This repository holds the circuit board, the 3D-printed enclosure and the ESPHom
 The [project's web page](https://slimcdk.github.io/masterbus-to-inverter/) shows the board in 3D, with its layout and
 schematic: [explore the design](https://slimcdk.github.io/masterbus-to-inverter/explore.html).
 
-![The unit mounted on a wooden panel](docs/images/enclosure.jpg)
+![The unit on a wooden panel with two MasterBus cables, the inverter cable and a USB-C cable plugged in](docs/images/connected.jpg)
 
 > **Status: prototype design.** The board has not been manufactured, and the enclosure has not been
 > printed. The open points are listed in [docs/requirements.md](docs/requirements.md#open).
@@ -46,7 +46,7 @@ If the unit is the last device on the bus, put a MasterBus terminator in the fre
 
 All three RJ45 ports look alike. Check the label before you plug in a cable.
 
-![The unit with two MasterBus cables, the inverter cable and a USB-C cable plugged in](docs/images/connected.jpg)
+![The unit without cables, with the name of each port on the lid](docs/images/enclosure.jpg)
 
 ### Pins of the inverter port
 
