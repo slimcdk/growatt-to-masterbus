@@ -574,7 +574,12 @@ def main():
             lid_screws(c)
             wall_screws(c)
             table(-0.02, wood())
-            teal = material("teal sheath", (0.006, 0.33, 0.36), rough=0.42)  # MasterBus cables are turquoise
+            # Mastervolt sells the MasterBus cable as green. In the product photo its sheath is a teal with
+            # hue 178: about #088383 on average and #0BA8A2 where it is lit. The values here are linear and
+            # darker than the lit colour, and the gloss is low, because the view transform pales bright
+            # saturated colours.
+            teal = material("teal sheath", (0.002, 0.27, 0.25), rough=0.5)
+            teal.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.25
             grey = material("grey sheath", (0.2, 0.205, 0.21), rough=0.45)
             black = material("black sheath", (0.012, 0.012, 0.014), rough=0.4, bevel=0.3)
             usb_cable(c, black, -10)
