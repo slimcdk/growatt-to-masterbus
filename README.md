@@ -46,6 +46,8 @@ If the unit is the last device on the bus, put a MasterBus terminator in the fre
 
 All three RJ45 ports look alike. Check the label before you plug in a cable.
 
+![The unit with two MasterBus cables, the inverter cable and a USB-C cable plugged in](docs/images/connected.jpg)
+
 ### Pins of the inverter port
 
 The inverter port suits other inverters than Growatt as far as the hardware goes. Eleven solder pads
@@ -68,11 +70,17 @@ The firmware in this repository speaks the Pylontech protocol that Growatt expec
 ![Exploded view of the enclosure](docs/images/exploded.jpg)
 
 The enclosure is two printed parts, a base and a lid, 106 x 92.4 x 33.4 mm without the ears. The raised
-bay keeps the walls away from the antenna.
+bay keeps the walls away from the antenna. The labels on the lid are recesses, 0.6 mm deep.
 
 1. Print `enclosure/base.stl` and `enclosure/lid.stl`. Both are already oriented for the print bed.
 2. Screw the base to a wooden panel with four 4 mm countersunk wood screws, connectors pointing down.
-3. Put in the board and fasten the lid with four M3 x 25 mm screws. They go into 2.5 mm pilot holes.
+3. Put in the board and fasten the lid with four M3 x 25 mm screws. They pass through the lid and the
+   board and cut their own thread in 2.5 mm pilot holes in the posts of the base.
+
+A printer with several colours can print the labels in a second colour. Load `enclosure/lid.stl` and
+`enclosure/lid_text.stl` together as one object with two parts, and give the text the other filament.
+The text fills the recesses exactly, in the first three layers of 0.2 mm, so it fits only when it is
+loaded with the lid.
 
 Do not mount it on metal: that would weaken the WiFi signal.
 

@@ -41,6 +41,19 @@
   "nearest_lid_screw": 15.5
  },
  "part_overlaps_mm3": {},
+ "lid_text": {
+  "valid": true,
+  "solids": 40,
+  "mm3": 131.0,
+  "overlap_with_lid_mm3": 0.0,
+  "recess_left_unfilled_mm3": 0.0,
+  "depth_mm": 0.6,
+  "below_lid_top_mm": 0.0,
+  "on_the_print_bed_mm": [
+   0.0,
+   0.6
+  ]
+ },
  "connectors_checked": [
   "J1",
   "J2",
@@ -56,6 +69,12 @@
  },
  "lid_mesh": {
   "facets": 13070,
+  "solid": true,
+  "non_manifold": false,
+  "self_intersections": false
+ },
+ "lid_text_mesh": {
+  "facets": 7968,
   "solid": true,
   "non_manifold": false,
   "self_intersections": false

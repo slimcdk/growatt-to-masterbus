@@ -49,6 +49,8 @@ comments, commit messages, pull requests, documentation and file names - is in E
 - All six IO channels have hand-soldered pull-up and pull-down footprints, left unpopulated.
 - GPIO4 measures the MasterBus voltage after the fuse, through a 100 kohm and 10 kohm divider.
 - Reset and boot buttons and eight test points are for service and sit inside the enclosure.
+- The labels on the lid are recesses 0.6 mm deep. A third printed part, `lid_text`, fills them, so a
+  printer with several colours prints the labels in a second colour in the same job as the lid.
 - Every symbol carries `Manufacturer` and `MPN`. `LCSC Part #` is added when JLCPCB stocks the part.
 - KiCad's stock libraries come first, then the owner's `slimcdk/kicad-libraries`, a submodule at
   `kicad/libs/slimcdk`, then `kicad/libs/mb_bridge.*`. Its Espressif, `slimc` and `generated-lcsc`
@@ -92,8 +94,8 @@ Rebuild the 3D models that KiCad's library lacks after changing `kicad/libs/3dmo
 with `freecadcmd`. `SOURCES.md` beside it lists them. A new part without a model gets one there.
 
 Render the pictures in `docs/images/` again after a change that shows in them: the board, the closed
-enclosure and the exploded view. `enclosure/render_images.py` renders all three with Blender, and its
-head gives the commands. It needs `pip install bpy`. KiCad's own renderer was tried for the board and
+enclosure, the exploded view and the unit with its cables. `enclosure/render_images.py` renders all
+four with Blender, and its head gives the commands. It needs `pip install bpy`. KiCad's own renderer was tried for the board and
 set aside: it shows metal as plain grey, and it cannot render the enclosure.
 
 The web site is `docs/` plus the KiCad files and a 3D export of the board. Build it with

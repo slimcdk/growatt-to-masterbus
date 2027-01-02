@@ -291,6 +291,9 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 - Four M3 x 25 mm screws pass through the lid and board into 2.5 mm pilot holes in the base.
 - The lid has light tubes for the four LEDs, side vents and openings for all external connectors.
   The buttons and test points are reached with the lid off.
+- The labels on the lid are recesses 0.6 mm deep, three layers of 0.2 mm. A third part, `lid_text`,
+  fills them exactly, for printing the labels in a second colour in the same job as the lid. It has
+  no clearance and is not printed on its own.
 - Print the base with its back on the bed and the lid with its top on the bed.
 - `enclosure/board_envelope.json` holds component envelopes taken from the board. The height of the
   sensor terminal, 10.5 mm, is an estimate that leaves room for its plug. The header alone is 7.3 mm.

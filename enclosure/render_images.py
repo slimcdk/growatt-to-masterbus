@@ -1,4 +1,5 @@
-"""Render the board, the closed enclosure and the exploded view for the README and the web page.
+"""Render the board, the closed enclosure, the exploded view and the unit with its cables plugged in, for
+the README and the web page.
 
 Needs Blender as a Python module, "pip install bpy", and a board model exported by KiCad:
 
@@ -11,10 +12,12 @@ Needs Blender as a Python module, "pip install bpy", and a board model exported 
 VERSION is printed on the board: here the commit that last changed the board file. Without it the board
 says "VER dev".
 
-Name pcb, enclosure or exploded to render only those images, or none for all three. Add --draft for a
-quick look. Coordinates are those of build_enclosure.py, in millimetres. The sensor terminal, the two
-converters and the inductor are also drawn here, as simplified bodies with the outer sizes from
-board_envelope.json, over their models in the board export.
+Name pcb, enclosure, exploded or connected to render only those images, or none for all four. Add
+--draft for a quick look. Coordinates are those of build_enclosure.py, in millimetres. The sensor
+terminal, the two converters and the inductor are also drawn here, as simplified bodies with the outer
+sizes from board_envelope.json, over their models in the board export. The cables are drawn here too:
+plugs to the sizes of their standards, and a cable that runs down the panel and out of the picture.
+The labels on the lid are shown in black, as printed in a second colour from lid_text.stl.
 """
 import json
 import math
@@ -176,6 +179,9 @@ class Palette:
         self.amber = material("amber lens", (0.75, 0.36, 0.02), rough=0.25)
         self.green_lens = material("green lens", (0.1, 0.42, 0.04), rough=0.25)
         self.lens = material("LED lens", (0.75, 0.74, 0.62), rough=0.3)
+        self.clear = material("clear plastic", (0.86, 0.9, 0.92), rough=0.15, bevel=0.2)
+        self.clear.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0.85
+        self.clear.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.58
 
 
 # Geometry
@@ -355,10 +361,15 @@ def printed(name, m):
     o.data.materials.append(m)
     o.data.shade_smooth()
     o.data.set_sharp_from_angle(angle=math.radians(25))
-    if name == "lid.stl":  # stored upside down for printing
+    if name.startswith("lid"):  # stored upside down for printing
         o.rotation_euler = (math.pi, 0, 0)
         o.location = (0, 0, Z_LID)
     return [o]
+
+
+def lid(plastic, ink):
+    """The lid, with the text that a second colour prints into its labels."""
+    return printed("lid.stl", plastic) + printed("lid_text.stl", ink)
 
 
 def lid_screws(c, dz=0.0):
@@ -382,6 +393,67 @@ def wall_screws(c):
         slots[0].rotation_euler.z, slots[1].rotation_euler.z = 0.4 + x, 0.4 + x + math.pi / 2
         out += [cut(head, slots), cylinder(x, y, -10, 1.8, 2.0, c.steel)]
     return out
+
+
+# Cables. Positions are board coordinates like those of box(): v from the top edge, z from the top of the board.
+
+def along(x, v0, v1, z, r0, r1, m):
+    """A round body that points out of a port: radius r0 at v0 and r1 at v1."""
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r0, radius2=r1, depth=v1 - v0,
+                                    location=(x, BOARD_H - (v0 + v1) / 2, Z_TOP_OF_BOARD + z),
+                                    rotation=(math.pi / 2, 0, 0))
+    o = obj_from_active(m)
+    o.data.shade_smooth()
+    o.data.set_sharp_from_angle(angle=math.radians(35))
+    return o
+
+
+def cable(points, radius, m):
+    """A round cable through the points (x, v, z), bent as smoothly as a cable bends."""
+    at = [Vector((x, BOARD_H - v, Z_TOP_OF_BOARD + z)) for x, v, z in points]
+    data = bpy.data.curves.new("cable", "CURVE")
+    data.dimensions, data.bevel_depth, data.bevel_resolution, data.resolution_u = "3D", radius, 8, 32
+    data.use_fill_caps = True
+    spline = data.splines.new("BEZIER")
+    spline.bezier_points.add(len(at) - 1)
+    for i, point in enumerate(spline.bezier_points):
+        tangent = (at[min(i + 1, len(at) - 1)] - at[max(i - 1, 0)]) / 6
+        point.handle_left_type = point.handle_right_type = "FREE"
+        point.co, point.handle_left, point.handle_right = at[i], at[i] - tangent, at[i] + tangent
+    data.materials.append(m)
+    o = bpy.data.objects.new("cable", data)
+    bpy.context.collection.objects.link(o)
+    return o
+
+
+def hanging(x, v, z, radius, drift):
+    """The way of a cable from the end of its plug: straight out, then down to the panel and along it."""
+    panel = radius - Z_TOP_OF_BOARD
+    return [(x, v - 1, z), (x, v + 14, z), (x + 0.15 * drift, v + 40, z + 0.75 * (panel - z) * 0.25),
+            (x + 0.5 * drift, v + 75, z + 0.7 * (panel - z)), (x + 0.85 * drift, v + 110, panel + 0.6),
+            (x + drift, v + 150, panel), (x + 1.2 * drift, v + 260, panel), (x + 1.3 * drift, v + 520, panel)]
+
+
+def patch_cable(c, ref, sheath, drift):
+    """An RJ45 plug with a boot in the jack ref, latch up, on a 5.5 mm cable."""
+    u0, _, u1, face, _ = PARTS[ref]
+    x = (u0 + u1) / 2
+    return [box(x - 5.8, face - 13.0, x + 5.8, face + 8.5, 1.9, 8.3, c.clear, 0.3),
+            box(x - 1.6, face - 6.0, x + 1.6, face + 6.0, 8.3, 10.2, c.clear, 0.2),
+            box(x - 6.5, face + 4.5, x + 6.5, face + 11.5, 1.3, 8.9, sheath, 0.8),
+            box(x - 3.2, face + 4.5, x + 3.2, face + 12.5, 8.2, 10.8, sheath, 0.8),
+            along(x, face + 11.0, face + 25.0, 5.1, 3.9, 3.05, sheath),
+            cable(hanging(x, face + 25.0, 5.1, 2.75, drift), 2.75, sheath)]
+
+
+def usb_cable(c, sheath, drift):
+    """A USB-C plug in J4: an 8.34 x 2.56 shell, a 12.2 x 6.4 grip, and a 3.8 mm cable."""
+    u0, _, u1, face, h = PARTS["J4"]
+    x, z = (u0 + u1) / 2, h / 2
+    return [box(x - 4.17, face - 5.5, x + 4.17, face + 1.2, z - 1.28, z + 1.28, c.nickel, 1.1),
+            box(x - 6.1, face + 0.7, x + 6.1, face + 21.0, z - 3.2, z + 3.2, sheath, 1.6),
+            along(x, face + 20.5, face + 33.0, z, 2.9, 2.2, sheath),
+            cable(hanging(x, face + 33.0, z, 1.9, drift), 1.9, sheath)]
 
 
 def lift(objects, dz):
@@ -473,12 +545,16 @@ def main():
     args = [a for a in sys.argv[1:] if a != "--draft"]
     glb, out = args[0], args[1]
     os.makedirs(out, exist_ok=True)
-    for name in args[2:] or ["pcb", "enclosure", "exploded"]:
+    for name in args[2:] or ["pcb", "enclosure", "exploded", "connected"]:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         c = Palette()
         paper = material("paper", (0.62, 0.64, 0.66), rough=0.9)
         base_plastic = printed_plastic("base", (0.035, 0.04, 0.046))
         lid_plastic = printed_plastic("lid", (0.56, 0.56, 0.54))
+        # Plain, without the rounded edges of the printed parts, which would light up strokes this thin,
+        # and matte, so the lamps do not turn a black label grey where the flat lid mirrors them.
+        text_plastic = material("lid text", (0.006, 0.006, 0.007), rough=0.95)
+        text_plastic.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.08
         pcb = board(glb, c) + simplified_parts(c)
         if name == "pcb":
             frame = bounds(pcb)
@@ -486,14 +562,29 @@ def main():
             shoot(f"{out}/pcb.jpg", (1600, 1100), frame, (0.2, -0.75, 1.0), (0, 1, 0), 1.4, draft)
         elif name == "enclosure":
             printed("base.stl", base_plastic)
-            printed("lid.stl", lid_plastic)
+            lid(lid_plastic, text_plastic)
             lid_screws(c)
             wall_screws(c)
             table(-0.02, wood())
             shoot(f"{out}/enclosure.jpg", (1600, 1200), ((-34, -28, -12), (134, 116, Z_LID)), (0.35, -0.75, 1.1), (0, 1, 0),
                   1.35, draft)
+        elif name == "connected":
+            printed("base.stl", base_plastic)
+            lid(lid_plastic, text_plastic)
+            lid_screws(c)
+            wall_screws(c)
+            table(-0.02, wood())
+            teal = material("teal sheath", (0.006, 0.33, 0.36), rough=0.42)  # MasterBus cables are turquoise
+            grey = material("grey sheath", (0.2, 0.205, 0.21), rough=0.45)
+            black = material("black sheath", (0.012, 0.012, 0.014), rough=0.4, bevel=0.3)
+            usb_cable(c, black, -10)
+            patch_cable(c, "J1", teal, -7)  # MasterBus
+            patch_cable(c, "J6", teal, 5)  # MasterBus
+            patch_cable(c, "J5", grey, 12)  # inverter
+            shoot(f"{out}/connected.jpg", (1600, 1500), ((-34, -112, -12), (134, 112, Z_LID)), (0.35, -0.75, 1.1),
+                  (0, 1, 0), 1.3, draft)
         else:
-            shown = printed("base.stl", base_plastic) + lift(pcb, 38) + lift(printed("lid.stl", lid_plastic), 78)
+            shown = printed("base.stl", base_plastic) + lift(pcb, 38) + lift(lid(lid_plastic, text_plastic), 78)
             shown += lid_screws(c, 118)
             frame = bounds(shown)
             table(-0.02, paper)
