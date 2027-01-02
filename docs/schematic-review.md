@@ -4,7 +4,9 @@ Reviewed on 2026-12-31 against commit `f16beae`. The board has not been ordered.
 changed on the board the same day, and the figures below are for the board after that change. The
 input voltage divider, the test points and the two buttons named under the observations were added
 on 2027-01-01. On 2027-01-02 the resettable fuse on the MasterBus input was replaced by an electronic
-fuse, U12, and R36 was fitted. Rows 7, 10 and 11 below describe the board after that change.
+fuse, U12, and R36 was fitted. Rows 7, 10 and 11 below describe the board after that change. The same
+day the fuse got a second divider, R47 and R48, for its over-voltage pin: on the one string it had
+first, the cut-off above 24.7 V could not act.
 
 The review covers the electrical connections, the pins and values around every IC against its
 datasheet, and what the ESPHome configuration can and cannot do with the hardware. `sim/` holds the
@@ -99,7 +101,7 @@ Pin numbers were read from each manufacturer's pin table or drawing and compared
 | U10 B0305S-1WR3 | Pins 1 -Vin, 2 +Vin, 3 -Vo, 4 +Vo, capacitors | Match. The 1 W and 2 W parts have opposite input pins, and both symbols are right |
 | U10 minimum load | 20 mA needed | R42, the transceiver, the isolator and the LDO draw about 21 mA |
 | U11 SPX3819M5-L-3-3 | Pins, EN to the input, 16 V maximum | Match |
-| U12 TPS26621DRCR | All 10 pins and the exposed pad, RTN kept apart from GND, the divider and the limit resistor returned to RTN, SHDN, FLT and dVdT open, 0.1 to 1 uF at the input, the DRC0010J land pattern | Match. Added on 2027-01-02 |
+| U12 TPS26621DRCR | All 10 pins and the exposed pad, RTN kept apart from GND, both dividers and the limit resistor returned to RTN, SHDN, FLT and dVdT open, 0.1 to 1 uF at the input, the DRC0010J land pattern | Match. Added on 2027-01-02 |
 | Q1 AO3401A | Gate, source, drain, 12 V gate limit behind the 10 V Zener | Match |
 | Q2, Q3 MMBT3904 | Base, emitter, collector | Match |
 | J1, J5, J6 | Footprint pad numbers and positions against the drawing | Match |

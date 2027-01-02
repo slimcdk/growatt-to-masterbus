@@ -51,6 +51,9 @@ comments, commit messages, pull requests, documentation and file names - is in E
   `MB_12V`, and nothing on the board limits its current. A rule in the `.kicad_dru` keeps that net
   0.5 mm from every other one. The rule area `fuse_input` at U12 pin 1 is the one exception, because
   the package puts that pin 0.26 mm from the next.
+- U12's under-voltage and over-voltage pins each have their own divider, R46 over R50 and R47 over R48.
+  The datasheet's single string does not work here: the under-voltage pin is clamped at 4.4 V, and the
+  over-voltage threshold would need 6 V on it.
 - GPIO4 measures the MasterBus voltage after the fuse, through a 100 kohm and 10 kohm divider.
 - Reset and boot buttons and eight test points are for service and sit inside the enclosure.
 - The labels on the lid are recesses 0.6 mm deep. A third printed part, `lid_text`, fills them, so a

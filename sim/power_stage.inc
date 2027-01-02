@@ -9,7 +9,7 @@
 .param rfuse=0.01     $ series resistance in place of U12 when efuse=0
 .param ilim=0.510     $ U12 current limit: 6.636 / R49 in kohm. 0.475 to 0.536 A with the tolerances
 .param ron=0.48       $ U12 on resistance: 0.48 ohm typical at 25 C, 0.8 ohm maximum
-.param uvr=4.96       $ U12 turns on above this input voltage, set by R46 to R48: 4.80 to 5.16 V
+.param uvr=4.96       $ U12 turns on above this input voltage, set by R46 and R50: 4.80 to 5.16 V
 .param uvf=4.55       $ and off below this: 4.44 to 4.76 V
 .param cdvdt=0        $ capacitor on the dVdT pin. Without one the output rises 24 V in 0.66 ms
 .param cin=0.4u       $ C30 and C31, 1 uF each, in series. About 0.4 uF is assumed to be left at 12 V

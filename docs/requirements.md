@@ -212,8 +212,16 @@ outputs, and GPIO0 and 1 can also be analog inputs.
     0.32 to 0.41 A in WiFi bursts, and a lower limit would switch the board off at the moment the bus
     is weakest.
   - It blocks current from the board back into the bus, and it survives a reversed supply.
-  - It switches on above 5.0 V, and off below 4.5 V and above 24.8 V. SMAJ24A starts to conduct at
-    26.7 V, above that level.
+  - It switches on above 5.0 V and off below 4.5 V, set by 470 kohm over 150 kohm.
+  - It switches off above 24.7 V, set by a second divider, 470 kohm over 24 kohm: 23.8 to 25.8 V with
+    the tolerances. SMAJ24A starts to conduct at 26.7 V, above that level.
+  - The two pins do not share one divider, as they do in the datasheet's circuit. The under-voltage pin
+    is rated for 5 V and clamped at 4.4 V inside the part. On one string it sits at five times the
+    over-voltage pin, which would need 6 V on it to reach its 1.2 V threshold.
+  - Above 16.5 V on the bus the under-voltage pin is above the 4 V the datasheet recommends, and from
+    about 18 V its clamp holds it. The divider then feeds the clamp less than 20 uA up to the cut-off
+    voltage. The datasheet's own circuit for an unused pin, 1 Mohm to the input, feeds it up to 60 uA,
+    which this divider reaches at about 46 V on the bus.
   - Two 1 uF capacitors in series sit ahead of it, so that one shorted capacitor does not short the
     bus.
 - The firmware measures the MasterBus voltage after the fuse and ahead of the OR diode: 100 kohm and

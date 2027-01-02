@@ -24,7 +24,7 @@ sim/run.py power_input     # one deck
 `power_stage.inc` is the input circuit that the two power decks share. Its model of the electronic
 fuse U12 has the on and off thresholds, the output ramp, the on resistance, the current limit and the
 block against reverse current. It leaves out three things: the switch-off after 0.512 s in the limit
-and the retry that follows, the thermal shutdown, and the switch-off above 24.8 V. The decks report
+and the retry that follows, the thermal shutdown, and the switch-off above 24.7 V. The decks report
 the time spent in the limit as `t_in_limit`, in seconds, to compare with the 0.512 s. The scenarios
 named "fuse at its worst" set the limit, the resistance and the thresholds to the unfavourable end
 of their tolerances.
