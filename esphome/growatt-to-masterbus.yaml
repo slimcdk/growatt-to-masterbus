@@ -33,7 +33,10 @@ external_components:
   - source: github://slimcdk/esphome@bms-emulator
     components: [bms_emulator]
 
+# ESPHome restarts after 15 minutes without an API client or without WiFi. A restart takes the battery
+# away from the inverter for its duration, so both timeouts are off: the bridge works without a network.
 api:
+  reboot_timeout: 0s
   encryption:
     key: !secret api_encryption_key
 
@@ -42,6 +45,7 @@ ota:
     password: !secret ota_password
 
 wifi:
+  reboot_timeout: 0s
   ssid: !secret wifi_ssid
   password: !secret wifi_password
 
