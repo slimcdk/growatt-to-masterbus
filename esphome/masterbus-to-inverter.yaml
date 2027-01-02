@@ -159,7 +159,8 @@ sensor:
     update_interval: 1s
     entity_category: diagnostic
 
-  # MasterBus voltage after the fuse, through 100 kohm and 10 kohm. It reads 0 V on USB power alone.
+  # MasterBus voltage after the fuse, through 100 kohm and 10 kohm. On USB power alone it reads between
+  # 0 and 5 V, because the OR diode leaks into the divider.
   - platform: adc
     id: masterbus_supply
     pin: GPIO4

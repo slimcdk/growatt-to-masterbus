@@ -5,7 +5,14 @@
 
 .param rsrc=0.5       $ source and cable resistance
 .param lsrc=2u        $ cable inductance
-.param rfuse=0.6      $ F1: 0.25 ohm new, up to 1.5 ohm after a trip
+.param efuse=1        $ 1: MasterBus, through the electronic fuse U12. 0: the USB converter, which does not pass it
+.param rfuse=0.01     $ series resistance in place of U12 when efuse=0
+.param ilim=0.510     $ U12 current limit: 6.636 / R49 in kohm. 0.475 to 0.536 A with the tolerances
+.param ron=0.48       $ U12 on resistance: 0.48 ohm typical at 25 C, 0.8 ohm maximum
+.param uvr=4.96       $ U12 turns on above this input voltage, set by R46 to R48: 4.80 to 5.16 V
+.param uvf=4.55       $ and off below this: 4.44 to 4.76 V
+.param cdvdt=0        $ capacitor on the dVdT pin. Without one the output rises 24 V in 0.66 ms
+.param cin=0.4u       $ C30 and C31, 1 uF each, in series. About 0.4 uF is assumed to be left at 12 V
 .param r27=100k
 .param r28=100k
 .param c6=100n        $ gate to drain, sets the slope
@@ -15,10 +22,26 @@
 Rsrc  src n1 {rsrc}
 Lsrc  n1 n2 {lsrc}
 Rdamp n1 n2 50
-Rfuse n2 fz {rfuse}
+* U12, TPS26621: on above uvr and off below uvf, output ramp, current limit, no reverse current
+Cin   n2 0 {cin}
+Vone2 one2 0 1
+Suvlo one2 enf n2 0 SWEF
+Renf  enf 0 1k
+.model SWEF SW(VT={(uvr+uvf)/2} VH={(uvr-uvf)/2} RON=1 ROFF=1G)
+* dVdT pin: 1.98 uA into its capacitance, and the output follows it with a gain of 24.6
+Bdv   0 dv I = 1.98u * v(enf) * min(1, max(0, (4.34 - v(dv)) / 0.05))
+Cdv   dv 0 {1.34n + cdvdt}
+Bdis  dv 0 I = v(enf) < 0.5 ? v(dv) / 13 : 0
+Bpass n2 fz I = {efuse} * v(enf) * min({ilim}, max(0, (min(v(n2), 24.6 * v(dv)) - v(fz)) / {ron}))
++ + (1 - {efuse}) * (v(n2) - v(fz)) / {rfuse}
+* seconds spent in the current limit, as a voltage. U12 switches off after 0.512 s of it and tries again
+* 0.512 s later, which the model leaves out
+Blim  0 tl I = {efuse} * v(enf) * ((min(v(n2), 24.6 * v(dv)) - v(fz)) / {ron} > {ilim} ? 1 : 0)
+Ctl   tl 0 1
+Rtl   tl 0 1G
 D11   0 fz DTVS
 D12   fz vs DSCH
-* MasterBus voltage monitor to GPIO4. It sits ahead of D12 and loads only the MasterBus source
+* MasterBus voltage monitor to GPIO4. It sits behind U12 and ahead of D12, and loads only the MasterBus source
 R44   fz mon 100k
 R45   mon 0 10k
 C29   mon 0 100n

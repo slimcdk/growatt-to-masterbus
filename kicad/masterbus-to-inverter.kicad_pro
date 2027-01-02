@@ -567,7 +567,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "Net-(D11-K)"
+        "pattern": "/MB_FUSED"
       },
       {
         "netclass": "Power",

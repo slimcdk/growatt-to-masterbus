@@ -18,7 +18,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 NGSPICE = os.environ.get("NGSPICE") or shutil.which("ngspice") or "ngspice"
 
-USB = dict(vsrc=5.6, rsrc=1.75, rfuse=0.01, lsrc="10n", trise="2m")
+USB = dict(vsrc=5.6, rsrc=1.75, efuse=0, lsrc="10n", trise="2m")
+# U12 at the unfavourable end of every tolerance: lowest limit, highest resistance, highest thresholds
+FUSE_WORST = dict(ilim=0.475, ron=0.8, uvr=5.16, uvf=4.76)
 NO_C28 = dict(c28="1p")
 
 # deck -> list of (label, parameter overrides)
@@ -33,7 +35,13 @@ SCENARIOS = {
         ("MasterBus 12 V rising over 50 ms", dict(trise="50m")),
         ("MasterBus 12 V behind 5 ohm", dict(rsrc=5)),
         ("MasterBus 6 V behind 2 ohm", dict(vsrc=6, rsrc=2)),
+        ("MasterBus 6 V behind 3 ohm", dict(vsrc=6, rsrc=3)),
         ("MasterBus 6 V behind 5 ohm", dict(vsrc=6, rsrc=5)),
+        ("fuse at its worst: 12 V plugged in", FUSE_WORST),
+        ("fuse at its worst: 20 V plugged in", dict(FUSE_WORST, vsrc=20)),
+        ("fuse at its worst: 6 V behind 2 ohm", dict(FUSE_WORST, vsrc=6, rsrc=2)),
+        ("fuse at its worst: 6 V behind 3 ohm", dict(FUSE_WORST, vsrc=6, rsrc=3)),
+        ("overload: bursts of 8 W at 12 V", dict(ppeak=8)),
         ("USB converter, 5.6 V open, 1.75 ohm", USB),
         ("USB converter, threshold -1.3 V", dict(USB, vto=-1.3)),
         ("USB converter from a 4.75 V port", dict(USB, vsrc=5.3)),

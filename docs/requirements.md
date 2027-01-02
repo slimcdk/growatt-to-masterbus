@@ -21,6 +21,9 @@ inverter. The firmware keeps its pin assignment, so the existing ESPHome configu
   port. A normally open solder jumper, JP1, can connect 120 ohm on the board instead.
 - The bus power path between the ports is a 1.6 mm track on the outer layer, ahead of the board's fuse.
   The fuse protects only this unit.
+- Nothing on the board limits the current in the bus power copper ahead of the fuse, so it keeps
+  0.5 mm from every other net, against 0.2 mm elsewhere. The one exception is the fuse's own input
+  pin, which its package puts 0.26 mm from the next pin.
 - Bus power is weak: about 200 mA per device at most, and it sags under load.
 
 ### Inverter port (RJ45, isolated CAN)
@@ -189,19 +192,35 @@ outputs, and GPIO0 and 1 can also be analog inputs.
   unregulated converter may share it.
 - The USB converter must carry the board when MasterBus power is missing, WiFi peaks included. A
   1 W module is too small, so the board uses B0505S-2WR3, 2 W. Its datasheet asks for 10 % minimum
-  load. A 1206 load footprint is provided but left unpopulated, because a fitted load would draw
-  from the Pi all the time. Measure the unloaded output on the first boards.
+  load, which is 40 mA. The board does not provide it, because it would draw from the Pi all the
+  time. Measure the unloaded output on the first boards.
+- R36, 2.2 kohm in 1206, sits across the converter's output. It draws 2.5 mA. When MasterBus powers
+  the board, the OR diode D13 is reverse biased and leaks up to 1 mA into this net, and the converter
+  cannot sink current. R36 then holds the net at 2.2 V or less, where it could otherwise drift
+  toward the bus voltage.
 - A P-channel soft start after the OR diodes limits inrush into the bulk capacitor from both sources.
   A capacitor from gate to source keeps it off while a cable is plugged in. It needs a few seconds
-  without a source to reset, so a cable plugged in again at once is not limited.
+  without a source to reset, so a cable plugged in again at once is not limited by it. On MasterBus
+  the electronic fuse then limits the current.
   Keep the draw within what the Pi's USB port can supply.
 - Buck: AP63203WU, 3.8 to 32 V input. Its datasheet recommends 3.9 uH. The schematic uses 4.7 uH
   because no 3.9 uH part was found in stock. Confirm this on the first boards.
-- MasterBus input protection: 0.35 A resettable fuse and SMAJ24A.
+- MasterBus input protection: an electronic fuse, TPS26621, with SMAJ24A behind it.
+  - It limits the current to 0.51 A, set by 13 kohm. After 0.5 s in the limit it switches off, and it
+    tries again 0.5 s later.
+  - The limit is 0.51 A and not the 0.2 A a bus device may count on: from a 6 V bus the board draws
+    0.32 to 0.41 A in WiFi bursts, and a lower limit would switch the board off at the moment the bus
+    is weakest.
+  - It blocks current from the board back into the bus, and it survives a reversed supply.
+  - It switches on above 5.0 V, and off below 4.5 V and above 24.8 V. SMAJ24A starts to conduct at
+    26.7 V, above that level.
+  - Two 1 uF capacitors in series sit ahead of it, so that one shorted capacitor does not short the
+    bus.
 - The firmware measures the MasterBus voltage after the fuse and ahead of the OR diode: 100 kohm and
-  10 kohm divide it by 11 to GPIO4, with 100 nF at the pin. 20 V gives 1.82 V. It reads 0 V when the
-  board runs from USB alone, so a sagging or missing bus supply shows as a reading and not only as a
-  reboot.
+  10 kohm divide it by 11 to GPIO4, with 100 nF at the pin. 20 V gives 1.82 V. A sagging bus supply
+  shows as a reading and not only as a reboot. On USB alone it does not read 0 V: the OR diode D12
+  leaks into the divider, and the reading can be as high as 5 V. A bus that powers the board reads
+  above about 4 V, so below about 5 V the reading does not tell a weak bus from a missing one.
 - Budget against the 200 mA limit. WiFi peaks of about 350 mA at 3.3 V come to roughly 225 mA from a
   6 V bus before the isolated supply is counted, so input bulk capacitance is required and inrush
   has to be limited.
@@ -310,6 +329,7 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
   assembly, so they are ordered after the schematic is frozen.
 - Design rules are in `kicad/masterbus-to-inverter.kicad_dru`. They are deliberately conservative, so that most
   manufacturers can build the board: 0.2 mm tracks and clearance, 0.3/0.6 mm vias, 0.5 mm to the board edge.
+  One rule is the board's own: 0.5 mm around the MasterBus supply ahead of the fuse.
 
 ## Open
 

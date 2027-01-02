@@ -1,8 +1,10 @@
-* Power input: OR diode, P-channel soft start, bulk capacitance, and the buck as a constant-power load
+* Power input: electronic fuse, OR diode, P-channel soft start, bulk capacitance, and the buck as a
+* constant-power load
 *
 * A source is switched on at 1 ms, as when a cable is plugged in. The deck reports the current peak in
-* the first 0.3 ms and after it, how long the input rail takes to rise, and the lowest rail voltage
-* during the load pulses that start at 450 ms.
+* the first 0.3 ms and after it, the highest voltage at the fuse's input while the cable rings, how long
+* the input rail takes to rise, the lowest rail and source voltages during the load pulses that start at
+* 450 ms, and how long the fuse spent in its current limit.
 
 .param vsrc=12        $ open-circuit source voltage
 .param trise=1u       $ rise time of the source: microseconds for a plugged cable, milliseconds for a converter
@@ -24,5 +26,8 @@ meas tran t_vin_90pct when v(rel)=0.9 rise=1
 meas tran vsg_at_plug max v(vsg) from=1m to=1.05m
 meas tran vin_min_loaded min v(vin) from=450m to=560m
 meas tran isrc_peak_loaded max i(Lsrc) from=450m to=560m
+meas tran vbus_max_plug max v(n2) from=1m to=3m
+meas tran vbus_min_loaded min v(n2) from=450m to=560m
+meas tran t_in_limit max v(tl)
 .endc
 .end

@@ -7240,6 +7240,284 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "mb_bridge:TPS26621"
+			(pin_names
+				(offset 0.508)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPS26621"
+				(at 0 -11.43 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_SON:Texas_DRC0010J"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2662.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Electronic fuse, 4.5 V to 60 V, 0.025 A to 0.88 A, reverse polarity and reverse current blocking, auto-retry, VSON-10"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TPS26621_0_1"
+				(rectangle
+					(start -10.16 10.16)
+					(end 10.16 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TPS26621_1_1"
+				(pin power_in line
+					(at -12.7 7.62 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "UVLO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 0 0)
+					(length 2.54)
+					(name "OVP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "~{SHDN}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 12.7 7.62 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "~{FLT}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "dVdT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "ILIM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -12.7 90)
+					(length 2.54)
+					(name "RTN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -12.7 90)
+					(length 2.54)
+					(hide yes)
+					(name "RTN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 7.62 -12.7 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "mb_bridge:WirePads_8_3"
 			(pin_numbers
 				(hide yes)
@@ -8948,7 +9226,7 @@
 		)
 		(uuid "7618bc65-a47f-506b-a0a3-0f37ed497c95")
 	)
-	(text "Power: MasterBus and isolated USB, soft start, 3.3 V buck"
+	(text "Power: MasterBus through an electronic fuse, isolated USB, soft start, 3.3 V buck"
 		(exclude_from_sim yes)
 		(at 15.24 252.73 0)
 		(effects
@@ -10855,16 +11133,6 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 274.32) (xy 36.83 274.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8a8e05c9-82dc-5d2b-b1e9-79ed1bf399cf")
-	)
-	(wire
-		(pts
 			(xy 530.86 151.13) (xy 533.4 151.13)
 		)
 		(stroke
@@ -11722,16 +11990,6 @@
 			(type default)
 		)
 		(uuid "cb00d25f-e993-5282-ae1f-9ec0081e97e3")
-	)
-	(wire
-		(pts
-			(xy 25.4 274.32) (xy 26.67 274.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce8c88b4-1ced-5076-9462-28bb6ce17b47")
 	)
 	(wire
 		(pts
@@ -13372,16 +13630,6 @@
 			(justify left bottom)
 		)
 		(uuid "b26d4708-c661-5dd5-a22f-13a1fcd9fef2")
-	)
-	(label "MB_12V"
-		(at 25.4 274.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b44b4c33-eb89-573c-907d-b5c61d182d22")
 	)
 	(label "CP_RTS"
 		(at 508 140.97 180)
@@ -15626,118 +15874,6 @@
 			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "C17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 30.48 274.32 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1c1e37df-eaa8-54c8-8680-e505ad223242")
-		(property "Reference" "F1"
-			(at 30.48 271.78 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0.35 A"
-			(at 30.48 276.86 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
-			(at 30.48 274.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 274.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 30.48 274.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "JK"
-			(at 30.48 274.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "JK-NSMD035-30V"
-			(at 30.48 274.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C692147"
-			(at 30.48 274.32 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d6a71740-82f5-57fc-a0a7-cc905b6189cc")
-		)
-		(pin "2"
-			(uuid "9f1476e6-afa4-5cc6-9d2e-fde0848fc44c")
-		)
-		(instances
-			(project "masterbus-to-inverter"
-				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
-					(reference "F1")
 					(unit 1)
 				)
 			)
@@ -19526,10 +19662,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "4a8e4a28-e661-53b9-9c1a-936b96143bb6")
 		(property "Reference" "R36"
 			(at 558.8 224.79 0)
@@ -19542,7 +19678,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DNP"
+		(property "Value" "2.2k"
 			(at 558.8 227.33 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19576,6 +19712,39 @@
 			)
 		)
 		(property "Description" ""
+			(at 556.26 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 556.26 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1206W4F2201T5E"
+			(at 556.26 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C17948"
 			(at 556.26 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -35669,6 +35838,18 @@
 		(at 254 72.39)
 		(uuid "3b618a23-78ba-441d-8942-cf20dbcb1786")
 	)
+	(no_connect
+		(at 190.5 307.34)
+		(uuid "fd095289-f4ba-53f2-a936-3137f1b91948")
+	)
+	(no_connect
+		(at 215.9 302.26)
+		(uuid "aa8ce912-4331-5cc7-bc1c-cb56ce147257")
+	)
+	(no_connect
+		(at 215.9 304.8)
+		(uuid "afde0578-3116-55ab-9aea-e4c6715a18d8")
+	)
 	(wire
 		(pts
 			(xy 274.32 74.93) (xy 276.86 74.93)
@@ -36506,12 +36687,6 @@
 		)
 		(uuid "0a2529a8-ea91-402f-857a-a63aaf236237")
 	)
-	(junction
-		(at 36.83 274.32)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "134c8128-2bee-443b-b7cd-2ce82ec7e71d")
-	)
 	(label "MB_FUSED"
 		(at 36.83 266.7 90)
 		(effects
@@ -36946,6 +37121,48 @@
 		(color 0 0 0 0)
 		(uuid "2b156aab-ef89-475b-92ca-a9671ec037e3")
 	)
+	(junction
+		(at 167.64 297.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f30af479-4901-56b4-ac60-2b234ac12c62")
+	)
+	(junction
+		(at 177.8 297.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a9ed2b4e-10b5-57ca-a32d-ed74904c2c89")
+	)
+	(junction
+		(at 172.72 297.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3b5a88e4-80eb-5959-bd06-dcbc0dee5c80")
+	)
+	(junction
+		(at 177.8 306.07)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "efe5868a-d2f2-5d3a-a209-b1fa47c90937")
+	)
+	(junction
+		(at 177.8 314.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1eececc8-4f10-5482-8f5f-c9a64beeac62")
+	)
+	(junction
+		(at 205.74 327.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5a20085c-e756-576f-9a2b-c5276c625b52")
+	)
+	(junction
+		(at 220.98 297.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f80dbcbb-bb40-5d0c-88c1-40cc974fd1f3")
+	)
 	(wire
 		(pts
 			(xy 251.46 290.83) (xy 259.08 290.83)
@@ -37140,9 +37357,9 @@
 			)
 		)
 	)
-	(text "R44 and R45 divide the fused MasterBus voltage by 11 for ADC1 channel 4:\n20 V gives 1.82 V. It reads 0 V when the board runs from USB alone."
+	(text "R44 and R45 divide the fused MasterBus voltage by 11 for ADC1\nchannel 4: 20 V gives 1.82 V. On USB alone it does not read 0 V:\nD12 leaks into the divider, and the pin shows up to 0.45 V."
 		(exclude_from_sim yes)
-		(at 215.9 316.23 0)
+		(at 236.22 316.23 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38994,6 +39211,36 @@
 		)
 		(uuid "91d4c980-b52b-4ac4-859f-dc7a69ab868c")
 	)
+	(label "MB_12V"
+		(at 160.02 297.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cb2efba8-43bd-59d4-996f-ea9c3b335ca4")
+	)
+	(label "FUSE_RTN"
+		(at 182.88 327.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f65d3954-f9ff-5fee-a113-475c8fb304d8")
+	)
+	(label "MB_FUSED"
+		(at 220.98 294.64 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4f9bb24-fa67-5cce-b314-f7742d34cc10")
+	)
 	(wire
 		(pts
 			(xy 563.88 294.64) (xy 568.96 294.64)
@@ -39013,6 +39260,236 @@
 			(type default)
 		)
 		(uuid "595cdcb2-0874-4456-bca7-ad1dcee5f21c")
+	)
+	(wire
+		(pts
+			(xy 160.02 297.18) (xy 190.5 297.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef5ef673-cb91-527e-82bf-ebc15e4c1f13")
+	)
+	(wire
+		(pts
+			(xy 167.64 297.18) (xy 167.64 298.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94871310-b0cc-50ad-8403-6ecc6b3816d1")
+	)
+	(wire
+		(pts
+			(xy 177.8 297.18) (xy 177.8 298.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "304aa89b-4d90-5851-bceb-bec836bc6c21")
+	)
+	(wire
+		(pts
+			(xy 167.64 306.07) (xy 167.64 307.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c672691-d981-5ef9-8225-eba032207583")
+	)
+	(wire
+		(pts
+			(xy 167.64 314.96) (xy 167.64 317.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce44025e-31cc-54bb-b47f-de75b13717d8")
+	)
+	(wire
+		(pts
+			(xy 177.8 306.07) (xy 177.8 307.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "390521c0-35ba-561b-a48c-093640ed8b5e")
+	)
+	(wire
+		(pts
+			(xy 177.8 314.96) (xy 177.8 316.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0969a337-3aa8-5518-a773-a810109ab701")
+	)
+	(wire
+		(pts
+			(xy 177.8 306.07) (xy 182.88 306.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f49780b-8d3c-5501-be8b-816cfd5b56f5")
+	)
+	(wire
+		(pts
+			(xy 182.88 306.07) (xy 182.88 302.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "814ec1d0-46fe-5c0f-bd28-84e413ee05f0")
+	)
+	(wire
+		(pts
+			(xy 182.88 302.26) (xy 190.5 302.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69f48b28-0d03-5f2a-b5bc-c367c83591bf")
+	)
+	(wire
+		(pts
+			(xy 177.8 314.96) (xy 185.42 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00e3b92d-728d-5327-85e5-9075e043249b")
+	)
+	(wire
+		(pts
+			(xy 185.42 314.96) (xy 185.42 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b0585dc-3d14-51c6-9a07-ba78378e6937")
+	)
+	(wire
+		(pts
+			(xy 185.42 304.8) (xy 190.5 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b11351be-e7c7-5ee4-802f-0ce726be411b")
+	)
+	(wire
+		(pts
+			(xy 215.9 307.34) (xy 220.98 307.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "839a8780-d8fc-5a99-96a9-983a5ace2163")
+	)
+	(wire
+		(pts
+			(xy 220.98 307.34) (xy 220.98 308.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e97c6be3-fd96-5cbb-a46c-74aede464e93")
+	)
+	(wire
+		(pts
+			(xy 177.8 323.85) (xy 177.8 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24004786-a310-505c-9055-4b7c69942b75")
+	)
+	(wire
+		(pts
+			(xy 177.8 327.66) (xy 220.98 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a51bb17a-7c7f-5967-a854-21616a7bdbc6")
+	)
+	(wire
+		(pts
+			(xy 220.98 327.66) (xy 220.98 316.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f61a7d3-8629-554a-8e3a-642c777659cb")
+	)
+	(wire
+		(pts
+			(xy 205.74 317.5) (xy 205.74 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a36d08a-1391-5563-a94c-1dff4c657829")
+	)
+	(wire
+		(pts
+			(xy 215.9 297.18) (xy 231.14 297.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b0d84b4-377d-5032-b22c-6354083e762d")
+	)
+	(wire
+		(pts
+			(xy 231.14 297.18) (xy 231.14 298.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c53f76ac-68ab-579c-8546-2b2d21f088ea")
+	)
+	(wire
+		(pts
+			(xy 231.14 306.07) (xy 231.14 308.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a53de090-9564-5b95-9011-7496ebed7cc1")
+	)
+	(wire
+		(pts
+			(xy 220.98 297.18) (xy 220.98 294.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b470824-e529-5c26-82fa-f49f18f7bca6")
 	)
 	(symbol
 		(lib_id "mb_bridge:INV_GND")
@@ -39091,6 +39568,1253 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "mb_bridge:TPS26621")
+		(at 203.2 304.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b9314f45-e9ec-5cfa-8dd2-81859dcd32e2")
+		(property "Reference" "U12"
+			(at 193.04 293.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TPS26621"
+			(at 193.04 316.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_SON:Texas_DRC0010J"
+			(at 203.2 304.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2662.pdf"
+			(at 203.2 304.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Electronic fuse, 4.5 V to 60 V, 0.025 A to 0.88 A, reverse polarity and reverse current blocking, auto-retry, VSON-10"
+			(at 203.2 304.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 203.2 304.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TPS26621DRCR"
+			(at 203.2 304.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C1848341"
+			(at 203.2 304.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6b536c3c-9b7c-571f-9eb2-a0a00293dcce")
+		)
+		(pin "2"
+			(uuid "ff74e6e4-826f-5c04-888f-0ab2923d5941")
+		)
+		(pin "3"
+			(uuid "a9ddc509-7f30-5242-99a8-a8e2b0fa0e5d")
+		)
+		(pin "4"
+			(uuid "6c2ac53c-eb0a-50b0-a125-26faadb66a1d")
+		)
+		(pin "10"
+			(uuid "d9b06144-e430-5f3b-bb81-60ba886e0659")
+		)
+		(pin "9"
+			(uuid "02b13b7f-0aed-5e1d-beb1-b5326660dd18")
+		)
+		(pin "8"
+			(uuid "105732d6-63c0-542d-9846-24a2d897042b")
+		)
+		(pin "7"
+			(uuid "06720864-379c-5630-ba5d-97c02381b46a")
+		)
+		(pin "5"
+			(uuid "46635218-d04f-52db-8884-4f3db9a1ede9")
+		)
+		(pin "11"
+			(uuid "3b0329c0-7721-5804-baad-a84b2eff23da")
+		)
+		(pin "6"
+			(uuid "0592edd5-7605-5864-8dc4-a21b8312f438")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "U12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 167.64 302.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "00d1cab8-15db-5e91-b4f1-a28d6111b052")
+		(property "Reference" "C30"
+			(at 165.1 300.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1u"
+			(at 165.1 303.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 168.6052 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 167.64 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 167.64 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 167.64 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C15849"
+			(at 167.64 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "304fc8af-0db9-554f-82d3-3597b97d0a7b")
+		)
+		(pin "2"
+			(uuid "77895ea0-71e3-56e2-b6f1-c9ce4db43d3c")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "C30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 167.64 311.15 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "59726441-649c-5288-ba1f-bb1ae61c02c0")
+		(property "Reference" "C31"
+			(at 165.1 309.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1u"
+			(at 165.1 312.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 168.6052 314.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 167.64 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 167.64 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 167.64 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C15849"
+			(at 167.64 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f8d2177f-9679-56e0-8f78-1480231c5100")
+		)
+		(pin "2"
+			(uuid "463d6cef-dee8-5746-933e-04ba5f906ae3")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 177.8 302.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0bbb3ec5-93b2-57a8-898e-3c073759e974")
+		(property "Reference" "R46"
+			(at 175.26 300.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "470k"
+			(at 175.26 303.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 176.022 302.26 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 177.8 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 177.8 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF4703T5E"
+			(at 177.8 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C23178"
+			(at 177.8 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ddd59a30-56ab-51d1-b49d-d18aba7f0aca")
+		)
+		(pin "2"
+			(uuid "4926c136-2e3b-5642-a8a4-7fe3e3db6d72")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "R46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 177.8 311.15 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "287a8cdf-4cda-5723-aff1-af3707b47be2")
+		(property "Reference" "R47"
+			(at 175.26 309.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "120k"
+			(at 175.26 312.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 176.022 311.15 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 177.8 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 177.8 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1203T5E"
+			(at 177.8 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C25808"
+			(at 177.8 311.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "615d6b48-152d-5ff9-a7be-73300c53db86")
+		)
+		(pin "2"
+			(uuid "03d029d4-82e6-55ba-b2da-2e8036b8b3ea")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "R47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 177.8 320.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cc6037dc-aeaf-5613-bf38-f2a6be3e1fca")
+		(property "Reference" "R48"
+			(at 175.26 318.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "30k"
+			(at 175.26 321.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 176.022 320.04 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 177.8 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 177.8 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF3002T5E"
+			(at 177.8 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C22984"
+			(at 177.8 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "54639e2e-00d0-5533-aa02-502039f5de5a")
+		)
+		(pin "2"
+			(uuid "72a13b67-e922-5b4c-9fb7-ff72264b16e8")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "R48")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 220.98 312.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "41fc80cd-10b7-5a70-a2f0-a2d22279be6f")
+		(property "Reference" "R49"
+			(at 223.52 311.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "13k"
+			(at 223.52 313.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 219.202 312.42 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 220.98 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 220.98 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF1302T5E"
+			(at 220.98 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C22797"
+			(at 220.98 312.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2fba0d63-ff7e-5bff-bd93-8b528b550024")
+		)
+		(pin "2"
+			(uuid "3de2570c-ab17-51e8-af37-c5c93dbf2e53")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "R49")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 231.14 302.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "411c21eb-4371-58c6-8742-2f9d66036d25")
+		(property "Reference" "C32"
+			(at 233.68 300.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 233.68 303.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 232.1052 306.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 231.14 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 231.14 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 231.14 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C14663"
+			(at 231.14 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dca0b765-e8b3-5ee5-bcb4-021415406d0e")
+		)
+		(pin "2"
+			(uuid "2464a96a-ac7d-5886-bf3d-0f1ea44af869")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "C32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 172.72 297.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ebf0325-78d6-54f4-bf74-3451dcd7f53e")
+		(property "Reference" "#FLG08"
+			(at 172.72 295.275 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 172.72 293.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 172.72 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a85e3ac4-26a0-5014-80cc-4896da9b38c1")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "#FLG08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 167.64 317.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "80888f46-5a2a-5c84-9233-da37a46c9ad5")
+		(property "Reference" "#PWR133"
+			(at 167.64 323.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 167.64 321.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 167.64 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 167.64 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6c2e94d3-6829-541c-a729-adcf51b70882")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "#PWR133")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 210.82 317.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "df7decfb-1972-55b6-8441-5902fc1974b0")
+		(property "Reference" "#PWR134"
+			(at 210.82 323.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 321.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 210.82 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8cba76ea-adbd-5c74-8f93-9e3458f0b01f")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "#PWR134")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 231.14 308.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6a339ff8-2d96-5834-acec-ab479e0e1e1e")
+		(property "Reference" "#PWR135"
+			(at 231.14 314.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 231.14 312.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 308.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 308.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 231.14 308.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6f191f01-774a-5dc6-9170-40404e6638f8")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "#PWR135")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(text "JP5 is eleven solder pads: one for each connector pin, and one each for CAN_H, CAN_L and the\nisolated ground. A wire soldered from one of the three to a pin pad connects that pin. Pins\nwithout a wire are left open. Growatt and Pylontech: H to pin 4 and L to pin 5, with no ground."
 		(exclude_from_sim yes)
 		(at 452.12 265.43 0)
@@ -39101,6 +40825,17 @@
 			(justify left bottom)
 		)
 		(uuid "9b281007-fe79-4c23-8e2e-29cb71fa7b36")
+	)
+	(text "U12 is an electronic fuse. It limits the MasterBus current to\n0.51 A (6.636 / R49 in kohm), switches off after 0.5 s in the\nlimit and tries again. It blocks reverse current, and a reversed\nsupply, as RTN is not tied to GND. R46 to R48: on above 5.0 V,\noff below 4.5 V and above 24.8 V. C30 and C31 are in series, so\nthat one shorted capacitor cannot short the bus."
+		(exclude_from_sim no)
+		(at 236.22 330.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7dcd7bac-16b6-586b-a530-281f485aa923")
 	)
 	(sheet_instances
 		(path "/"

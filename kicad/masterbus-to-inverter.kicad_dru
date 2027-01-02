@@ -19,6 +19,14 @@
 (rule "copper_clearance"
 	(constraint clearance (min 0.2mm)))
 
+# Nothing on this board limits the current in the MasterBus supply ahead of the electronic fuse U12, so that
+# copper keeps 0.5 mm from every other net, on every layer. The exception is the rule area
+# "fuse_input" at U12 pin 1: the package puts that pin 0.26 mm from pin 2 and 0.28 mm from the exposed pad. The
+# area keeps the ground pour out, so those two gaps are the only ones below 0.5 mm.
+(rule "unfused_bus_clearance"
+	(condition "A.NetName == '/MB_12V' && B.NetName != '/MB_12V' && !A.enclosedByArea('fuse_input')")
+	(constraint clearance (min 0.5mm)))
+
 (rule "board_edge"
 	(constraint edge_clearance (min 0.5mm)))
 

@@ -3,7 +3,8 @@
 Reviewed on 2026-12-31 against commit `f16beae`. The board has not been ordered. Findings 1 to 4 were
 changed on the board the same day, and the figures below are for the board after that change. The
 input voltage divider, the test points and the two buttons named under the observations were added
-on 2027-01-01.
+on 2027-01-01. On 2027-01-02 the resettable fuse on the MasterBus input was replaced by an electronic
+fuse, U12, and R36 was fitted. Rows 7, 10 and 11 below describe the board after that change.
 
 The review covers the electrical connections, the pins and values around every IC against its
 datasheet, and what the ESPHome configuration can and cannot do with the hardware. `sim/` holds the
@@ -33,11 +34,11 @@ should be measured on the first boards.
 |---|---|---|
 | 5 | USB serial port | The ESP resets when DTR and RTS differ for more than about 0.5 ms: with R43 fitted EN stays at 2.8 V for 100 us, drops to 1.4 V for 500 us and resets at 1 ms. The Linux driver changes both lines in one request when a port is opened or closed, which is safe. A program that changes them one after the other, which is how pyserial applies a setting of its own, resets the ESP. No choice of resistor and capacitor passes both this and esptool's reset, so the answer is how the Pi opens the port, or cutting JP2. |
 | 6 | USB_5V at plug-in | 5.3 V peak with a 1 m cable and a typical fuse. 5.7 to 5.8 V with a new fuse at its lowest resistance and a short, thick cable. 6.3 V if the ceramic capacitors keep only 3 uF. CP2102N allows 5.8 V on VREGIN, and both converter datasheets say hot-plugging is not supported. If the peak is high, add a 22 uF electrolytic or tantalum capacitor on USB_5V. |
-| 7 | MasterBus at low voltage | At 12 V the board runs behind 5 ohm of source resistance. At 6 V it runs behind 2 ohm, with the rail at 4.7 V in WiFi bursts, and browns out behind 5 ohm, with the rail at 2.9 V against the regulator's 3.06 V lockout. This is open question 2 in the requirements. |
+| 7 | MasterBus at low voltage | At 12 V the board runs behind 5 ohm of source resistance. At 6 V it runs behind 2 ohm, with the rail at 4.7 V in WiFi bursts, or 4.5 V with the fuse at its highest resistance. Behind 3 ohm the fuse's input falls to 4.8 V in the bursts. A fuse with its thresholds at the high end of their tolerance switches off there, and the board restarts. Behind 5 ohm every fuse switches off. This is open question 2 in the requirements. |
 | 8 | U11, C27 | SPX3819's datasheet names tantalum and aluminium output capacitors and says nothing about ceramic ones. C27 is a 10 uF ceramic. Look at INV_3V3 with an oscilloscope, loaded and unloaded. |
 | 9 | USB as the only supply | The input rail sits at 4.5 V in WiFi bursts, 4.2 V from a 4.75 V port. Q1 then has only 2.3 V of gate drive, which AO3401A is specified for. The converter delivers 0.38 to 0.41 A in bursts against its 0.4 A rating. |
-| 10 | Cable pulled and plugged in again | C28 discharges through R27 and R28 with a time constant of about 0.24 s. A cable that is plugged in again within about a second finds Q1 still on, and the current peak is the same 6 A at 12 V and 11 A at 20 V as without C28. After 1 s it is 1.6 A at 12 V and 3.1 A at 20 V, and after a few seconds the soft start acts fully again. Wait a few seconds before plugging a MasterBus cable back in. |
-| 11 | D13, R36, TP4 | Found on 2027-01-01. With MasterBus powering the board, D13 is reverse biased and leaks into USB_ISO_5V. R36 is not fitted and the converter's output only sources current, so nothing holds the net down, and it can drift toward the bus voltage, up to 20 V. B5819W allows 1 mA of leakage at 40 V. Measure TP4 with only MasterBus connected. A bleeder in R36, about 2.2 kohm, or a 5.6 V Zener on the net removes the question. |
+| 10 | Cable pulled and plugged in again | C28 discharges through R27 and R28 with a time constant of about 0.24 s. A cable that is plugged in again within about a second finds Q1 still on, so the soft start does not act. The electronic fuse then holds the charging current at 0.51 A, for 2 ms at 12 V and 4 ms at 20 V, against the 0.5 s it allows. What remains is the charging of C30 and C31 ahead of the fuse: 4 A at 12 V and 7 A at 20 V, for a few microseconds, at every plug-in. The fuse's input rings to 19 V on a 12 V bus and to 33 V on a 20 V bus. It is rated for 60 V, and each of the two capacitors sees half. |
+| 11 | D13, R36, TP4 | Found on 2027-01-01. With MasterBus powering the board, D13 is reverse biased and leaks into USB_ISO_5V. The converter's output only sources current, so without a load nothing held the net down, and it could drift toward the bus voltage, up to 20 V. B5819W allows 1 mA of leakage at 40 V. R36 is now fitted with 2.2 kohm, which holds the net at 2.2 V or less. Measure TP4 with only MasterBus connected to confirm it. |
 
 ### Firmware against hardware
 
@@ -98,13 +99,14 @@ Pin numbers were read from each manufacturer's pin table or drawing and compared
 | U10 B0305S-1WR3 | Pins 1 -Vin, 2 +Vin, 3 -Vo, 4 +Vo, capacitors | Match. The 1 W and 2 W parts have opposite input pins, and both symbols are right |
 | U10 minimum load | 20 mA needed | R42, the transceiver, the isolator and the LDO draw about 21 mA |
 | U11 SPX3819M5-L-3-3 | Pins, EN to the input, 16 V maximum | Match |
+| U12 TPS26621DRCR | All 10 pins and the exposed pad, RTN kept apart from GND, the divider and the limit resistor returned to RTN, SHDN, FLT and dVdT open, 0.1 to 1 uF at the input, the DRC0010J land pattern | Match. Added on 2027-01-02 |
 | Q1 AO3401A | Gate, source, drain, 12 V gate limit behind the 10 V Zener | Match |
 | Q2, Q3 MMBT3904 | Base, emitter, collector | Match |
 | J1, J5, J6 | Footprint pad numbers and positions against the drawing | Match |
 | MasterBus pinout | Against the notes from the installation | Match |
 | Termination | 120 ohm on the inverter port through JP4, open JP1 on MasterBus | Match. A fourth terminator still leaves 1.1 V dominant, above the 0.9 V threshold |
 
-The datasheets for U7, U10, D5 to D10 and the fuses come from the manufacturers of the LCSC parts,
+The datasheets for U7, U10, D5 to D10 and the USB fuse come from the manufacturers of the LCSC parts,
 not from the original part's maker.
 
 ## Tools
