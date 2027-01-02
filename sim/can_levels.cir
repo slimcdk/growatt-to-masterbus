@@ -1,4 +1,4 @@
-* CAN bus levels: one TCAN3413 driving dominant into different numbers of terminators
+* CAN bus levels: one TCAN3414 driving dominant into different numbers of terminators
 *
 * The driver is two resistors to its rails, sized for the datasheet's weakest case: 1.5 V into 50 ohm.
 * A receiver sees dominant above 0.9 V. rload is all terminators on the bus in parallel.

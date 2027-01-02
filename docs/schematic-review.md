@@ -6,7 +6,10 @@ input voltage divider, the test points and the two buttons named under the obser
 on 2027-01-01. On 2027-01-02 the resettable fuse on the MasterBus input was replaced by an electronic
 fuse, U12, and R36 was fitted. Rows 7, 10 and 11 below describe the board after that change. The same
 day the fuse got a second divider, R47 and R48, for its over-voltage pin: on the one string it had
-first, the cut-off above 24.7 V could not act.
+first, the cut-off above 24.7 V could not act. Later that day the parts JLCPCB held few of were
+replaced: the regulator by the adjustable AP63200WU-7 with a divider and 6.8 uH, both transceivers
+by TCAN3414DR and the Zener by BZT52C10S. The ESD clamps of the sensor inputs moved to their
+connector. The tables below name the parts now fitted.
 
 The review covers the electrical connections, the pins and values around every IC against its
 datasheet, and what the ESPHome configuration can and cannot do with the hardware. `sim/` holds the
@@ -46,8 +49,8 @@ should be measured on the first boards.
 
 | Function | Hardware | ESPHome configuration | Result |
 |---|---|---|---|
-| MasterBus CAN | GPIO20 TX, GPIO21 RX, TCAN3413 | `esp32_can`, 250 kbit/s | Match |
-| Inverter CAN | GPIO22 TX, GPIO23 RX, ISO7721, TCAN3413 | `esp32_can`, 500 kbit/s | Match |
+| MasterBus CAN | GPIO20 TX, GPIO21 RX, TCAN3414 | `esp32_can`, 250 kbit/s | Match |
+| Inverter CAN | GPIO22 TX, GPIO23 RX, ISO7721, TCAN3414 | `esp32_can`, 500 kbit/s | Match |
 | Two CAN buses | ESP32-C6 has two TWAI controllers | ESPHome gives each `esp32_can` the next free controller | Works, no setting needed |
 | Log and flashing | GPIO16 TX, GPIO17 RX, ISO7741, CP2102N | `logger` on UART0 | Match |
 | LEDs | GPIO18, 19 and 7, active high, 1.4 mA | `status_led` and two `gpio` outputs, not inverted | Match |
@@ -74,15 +77,15 @@ should be measured on the first boards.
   INVGND, which cover the measurements above.
 - The inverter domain has no path to bleed off static charge. That follows from the requirement that
   it floats. A 1 Mohm resistor across the barrier is a common addition if it ever causes trouble.
-- The CAN lines have no external protection or filtering. TCAN3413 itself withstands 58 V and 10 kV
+- The CAN lines have no external protection or filtering. TCAN3414 itself withstands 58 V and 10 kV
   contact discharge on its bus pins.
 - There was no reset or boot button, so the auto-program circuit and a power cycle were the only ways
   to reset the ESP. Added after the review: SW1 on EN and SW2 on GPIO9. The pads of TS-1187A were
   checked against its drawing.
-- 4.7 uH against the recommended 3.9 uH gives 0.46 A of ripple at 12 V, at the regulator's 1.1 MHz. At the
-  full 2 A the peak is at most 2.4 A, below the inductor's 3.1 A. At the board's real load the peak is about
-  0.8 A. The figures first written here, 1.0 A, 2.8 A and 1.3 A, were calculated with 500 kHz, which is
-  the frequency of AP63200 and AP63201.
+- L1 is 6.8 uH, the value in the datasheet's table for 3.3 V at the regulator's 500 kHz. It gives 0.70 A
+  of ripple at 12 V. At the full 2 A the peak is at most 2.5 A, below the 2.88 A the inductor is rated
+  for. At the board's real load the peak is about 0.9 A. Until 2027-01-02 the board had AP63203WU, the
+  fixed 1.1 MHz type, with 4.7 uH.
 
 ## Checked against the datasheets
 
@@ -91,8 +94,8 @@ Pin numbers were read from each manufacturer's pin table or drawing and compared
 | Part | Checked | Result |
 |---|---|---|
 | U1 ESP32-C6-WROOM-1-N8 | All 29 pins, strapping pins, EN timing, 0.5 A supply | Match. GPIO15 is ignored with default eFuses, and GPIO4 and 5 only matter for SDIO |
-| U2, U9 TCAN3413DR | Pins, 3.0 to 3.6 V supply, VIO, STB low for normal mode, dominant time-out 1.2 ms | Match. An unpowered board leaves the bus alone, 5 uA leakage |
-| U3 AP63203WU-7 | Pins, FB to the output, EN to the input, 100 nF boot capacitor, 2 x 22 uF | Match, apart from the inductor value already noted in the requirements |
+| U2, U9 TCAN3414DR | Pins, 3.0 to 3.6 V supply, SHDN and STB low for normal mode, dominant time-out 1.2 ms | Match. An unpowered board leaves the bus alone, 5 uA leakage |
+| U3 AP63200WU-7 | Pins, FB to the divider R51 over R52 with C33 across R51, EN to the input, 100 nF boot capacitor, 6.8 uH, 2 x 22 uF | Match. 75 kohm over 24 kohm gives 3.30 V from the 0.8 V reference. The datasheet's table has 196 kohm over 62 kohm with 100 pF, which gives 3.33 V |
 | U4 USBLC6-2SC6 | Pins | Match |
 | U5 CP2102N-A02-GQFN24 | All 24 pins, bus-powered wiring, 22 k and 47 k divider, 1 kohm on RSTb | Match |
 | U6 ISO7741DWR | Pins, channel directions, both enables, default high | Match |
@@ -108,7 +111,7 @@ Pin numbers were read from each manufacturer's pin table or drawing and compared
 | MasterBus pinout | Against the notes from the installation | Match |
 | Termination | 120 ohm on the inverter port through JP4, open JP1 on MasterBus | Match. A fourth terminator still leaves 1.1 V dominant, above the 0.9 V threshold |
 
-The datasheets for U7, U10, D5 to D10 and the USB fuse come from the manufacturers of the LCSC parts,
+The datasheets for U7, U10, D5 to D10, D14 and the USB fuse come from the manufacturers of the LCSC parts,
 not from the original part's maker.
 
 ## Tools

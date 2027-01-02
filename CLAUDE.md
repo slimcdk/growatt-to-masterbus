@@ -37,6 +37,10 @@ comments, commit messages, pull requests, documentation and file names - is in E
   connects a pin, and a new board has none. Other parts keep 3 mm from these pads, so a soldering
   iron reaches them. Growatt uses pin 4 (blue, CAN_H) and pin 5 (blue/white, CAN_L) and no ground.
   Nets and labels of this domain are named `INV`, not after a make of inverter.
+- The buck, U3, is the adjustable AP63200WU: R51 over R52 set 3.30 V and C33 lies across R51. Both CAN
+  transceivers are TCAN3414, whose pin 5 is a shutdown input tied to ground. TCAN3413 has a supply pin
+  there and does not work on this board.
+- The ESD diodes of the three sensor inputs, D5, D7 and D9, stand at J2, each next to its pin.
 - USB-C reaches the ESP through a CP2102N on UART0, not through native USB, so it keeps working when
   the firmware has crashed. The cable stays in the Raspberry Pi, so data and power are isolated.
 - All three RJ45 connectors and USB-C sit on the same board edge.

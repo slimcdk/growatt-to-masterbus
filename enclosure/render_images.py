@@ -14,9 +14,10 @@ says "VER dev".
 
 Name pcb, enclosure, exploded or connected to render only those images, or none for all four. Add
 --draft for a quick look. Coordinates are those of build_enclosure.py, in millimetres. The sensor
-terminal, the two converters and the inductor are also drawn here, as simplified bodies with the outer
-sizes from board_envelope.json, over their models in the board export. The cables are drawn here too:
-plugs to the sizes of their standards, and a cable that runs down the panel and out of the picture.
+terminal and the two converters are also drawn here, as simplified bodies with the outer sizes from
+board_envelope.json, and the inductor with the size from its datasheet, over their models in the board
+export. The cables are drawn here too: plugs to the sizes of their standards, and a cable that runs down
+the panel and out of the picture.
 The labels on the lid are shown in black, as printed in a second colour from lid_text.stl.
 """
 import json
@@ -257,8 +258,9 @@ def simplified_parts(c):
         u0, v0, u1, v1, h = PARTS[ref]
         out.append(box(u0 + 0.25, v0 + 0.25, u1 - 0.25, v1 - 0.25, 0.3, h, c.epoxy, 0.25))
         out.append(label(name, (u0 + u1) / 2, (v0 + v1) / 2, h + 0.01, (u1 - u0) / 8.5, c.ink))
-    u0, v0, u1, v1, h = PARTS["L1"]
-    out.append(box(u0 + 0.4, v0 + 0.4, u1 - 0.4, v1 - 0.4, 0.1, h, c.ferrite, 0.6))
+    u0, v0, u1, v1, _ = PARTS["L1"]
+    um, vm = (u0 + u1) / 2, (v0 + v1) / 2  # a moulded body of 5.4 x 5.2 x 3.0, smaller than its envelope
+    out.append(box(um - 2.7, vm - 2.6, um + 2.7, vm + 2.6, 0.1, 3.0, c.ferrite, 0.4))
     return out
 
 

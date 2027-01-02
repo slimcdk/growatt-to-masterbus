@@ -62,7 +62,7 @@ C9    vin 0 100n
 * keeps the rail defined before the buck starts: its quiescent current and the capacitors' leakage
 Rq    vin 0 500k
 
-* AP63203: starts above 3.5 V, stops below 3.06 V, 4 ms soft start, 88 % efficiency assumed
+* AP63200: starts above 3.5 V, stops below 3.06 V, 4 ms soft start, 88 % efficiency assumed
 Vone  one 0 1
 Suv   one en vin 0 SWUV
 Ren   en 0 1k

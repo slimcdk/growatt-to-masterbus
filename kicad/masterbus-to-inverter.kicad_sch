@@ -1629,6 +1629,212 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Regulator_Switching:AP63200WU"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -7.62 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "AP63200WU"
+				(at 2.54 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+				(at 0 -22.86 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "2A, 500kHz Buck DC/DC Converter, adjustable output voltage, TSOT-23-6"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "2A Buck DC/DC"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TSOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AP63200WU_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "AP63200WU_1_1"
+				(pin input line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "FB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "SW"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "BST"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Switch:SW_Push"
 			(pin_numbers
 				(hide yes)
@@ -5337,212 +5543,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Switching:AP63203WU"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -7.62 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "AP63203WU"
-				(at 2.54 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
-				(at 0 -22.86 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "2A, 1.1MHz Buck DC/DC Converter, fixed 3.3V output voltage, TSOT-23-6"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "2A Buck DC/DC"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "TSOT?23*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "AP63203WU_0_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "AP63203WU_1_1"
-				(pin input line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "FB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "SW"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 0 180)
-					(length 2.54)
-					(name "BST"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Transistor_BJT:Q_NPN_BEC"
 			(pin_names
 				(offset 0)
@@ -7240,6 +7240,242 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "mb_bridge:TCAN3414"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -7.62 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TCAN3414"
+				(at 7.62 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right)
+				)
+			)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tcan3414.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "3.3 V CAN FD transceiver with shutdown, standby and +/-58 V bus fault protection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "CAN transceiver"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TCAN3414_0_1"
+				(rectangle
+					(start -7.62 7.62)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TCAN3414_1_1"
+				(pin input line
+					(at -10.16 5.08 0)
+					(length 2.54)
+					(name "TXD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 10.16 270)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "RXD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "SHDN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "CANL"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "CANH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "STB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "mb_bridge:TPS26621"
 			(pin_names
 				(offset 0.508)
@@ -8133,242 +8369,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "mb_bridge:TCAN3413"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -7.62 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "TCAN3413"
-				(at 7.62 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify right)
-				)
-			)
-			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
-				(at 0 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tcan3414.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "3.3 V CAN FD transceiver with I/O supply, standby and +/-58 V bus fault protection"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "CAN transceiver"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TCAN3413_0_1"
-				(rectangle
-					(start -7.62 7.62)
-					(end 7.62 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "TCAN3413_1_1"
-				(pin input line
-					(at -10.16 5.08 0)
-					(length 2.54)
-					(name "TXD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -10.16 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 10.16 270)
-					(length 2.54)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "RXD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 2.54 10.16 270)
-					(length 2.54)
-					(name "VIO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "CANL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "CANH"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "STB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "mb_bridge:USB_3V3"
 			(power global)
 			(pin_numbers
@@ -9112,7 +9112,7 @@
 		)
 		(uuid "3c7c4016-09f4-52cc-90ca-e8b1b03a3da8")
 	)
-	(text "L1 is 4.7 uH: 3.9 uH from the datasheet table was not found in stock."
+	(text "U3 switches at 500 kHz. R51 over R52 set 3.30 V from its 0.8 V reference, C33 is the feed-forward\ncapacitor. L1 is 6.8 uH, the value of the datasheet table for 3.3 V."
 		(exclude_from_sim yes)
 		(at 15.24 325.12 0)
 		(effects
@@ -9254,12 +9254,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "00de3859-a56e-5225-91e9-7d837508d9fe")
-	)
-	(junction
-		(at 215.9 33.02)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0326f5c2-c20b-5470-8f92-2976955c2c00")
 	)
 	(junction
 		(at 63.5 152.4)
@@ -9410,12 +9404,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dd39d343-eabe-55ac-9c50-2cf91a3ecbc2")
-	)
-	(junction
-		(at 436.88 281.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e3e2e416-dfe6-5447-9a23-96cd17b27bbb")
 	)
 	(junction
 		(at 96.52 274.32)
@@ -9783,16 +9771,6 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 279.4) (xy 154.94 279.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "124549ef-4057-5f9f-ada8-445d94d6f5c3")
-	)
-	(wire
-		(pts
 			(xy 462.28 144.78) (xy 464.82 144.78)
 		)
 		(stroke
@@ -10060,16 +10038,6 @@
 			(type default)
 		)
 		(uuid "287a8899-9d2e-5d03-9287-ded8bd1a5324")
-	)
-	(wire
-		(pts
-			(xy 441.96 284.48) (xy 441.96 281.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "28fe6c19-b935-5912-9fbc-f7f4f07f1349")
 	)
 	(wire
 		(pts
@@ -10433,16 +10401,6 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 35.56) (xy 220.98 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c5f1697-6b67-514e-a9b7-7a49711173f9")
-	)
-	(wire
-		(pts
 			(xy 142.24 160.02) (xy 142.24 162.56)
 		)
 		(stroke
@@ -10700,16 +10658,6 @@
 			(type default)
 		)
 		(uuid "627c3528-d27a-53a7-9c25-c907779599a4")
-	)
-	(wire
-		(pts
-			(xy 436.88 281.94) (xy 441.96 281.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62e6ec91-d69c-5dd0-a4eb-96ec1a69d2f9")
 	)
 	(wire
 		(pts
@@ -11340,16 +11288,6 @@
 			(type default)
 		)
 		(uuid "9d0e2f55-7672-579e-a932-5ba4bd14dccc")
-	)
-	(wire
-		(pts
-			(xy 215.9 33.02) (xy 220.98 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9d350bc2-a8d6-5349-8337-2583917ea06d")
 	)
 	(wire
 		(pts
@@ -12390,16 +12328,6 @@
 			(type default)
 		)
 		(uuid "ede189eb-b211-5a6a-bbd0-704ab32cf0d2")
-	)
-	(wire
-		(pts
-			(xy 154.94 279.4) (xy 154.94 284.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eec9da6a-3cf7-5b0e-8993-37b8a88517a1")
 	)
 	(wire
 		(pts
@@ -19689,7 +19617,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 556.26 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -19733,7 +19661,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4F2201T5E"
+		(property "MPN" "0805W8F2201T5E"
 			(at 556.26 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -19744,7 +19672,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C17948"
+		(property "LCSC Part #" "C17520"
 			(at 556.26 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -20122,7 +20050,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mb_bridge:TCAN3413")
+		(lib_id "mb_bridge:TCAN3414")
 		(at 218.44 45.72 0)
 		(unit 1)
 		(body_style 1)
@@ -20142,7 +20070,7 @@
 				)
 			)
 		)
-		(property "Value" "TCAN3413DR"
+		(property "Value" "TCAN3414DR"
 			(at 227.33 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20196,7 +20124,7 @@
 				)
 			)
 		)
-		(property "MPN" "TCAN3413DR"
+		(property "MPN" "TCAN3414DR"
 			(at 218.44 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -20207,7 +20135,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C22433320"
+		(property "LCSC Part #" "C22396693"
 			(at 218.44 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -20905,7 +20833,7 @@
 		)
 	)
 	(symbol
-		(lib_id "mb_bridge:TCAN3413")
+		(lib_id "mb_bridge:TCAN3414")
 		(at 439.42 294.64 0)
 		(unit 1)
 		(body_style 1)
@@ -20925,7 +20853,7 @@
 				)
 			)
 		)
-		(property "Value" "TCAN3413DR"
+		(property "Value" "TCAN3414DR"
 			(at 448.31 304.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20979,7 +20907,7 @@
 				)
 			)
 		)
-		(property "MPN" "TCAN3413DR"
+		(property "MPN" "TCAN3414DR"
 			(at 439.42 294.64 0)
 			(hide yes)
 			(show_name no)
@@ -20990,7 +20918,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C22433320"
+		(property "LCSC Part #" "C22396693"
 			(at 439.42 294.64 0)
 			(hide yes)
 			(show_name no)
@@ -29370,83 +29298,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 154.94 284.48 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bc70ff98-dc90-5a69-b600-d952b423fa8e")
-		(property "Reference" "#PWR055"
-			(at 154.94 284.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 154.94 280.67 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 154.94 284.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 154.94 284.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 154.94 284.48 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "da931ce6-92e5-5883-b1c8-433e2137da1b")
-		)
-		(instances
-			(project "masterbus-to-inverter"
-				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
-					(reference "#PWR055")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 420.37 210.82 0)
 		(unit 1)
@@ -30748,7 +30599,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7u"
+		(property "Value" "6.8u"
 			(at 154.94 276.86 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30758,7 +30609,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Taiyo-Yuden_NR-50xx"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FXL0530"
 			(at 154.94 274.32 90)
 			(hide yes)
 			(show_name no)
@@ -30791,7 +30642,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yuden"
+		(property "Manufacturer" "cjiang (Changjiang Microelectronics Tech)"
 			(at 154.94 274.32 90)
 			(hide yes)
 			(show_name no)
@@ -30802,7 +30653,7 @@
 				)
 			)
 		)
-		(property "MPN" "NRS5040T4R7NMGKV"
+		(property "MPN" "FXL0530-6R8-M"
 			(at 154.94 274.32 90)
 			(hide yes)
 			(show_name no)
@@ -30813,7 +30664,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C2042038"
+		(property "LCSC Part #" "C177249"
 			(at 154.94 274.32 90)
 			(hide yes)
 			(show_name no)
@@ -31494,7 +31345,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 386.08 340.36 0)
 			(hide yes)
 			(show_name no)
@@ -31538,7 +31389,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206W4J0471T5E"
+		(property "MPN" "0805W8F4700T5E"
 			(at 386.08 340.36 0)
 			(hide yes)
 			(show_name no)
@@ -31549,7 +31400,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C25383"
+		(property "LCSC Part #" "C17710"
 			(at 386.08 340.36 0)
 			(hide yes)
 			(show_name no)
@@ -33473,7 +33324,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Switching:AP63203WU")
+		(lib_id "Regulator_Switching:AP63200WU")
 		(at 132.08 276.86 0)
 		(unit 1)
 		(body_style 1)
@@ -33493,7 +33344,7 @@
 				)
 			)
 		)
-		(property "Value" "AP63203WU"
+		(property "Value" "AP63200WU"
 			(at 142.24 293.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33547,7 +33398,7 @@
 				)
 			)
 		)
-		(property "MPN" "AP63203WU-7"
+		(property "MPN" "AP63200WU-7"
 			(at 132.08 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -33558,7 +33409,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C780769"
+		(property "LCSC Part #" "C2071868"
 			(at 132.08 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -34741,7 +34592,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MM3Z10VT1G"
+		(property "Value" "BZT52C10S"
 			(at 66.04 265.43 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34785,7 +34636,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "hongjiacheng"
 			(at 66.04 270.51 90)
 			(hide yes)
 			(show_name no)
@@ -34796,7 +34647,7 @@
 				)
 			)
 		)
-		(property "MPN" "MM3Z10VT1G"
+		(property "MPN" "BZT52C10S"
 			(at 66.04 270.51 90)
 			(hide yes)
 			(show_name no)
@@ -34807,7 +34658,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C39057"
+		(property "LCSC Part #" "C19077446"
 			(at 66.04 270.51 90)
 			(hide yes)
 			(show_name no)
@@ -37175,6 +37026,36 @@
 		(color 0 0 0 0)
 		(uuid "2cc5d41b-69c2-5968-910b-db3f6b15159f")
 	)
+	(junction
+		(at 185.42 274.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "14c56618-7e81-5e96-a5d3-e05c97e9ef8d")
+	)
+	(junction
+		(at 185.42 283.21)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "46b7fa02-b484-5fd8-a0e3-89da144cdbba")
+	)
+	(junction
+		(at 190.5 283.21)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bac0956e-df3b-5240-a246-4f4f20edfadb")
+	)
+	(junction
+		(at 205.74 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9f4c5f53-72c9-5ea1-9de3-2b36ad46042c")
+	)
+	(junction
+		(at 426.72 297.18)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c975ffe3-1d34-58e2-8492-4504b06b1649")
+	)
 	(wire
 		(pts
 			(xy 251.46 290.83) (xy 259.08 290.83)
@@ -39253,6 +39134,26 @@
 		)
 		(uuid "462f2035-4182-54d9-9e21-520c5f3b08f7")
 	)
+	(label "BUCK_FB"
+		(at 144.78 279.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "db47c598-db84-5833-885d-e20fc7014b1a")
+	)
+	(label "BUCK_FB"
+		(at 193.04 283.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "491e54d2-8963-5c21-8728-47b20dbd2274")
+	)
 	(wire
 		(pts
 			(xy 563.88 294.64) (xy 568.96 294.64)
@@ -39522,6 +39423,116 @@
 			(type default)
 		)
 		(uuid "e57c0455-03e0-5a16-b891-198bd19f19dc")
+	)
+	(wire
+		(pts
+			(xy 142.24 279.4) (xy 144.78 279.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b9751e7-c342-5176-b442-8091f42221c2")
+	)
+	(wire
+		(pts
+			(xy 182.88 274.32) (xy 185.42 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0efe220c-345a-5f14-8595-8fd7f58e6551")
+	)
+	(wire
+		(pts
+			(xy 185.42 274.32) (xy 190.5 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "083308c4-5cf2-5d1d-a01c-8a625d0071cf")
+	)
+	(wire
+		(pts
+			(xy 190.5 274.32) (xy 190.5 275.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc90a229-7d08-55e9-9dad-b15294009587")
+	)
+	(wire
+		(pts
+			(xy 185.42 274.32) (xy 185.42 275.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9904f1dd-fcef-5dfd-b7f2-cda5fb6461b6")
+	)
+	(wire
+		(pts
+			(xy 185.42 283.21) (xy 190.5 283.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb5e3456-a7af-5281-8d7a-c6c1ac54d35b")
+	)
+	(wire
+		(pts
+			(xy 190.5 283.21) (xy 193.04 283.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4a37160-f5e5-528f-8378-2d713f16c1d1")
+	)
+	(wire
+		(pts
+			(xy 208.28 50.8) (xy 205.74 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ca1c3c9-d5a1-5c1d-8a10-17f723a80186")
+	)
+	(wire
+		(pts
+			(xy 205.74 50.8) (xy 205.74 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e8e5ecc-0d65-59db-92b5-9501b9dede9f")
+	)
+	(wire
+		(pts
+			(xy 429.26 299.72) (xy 426.72 299.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f38d60c-bdc8-5567-82a0-b08019e7c1d8")
+	)
+	(wire
+		(pts
+			(xy 426.72 299.72) (xy 426.72 297.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "969d7225-17d8-5a1c-9655-a5e6cd664eae")
 	)
 	(symbol
 		(lib_id "mb_bridge:INV_GND")
@@ -40956,6 +40967,425 @@
 			(project "masterbus-to-inverter"
 				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
 					(reference "R50")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 185.42 279.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "15715f3f-d149-55d5-8fa9-52fbe39ac433")
+		(property "Reference" "R51"
+			(at 183.515 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "75k"
+			(at 183.515 280.67 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 183.642 279.4 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 185.42 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 185.42 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF7502T5E"
+			(at 185.42 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C23242"
+			(at 185.42 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9f495cdb-06a5-57a4-9366-af0f18648421")
+		)
+		(pin "2"
+			(uuid "90dbbdf4-7a0d-5290-91ca-3979370b8dbc")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "R51")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 185.42 287.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9bf27b91-3500-5ccf-8ab2-edd880ecd253")
+		(property "Reference" "R52"
+			(at 183.515 285.75 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "24k"
+			(at 183.515 288.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 183.642 287.02 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 185.42 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 185.42 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF2402T5E"
+			(at 185.42 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C23352"
+			(at 185.42 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7de88ae7-8c00-5cdf-86d4-381d60bd162a")
+		)
+		(pin "2"
+			(uuid "03489540-5f8f-503d-a2e4-e702d075cb6a")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "R52")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 190.5 279.4 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5aaaf92c-4bf2-5602-b50b-9e82c35d8f1d")
+		(property "Reference" "C33"
+			(at 193.04 276.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220p"
+			(at 193.04 279.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 191.4652 283.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 190.5 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung"
+			(at 190.5 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10B221KB8NNNC"
+			(at 190.5 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C1603"
+			(at 190.5 279.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6e761a86-1b7a-54bb-ac49-5b594fe15efb")
+		)
+		(pin "2"
+			(uuid "1934642f-187d-5ab3-a485-81e504bb730f")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "C33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 185.42 290.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "64060f5a-8d0f-5d2a-b7a8-c88bc50b4b13")
+		(property "Reference" "#PWR055"
+			(at 185.42 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 185.42 294.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42 290.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 290.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 185.42 290.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "554c2b4c-b4ed-5851-b802-b1c02876fdc1")
+		)
+		(instances
+			(project "masterbus-to-inverter"
+				(path "/bada66d9-ca1c-466f-829a-895bc063d79d"
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)

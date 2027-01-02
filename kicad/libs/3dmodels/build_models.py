@@ -27,8 +27,6 @@ TIN = (0.80, 0.80, 0.78)
 NICKEL = (0.72, 0.73, 0.75)
 BRASS = (0.80, 0.63, 0.26)
 WHITE = (0.92, 0.92, 0.90)
-FERRITE = (0.20, 0.20, 0.22)
-RESIN = (0.12, 0.12, 0.13)
 GOLD = (0.85, 0.68, 0.22)
 YELLOW = (0.95, 0.78, 0.10)
 LED_GREEN = (0.25, 0.80, 0.25)
@@ -129,17 +127,6 @@ def tactile_switch():
     return [(base, BLACK), (cover, NICKEL), (button, BRASS)] + [(t.removeSplitter(), TIN) for t in terminals]
 
 
-def inductor():
-    """Taiyo Yuden NRS5040: 4.9 x 4.9 x 4.0, wound on a drum core and coated with resin.
-
-    The catalogue gives the outline and electrodes of about 1.5 at each end. The coil is not drawn.
-    """
-    core = fuse([octagon(4.9, 0.7, 0.05, 0.9), cylinder(0, 0, 0.9, 3.1, 2.6), octagon(4.9, 0.7, 3.1, 4.0)])
-    resin = octagon(4.7, 0.7, 0.9, 3.1).cut(cylinder(0, 0, 0.8, 3.2, 2.6))
-    electrodes = [box(sx * 2.45, -2.0, 0, sx * 0.95, 2.0, 0.05).removeSplitter() for sx in (-1, 1)]
-    return [(core, FERRITE), (resin, RESIN)] + [(e, TIN) for e in electrodes]
-
-
 def rj45_jack():
     """Kinghelm KH-RJ45-56-8P8C-D: shielded jack with two LEDs, latch up, 16.3 x 15.9 x 13.2.
 
@@ -176,7 +163,6 @@ MODELS = {
     "BxxxxS-1WR3": converter_1w,
     "BxxxxS-2WR3": converter_2w,
     "TS-1187A": tactile_switch,
-    "NRS5040": inductor,
 }
 
 

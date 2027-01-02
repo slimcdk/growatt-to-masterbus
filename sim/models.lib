@@ -7,7 +7,7 @@
 * SMAJ24A: breakdown 26.7 to 29.5 V, 38.9 V at 10.3 A
 .model DTVS D(IS=1n N=1.5 RS=0.9 BV=28 IBV=1m CJO=400p)
 
-* MM3Z10VT1G: 10 V at 5 mA
+* BZT52C10S: 9.4 to 10.6 V at 5 mA
 .model DZ10 D(IS=1n N=1.2 RS=8 BV=10 IBV=5m CJO=60p)
 
 * PESD3V3L1BA is bidirectional: two of these back to back. Breakdown 4 to 6 V, 70 pF and 0.2 uA maximum

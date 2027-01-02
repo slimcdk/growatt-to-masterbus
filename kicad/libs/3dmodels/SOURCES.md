@@ -15,12 +15,10 @@ comes from the Espressif library in the submodule. The models here are the ones 
 | `BxxxxS-1WR3.step` | B0305S-1WR3, isolated 1 W converter | U10 | 10.5 mm |
 | `BxxxxS-2WR3.step` | B0505S-2WR3, isolated 2 W converter | U7 | 10.7 mm |
 | `TS-1187A.step` | XKB TS-1187A-B-A-B, tactile switch | SW1, SW2 | 1.5 mm |
-| `NRS5040.step` | Taiyo Yuden NRS5040T4R7NMGKV, inductor | L1 | 4.0 mm |
 
 The outer sizes, pin positions and heights follow the datasheets. What lies inside the outline is
-simplified: the contacts of the jack and the header, the inside of the switch and the winding of the
-inductor are not modelled. Measure the real part before relying on a detail, such as the opening of
-the jack.
+simplified: the contacts of the jack and the header and the inside of the switch are not modelled.
+Measure the real part before relying on a detail, such as the opening of the jack.
 
 The footprint of the RJ45 jack puts its rear face 0.35 mm further forward than the drawing does. The
 model follows the drawing, and no part stands within that distance.

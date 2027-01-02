@@ -124,23 +124,24 @@ def run(deck, overrides):
 
 
 def buck():
-    """AP63203 with the fitted 4.7 uH: inductor ripple and peak, by the datasheet's equations."""
+    """AP63200 with the fitted 6.8 uH: inductor ripple and peak, by the datasheet's equations."""
     print("\n## buck (calculated, not simulated)\n")
     print("| input | ripple | peak at 0.5 A | peak at 2 A | output ripple |")
     print("|---|---|---|---|---|")
-    vout, fsw, cout = 3.3, 1.1e6, 40e-6
+    vout, fsw, cout = 3.3, 500e3, 40e-6
     for vin in (4.5, 6, 12, 20):
         cells = []
-        for inductance in (4.7e-6 * 0.7, 4.7e-6):
+        for inductance in (6.8e-6 * 0.8, 6.8e-6):
             ripple = vout * (vin - vout) / (vin * fsw * inductance)
             cells.append(ripple)
         worst, nominal = cells
         v_ripple = nominal / (8 * fsw * cout)
         print(
-            f"| {vin} V | {nominal:.2f} A ({worst:.2f} A at -30 %) | {0.5 + nominal / 2:.2f} A "
+            f"| {vin} V | {nominal:.2f} A ({worst:.2f} A at -20 %) | {0.5 + nominal / 2:.2f} A "
             f"| {2 + worst / 2:.2f} A | {v_ripple * 1000:.0f} mV |"
         )
-    print("\nThe inductor saturates at 3.1 A and the regulator limits at 2.5 to 3.1 A.")
+    print("\nThe inductor is rated for 2.88 A before it saturates, 4.0 A typical.")
+    print("The regulator limits at 2.5 to 3.1 A.")
     print(f"EN reaches 75 % of the rail {10e3 * 1e-6 * math.log(4) * 1000:.1f} ms after the rail.")
 
 

@@ -172,7 +172,8 @@ The three sensor channels and three spare channels are built the same way. The s
 1 and 10, go with 3.3 V and ground to a header inside the enclosure. They can be digital inputs or
 outputs, and GPIO0 and 1 can also be analog inputs.
 
-- Each signal has a series resistor and an ESD clamp.
+- Each signal has a series resistor and an ESD clamp. The clamps of the three sensor inputs stand at
+  their connector, each next to its pin, so a discharge reaches ground before it crosses the board.
 - Each signal has one 0805 pull-up footprint to 3.3 V and one 0805 pull-down footprint to ground, on
   the connector side of the series resistor. They are marked do-not-populate, stay out of the JLCPCB
   BOM and placement files, and are soldered by hand as needed. A sensor's value is chosen from its
@@ -194,7 +195,7 @@ outputs, and GPIO0 and 1 can also be analog inputs.
   1 W module is too small, so the board uses B0505S-2WR3, 2 W. Its datasheet asks for 10 % minimum
   load, which is 40 mA. The board does not provide it, because it would draw from the Pi all the
   time. Measure the unloaded output on the first boards.
-- R36, 2.2 kohm in 1206, sits across the converter's output. It draws 2.5 mA. When MasterBus powers
+- R36, 2.2 kohm in 0805, sits across the converter's output. It draws 2.5 mA. When MasterBus powers
   the board, the OR diode D13 is reverse biased and leaks up to 1 mA into this net, and the converter
   cannot sink current. R36 then holds the net at 2.2 V or less, where it could otherwise drift
   toward the bus voltage.
@@ -203,8 +204,11 @@ outputs, and GPIO0 and 1 can also be analog inputs.
   without a source to reset, so a cable plugged in again at once is not limited by it. On MasterBus
   the electronic fuse then limits the current.
   Keep the draw within what the Pi's USB port can supply.
-- Buck: AP63203WU, 3.8 to 32 V input. Its datasheet recommends 3.9 uH. The schematic uses 4.7 uH
-  because no 3.9 uH part was found in stock. Confirm this on the first boards.
+- Buck: AP63200WU, 3.8 to 32 V input, 500 kHz. A divider sets its output: R51 over R52, 75 kohm over
+  24 kohm, gives 3.30 V from the 0.8 V reference, or 3.22 to 3.38 V with the tolerances of all three.
+  C33, 220 pF, lies across R51. L1 is 6.8 uH, the value in the datasheet's table for 3.3 V.
+  AP63203WU, the type with a fixed 3.3 V output, needs none of the three parts and was fitted first.
+  JLCPCB held 184 of it on 2027-01-02.
 - MasterBus input protection: an electronic fuse, TPS26621, with SMAJ24A behind it.
   - It limits the current to 0.51 A, set by 13 kohm. After 0.5 s in the limit it switches off, and it
     tries again 0.5 s later.
@@ -241,9 +245,10 @@ outputs, and GPIO0 and 1 can also be analog inputs.
 | Board | ESP32-C6, MasterBus transceiver, buck, MasterBus 0 V |
 | Inverter | Bus side of the isolated transceiver, its isolated supply and the wire pads |
 | USB | USB-C connector, ESD protection, fuse, USB-UART bridge, USB side of the digital isolator and of the 5 V converter |
-The inverter port uses an ISO7721 digital isolator and a TCAN3413 on an isolated 3.3 V rail, made by a
+The inverter port uses an ISO7721 digital isolator and a TCAN3414 on an isolated 3.3 V rail, made by a
 B0305S-1WR3 and an SPX3819 LDO. This replaces ISO1044, which would need a regulated isolated 5 V. A
-fitted 470 ohm resistor gives the module part of its 10 % minimum load.
+fitted 470 ohm resistor, R42, gives the module part of its 10 % minimum load. It is an 0805 part rated
+for 125 mW and carries about 60 mW, or 70 mW with the module's output at the top of its tolerance.
 
 ## Protection against swapped cables
 
@@ -265,8 +270,10 @@ Separately, +12 V sits two pins from the MasterBus CAN pair, so a damaged plug o
 them. The MasterBus transceiver should tolerate at least 20 V on its bus pins. TCAN33x (+/-14 V) does
 not, and neither does SN65HVD230 (16 V absolute maximum), the part in the hand-built box.
 
-Candidate: TCAN3413DR. It runs from 3.3 V alone and its bus pins are rated to +/-58 V. Tie VIO to
-3.3 V and STB to ground: STB has an internal pull-up, and left open it holds the part in standby.
+The part is TCAN3414DR. It runs from 3.3 V alone and its bus pins are rated to +/-58 V. Tie SHDN and
+STB to ground: SHDN high switches the part off, and STB has an internal pull-up, so left open it
+holds the part in standby. TCAN3413DR is the same transceiver with a supply pin for the logic side
+in place of SHDN. It was fitted first, and JLCPCB held 169 of it on 2027-01-02.
 
 TJA1051T/3 has the same bus rating and accepts 3.3 V logic, but its VCC needs 4.5 to 5.5 V. The board
 has no 5 V rail, and on USB power its input rail is already below 5 V.
@@ -294,7 +301,7 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
   make of inverter.
 - Every part with a body has a 3D model. Those that KiCad's library lacks are in
   `kicad/libs/3dmodels/`: the USB-C model is taken from another project, and the RJ45 jack, the sensor
-  terminal, the two converters, the buttons and the inductor are drawn from their datasheets by
+  terminal, the two converters and the buttons are drawn from their datasheets by
   `build_models.py`. `SOURCES.md` there lists them.
 - Eight test points, bare 1.5 mm pads named on the silkscreen: VIN, 3V3, GND, USB5V, EN, IO9, INV3V3
   and INVGND. Measure INV3V3 against INVGND and the others against GND.
@@ -344,7 +351,9 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 1. Whether each contactor module's LED can be reached from outside, and what it shows: steady or
    blinking, command or contact state.
 2. Current actually available from MasterBus at this installation.
-3. JLCPCB availability of AP63203WU-7, which LCSC showed with no stock on 2026-11-18.
+3. Stock at JLCPCB on the day of ordering. The regulator, the inductor, both transceivers and the
+   Zener were replaced on 2027-01-02 by parts JLCPCB held more than 10 000 of. Check every part
+   again before paying.
 4. Review of the machine-routed layout before ordering, especially the buck and the USB pair.
 5. Fit check of the printed enclosure against real connectors, above all the RJ45, USB-C and sensor
    connector openings.
