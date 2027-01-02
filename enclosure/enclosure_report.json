@@ -4,7 +4,7 @@
  "base_solids": 1,
  "lid_solids": 1,
  "base_cm3": 40.8,
- "lid_cm3": 35.6,
+ "lid_cm3": 35.3,
  "outer_mm": [
   106.0,
   92.4,
@@ -35,7 +35,7 @@
   "above": 15.1,
   "right_wall_of_bay": 12.0,
   "in_front": 15.2,
-  "nearest_light_tube": 6.7,
+  "nearest_light_tube": 5.5,
   "panel": 15.0,
   "nearest_wall_screw": 28.8,
   "nearest_lid_screw": 15.5
@@ -44,7 +44,7 @@
  "lid_text": {
   "valid": true,
   "solids": 40,
-  "mm3": 131.0,
+  "mm3": 156.4,
   "overlap_with_lid_mm3": 0.0,
   "recess_left_unfilled_mm3": 0.0,
   "depth_mm": 0.6,
@@ -68,13 +68,13 @@
   "self_intersections": false
  },
  "lid_mesh": {
-  "facets": 13070,
+  "facets": 12508,
   "solid": true,
   "non_manifold": false,
   "self_intersections": false
  },
  "lid_text_mesh": {
-  "facets": 7968,
+  "facets": 7980,
   "solid": true,
   "non_manifold": false,
   "self_intersections": false

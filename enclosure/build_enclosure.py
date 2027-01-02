@@ -49,14 +49,21 @@ BAY_H = 15.0  # air above the board, over the antenna
 BAY_RIGHT = 53.4  # outer face; the sensor plug starts at 53.7
 TONGUE = 1.2
 TONGUE_H = 1.5
-FIT = 0.15
+FIT = 0.25  # per side, between the base's tongue and the lid: a printed lid that comes off again
+RIM_GAP = 0.25  # the lid stops this far above the base's rim, so its posts meet the board first
 CORNER = 3.0
 LABEL_DEPTH = 0.6  # three layers of 0.2 mm
+LABEL_SIZE = 3.5
+LED_BLOCK_WALL = 1.0  # around the four light channels, which are one block
 
 # Fasteners
 LID_SCREW_CLEAR = 3.4
-LID_SCREW_HEAD = 5.8
+LID_SCREW_HEAD = 6.2  # M3 socket head, 5.5 mm, in a printed hole
 LID_SCREW_SEAT = 4.0
+SEAT_SKIN = 0.2  # one layer left across the screw hole under the head, so the seat prints on a closed layer
+POST_D = 6.4
+BOSS_D = 8.0  # around the screw head
+POST_H = 13.8  # the posts stay narrow beside the connectors: the inverter jack is 0.95 mm from its post
 PILOT = 2.5
 WALL_SCREW = 4.5
 WALL_HEAD = 9.0
@@ -115,7 +122,8 @@ def cut_all(shape, tools):
     return shape.removeSplitter()
 
 
-def text_solid(text, x, y, z, size, depth):
+def text_solid(text, x, y, z, size, depth, upright=False):
+    """Text centred on x, y. Upright text reads from the bottom up and ends at y."""
     font = "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf"
     glyphs = Part.makeWireString(text, os.path.dirname(font) + "/", os.path.basename(font), size, 0.0)
     faces = []
@@ -123,8 +131,10 @@ def text_solid(text, x, y, z, size, depth):
         if wires:
             faces.append(Part.makeFace(wires, "Part::FaceMakerBullseye"))
     compound = Part.makeCompound(faces)
+    if upright:
+        compound.rotate(V(0, 0, 0), V(0, 0, 1), 90)
     box = compound.BoundBox
-    compound.translate(V(x - box.Center.x, y - box.Center.y, z))
+    compound.translate(V(x - box.Center.x, y - (box.YMax if upright else box.Center.y), z))
     return compound.extrude(V(0, 0, depth))
 
 
@@ -156,23 +166,25 @@ def build_base():
 
 
 def build_lid():
-    shell = rounded(0, Z_SPLIT, Z_TOP)
+    shell = rounded(0, Z_SPLIT + RIM_GAP, Z_TOP)
     lid = shell.cut(rounded(TONGUE - FIT, Z_SPLIT - 1, Z_PCB_TOP + 0.2)).cut(rounded(WALL, Z_PCB_TOP, Z_INNER_TOP))
 
     adds = []
     for u, v in HOLES:
         x, y = board_xy(u, v)
-        adds.append(cylinder(x, y, Z_PCB_TOP, Z_PCB_TOP + 3.0, 6.4))
-        adds.append(cylinder(x, y, Z_PCB_TOP + 3.0, Z_INNER_TOP + 0.5, 7.6))
-    for _, u, v in LEDS:
-        x, y = board_xy(u, v)
-        adds.append(cylinder(x, y, Z_PCB_TOP + 1.6, Z_INNER_TOP + 0.5, 3.7))
+        adds.append(cylinder(x, y, Z_PCB_TOP, Z_PCB_TOP + POST_H, POST_D))
+        adds.append(cylinder(x, y, Z_PCB_TOP + POST_H, Z_INNER_TOP + 0.5, BOSS_D))
+    # One block for the four light channels: tubes of their own would have walls of a single line.
+    half = 2.5 / 2 + LED_BLOCK_WALL
+    led_x, led_y = [u for _, u, _ in LEDS], BOARD_H - LEDS[0][2]
+    adds.append(block(min(led_x) - half, led_y - half, Z_PCB_TOP + 1.6, max(led_x) + half, led_y + half,
+                      Z_INNER_TOP + 0.5))
     lid = union([lid] + adds)
 
     tools = []
     for u, v in HOLES:
         x, y = board_xy(u, v)
-        tools.append(cylinder(x, y, Z_PCB_TOP - 1, Z_TOP + 1, LID_SCREW_CLEAR))
+        tools.append(cylinder(x, y, Z_PCB_TOP - 1, Z_TOP - LID_SCREW_SEAT - SEAT_SKIN, LID_SCREW_CLEAR))
         tools.append(cylinder(x, y, Z_TOP - LID_SCREW_SEAT, Z_TOP + 1, LID_SCREW_HEAD))
     for _, u, v in LEDS:
         x, y = board_xy(u, v)
@@ -190,14 +202,14 @@ def build_lid():
 
     label_z = Z_TOP - LABEL_DEPTH
     labels = []
-    for text, x, y, size in (("USB", USB_X, 5.0, 3.5), ("MASTERBUS", 45.5, 5.0, 3.5), ("INVERTER", 80.0, 5.0, 3.4),
-                             ("SENSORS", 72.0, 67.0, 3.5)):
+    for text, x, y, size in (("USB", USB_X, 5.0, LABEL_SIZE), ("MASTERBUS", 45.5, 5.0, LABEL_SIZE),
+                             ("INVERTER", 80.0, 5.0, 3.4), ("SENSORS", 72.0, 67.0, LABEL_SIZE)):
         labels.append(text_solid(text, x, y, label_z, size, 1.0))
     labels.append(block(26.5, 0.6, label_z, 64.5, 1.6, Z_TOP + 1))  # one line under both MasterBus ports
+    # The lights are 4 mm apart, so their names stand upright under them, in the size of the other labels.
     for text, u, v in LEDS:
         x, y = board_xy(u, v)
-        below = y - 4.0 if text in ("PWR", "MB") else y + 4.0
-        labels.append(text_solid(text, x, below, label_z, 2.2, 1.0))
+        labels.append(text_solid(text, x, y - 3.0, label_z, LABEL_SIZE, 1.0, upright=True))
     # The lid text is what the labels take out of the lid, so it fills the recesses and ends flush.
     plain = cut_all(lid, tools)
     lid_text = Part.makeCompound([solid for label in labels for solid in plain.common(label).Solids])

@@ -262,9 +262,9 @@ All ports are the same connector, so each cable will eventually land in the wron
   OR diode keeps the board's rail off it. The inverter link stops until the cable is moved.
 - Label all ports on the silkscreen and on the enclosure.
 - A port carries its full name on the board and on the lid: MASTERBUS, INVERTER, USB and SENSORS.
-  An LED carries a short one, PWR, STAT, MB or INV, because the lid has room for no more between
-  two LEDs. A test point or wire pad carries the name of its net without the underscore, such as
-  INV3V3 and INVGND.
+  An LED carries a short one, PWR, STAT, MB or INV, because the LEDs are 4 mm apart. On the lid the
+  four names stand upright under their lights. A test point or wire pad carries the name of its net
+  without the underscore, such as INV3V3 and INVGND.
 
 Separately, +12 V sits two pins from the MasterBus CAN pair, so a damaged plug or cable can short
 them. The MasterBus transceiver should tolerate at least 20 V on its bus pins. TCAN33x (+/-14 V) does
@@ -322,8 +322,15 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 - Made for screwing to a wooden panel: four ears, two on each side, for 4 mm countersunk wood screws.
   The holes are 119 mm apart across and 50 mm apart in height.
 - Mount it on wood or another non-metallic surface, and keep metal away from the bay.
-- Four M3 x 25 mm screws pass through the lid and board into 2.5 mm pilot holes in the base.
-- The lid has light tubes for the four LEDs, side vents and openings for all external connectors.
+- Four M3 x 25 mm socket head cap screws pass through the lid and board into 2.5 mm pilot holes in
+  the base. Their heads sit in 6.2 mm counterbores. One layer of 0.2 mm is left across each screw
+  hole under the head, so the seat prints on a closed layer. The screw pushes through it the first
+  time.
+- The lid stands on the board with four posts and stops 0.25 mm above the rim of the base, so the
+  screws clamp the board and not the rim. It fits over the tongue of the base with 0.25 mm of play
+  on each side. The posts are 6.4 mm wide beside the connectors and 8 mm around the screw heads.
+- The lid has one block with four light channels for the LEDs, side vents and openings for all
+  external connectors.
   The buttons and test points are reached with the lid off.
 - The labels on the lid are recesses 0.6 mm deep, three layers of 0.2 mm. A third part, `lid_text`,
   fills them exactly, for printing the labels in a second colour in the same job as the lid. It has

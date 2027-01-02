@@ -74,8 +74,8 @@ bay keeps the walls away from the antenna. The labels on the lid are recesses, 0
 
 1. Print `enclosure/base.stl` and `enclosure/lid.stl`. Both are already oriented for the print bed.
 2. Screw the base to a wooden panel with four 4 mm countersunk wood screws, connectors pointing down.
-3. Put in the board and fasten the lid with four M3 x 25 mm screws. They pass through the lid and the
-   board and cut their own thread in 2.5 mm pilot holes in the posts of the base.
+3. Put in the board and fasten the lid with four M3 x 25 mm socket head cap screws. They pass through
+   the lid and the board and cut their own thread in 2.5 mm pilot holes in the posts of the base.
 
 A printer with several colours can print the labels in a second colour. Load `enclosure/lid.stl` and
 `enclosure/lid_text.stl` together as one object with two parts, and give the text the other filament.
