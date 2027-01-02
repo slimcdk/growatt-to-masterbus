@@ -365,6 +365,12 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
   part, `lid_mark`, is the field around the name MASTERBUS, for a third colour. It is as deep as the
   labels, 38.2 mm wide, and ends 0.8 mm from the lid's edge. Neither part has clearance, and neither
   is printed on its own.
+- The lid carries ESPHome's logo with its name, 60 mm wide, mid lid between the MasterBus field and
+  the names of the lights. It is built from `enclosure/esphome-logo.svg`, which is the file
+  esphome.io publishes, unchanged. The name is part of `lid_text`. The house is a fifth part,
+  `lid_logo`, for the logo's light blue, and the sign inside it is the lid's own plastic. Its lines
+  are the narrowest on the lid, 0.6 mm. ESPHome and its logo are trademarks of the Open Home
+  Foundation, and the unit is not part of its Made for ESPHome programme.
 - The tongue of the base is cut away under the opening for the sensor plug, as it is lowered under
   the USB-C opening: the plug hangs over the board's edge, and no drawing gives how far down it
   reaches.

@@ -49,7 +49,7 @@ ports, which carry the bus's 12 V. Plug the inverter's cable in first, into the 
 and keep a terminator or a blank plug in a free MasterBus port: an inverter cable in one MasterBus port
 while the bus is connected to the other puts the bus's 12 V on the inverter's CAN lines.
 
-![The unit without cables, with the name of each port on the lid and a teal field around MASTERBUS](docs/images/enclosure.jpg)
+![The unit without cables, with the name of each port on the lid, a teal field around MASTERBUS and ESPHome's logo](docs/images/enclosure.jpg)
 
 ### Parts to buy and solder
 
@@ -95,20 +95,22 @@ The firmware in this repository speaks the Pylontech protocol that Growatt expec
 ![Exploded view of the enclosure](docs/images/exploded.jpg)
 
 The enclosure is two printed parts, a base and a lid, 106 x 92.4 x 33.4 mm without the ears. The raised
-bay keeps the walls away from the antenna. The labels on the lid, and the field around the name
-MASTERBUS, are recesses, 0.6 mm deep.
+bay keeps the walls away from the antenna. The labels on the lid, the field around the name MASTERBUS
+and ESPHome's logo are recesses, 0.6 mm deep.
 
 1. Print `enclosure/base.stl` and `enclosure/lid.stl`. Both are already oriented for the print bed.
 2. Screw the base to a wooden panel with four 4 mm countersunk wood screws, connectors pointing down.
 3. Put in the board and fasten the lid with four M3 x 25 mm socket head cap screws. They pass through
    the lid and the board and cut their own thread in 2.5 mm pilot holes in the posts of the base.
 
-A printer with several colours can print the labels in a second colour and the MasterBus field in a
-third. Load `enclosure/lid.stl`, `enclosure/lid_text.stl` and `enclosure/lid_mark.stl` together as one
-object with three parts, and give the text and the mark their own filaments: black for the text, and a
-teal like the MasterBus cables for the mark. Both fill their recesses exactly, in the first three
-layers of 0.2 mm, so they fit only when they are loaded with the lid. With two colours, leave the mark
-out or give it the text's filament.
+A printer with several colours can print the labels in a second colour, the MasterBus field in a third
+and the house of ESPHome's logo in a fourth. Load `enclosure/lid.stl`, `enclosure/lid_text.stl`,
+`enclosure/lid_mark.stl` and `enclosure/lid_logo.stl` together as one object with four parts, and give
+the last three their own filaments: black for the text, which includes the logo's name, a teal like the
+MasterBus cables for the mark, and the logo's light blue, `#18BCF2`, for its house. They fill their
+recesses exactly, in the first three layers of 0.2 mm, so they fit only when they are loaded with the
+lid. The narrowest lines, inside the house, are 0.6 mm wide. With fewer colours, give the mark or the
+house the text's filament, or leave it out.
 
 Do not mount it on metal: that would weaken the WiFi signal.
 
@@ -160,7 +162,7 @@ Before you connect the inverter:
 | `docs/explore.html` | The board in 3D, its layout and its schematic, for the web page. `.github/scripts/build_site.sh` builds the site with the files it needs |
 | `kicad/` | KiCad 10 project and design rules |
 | `kicad/libs/` | Symbols, footprints and 3D models specific to this board |
-| `enclosure/` | FreeCAD model, STEP and STL files, and the scripts that build and render them |
+| `enclosure/` | FreeCAD model, STEP and STL files, the scripts that build and render them, and ESPHome's logo as esphome.io publishes it |
 | `esphome/` | ESPHome base configuration for the board, and the configuration for a Growatt inverter that imports it |
 | `production/` | Empty. The fabrication files of a revision are in its [release](https://github.com/slimcdk/masterbus-to-inverter/releases) |
 | `.github/`, `.kibot/` | GitHub Actions, and what they produce |
@@ -220,4 +222,6 @@ The board's silkscreen carries its version: the Git commit and its date, for exa
 `VER dev`.
 
 Mastervolt, MasterBus, Growatt and Pylontech are trademarks of their owners. This project is not
-affiliated with them.
+affiliated with them. ESPHome and its logo are trademarks of the Open Home Foundation. The logo on the
+lid says which firmware the unit runs: the project is not part of the Made for ESPHome programme, and
+the foundation neither made nor endorsed it.

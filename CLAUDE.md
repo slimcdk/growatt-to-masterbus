@@ -71,6 +71,10 @@ comments, commit messages, pull requests, documentation and file names - is in E
   fourth, `lid_mark`, is a field around the name MASTERBUS in the teal of the MasterBus cables, with a
   tab above each of the two MasterBus ports. An inverter cable in one of them, with the bus in the
   other, puts the bus's 12 V on the inverter's CAN lines.
+- The lid carries ESPHome's logo with its name, built from `enclosure/esphome-logo.svg`, which is
+  esphome.io's own file and stays unchanged. The name is part of `lid_text`, and the house is a fifth
+  printed part, `lid_logo`. The logo is a trademark of the Open Home Foundation, and the project is not
+  in its Made for ESPHome programme: do not add that programme's badge anywhere.
 - JLCPCB assembles the surface-mount parts. J1, J2, J5, J6, U7 and U10 are through-hole, stay out of
   the parts list and the placement file, and are soldered by hand. The README lists them.
 - The angles JLCPCB's placement file needs for C7, U4, U5, U11 and J4 are the field
