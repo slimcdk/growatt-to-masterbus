@@ -16939,6 +16939,17 @@
 				)
 			)
 		)
+		(property "JLCPCB Rotation Offset" "270"
+			(at 411.48 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "190182b7-dede-5bb6-86dd-657c9e324e74")
 		)
@@ -17387,6 +17398,17 @@
 			)
 		)
 		(property "LCSC Part #" "C969151"
+			(at 449.58 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB Rotation Offset" "0"
 			(at 449.58 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -25423,6 +25445,28 @@
 				)
 			)
 		)
+		(property "JLCPCB Rotation Offset" "0"
+			(at 335.28 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB Position Offset" "0,1.56"
+			(at 335.28 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "A1"
 			(uuid "51f30966-0435-5dbc-8d6a-56ab045b7af1")
 		)
@@ -29091,6 +29135,17 @@
 				)
 			)
 		)
+		(property "JLCPCB Rotation Offset" "0"
+			(at 96.52 278.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0af77376-0fa4-5945-a0b7-3b7771b86b11")
 		)
@@ -30001,6 +30056,17 @@
 			)
 		)
 		(property "LCSC Part #" "C7519"
+			(at 391.16 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB Rotation Offset" "270"
 			(at 391.16 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -38200,7 +38266,7 @@
 				)
 			)
 		)
-		(property "Value" "USB5V"
+		(property "Value" "ISO5V"
 			(at 441.325 66.04 90)
 			(hide yes)
 			(show_name no)
