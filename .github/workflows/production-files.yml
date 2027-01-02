@@ -38,6 +38,7 @@ jobs:
           cp enclosure/base.stl release/enclosure-base.stl
           cp enclosure/lid.stl release/enclosure-lid.stl
           cp enclosure/lid_text.stl release/enclosure-lid-text.stl
+          cp enclosure/lid_mark.stl release/enclosure-lid-mark.stl
           ls -l release
 
       - uses: actions/upload-artifact@v7

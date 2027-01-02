@@ -12,8 +12,9 @@ around it: a bay above the board, and depth in front of and behind it. The wall 
 sides, away from it.
 
 The labels on the lid are recesses. A third part, the lid text, fills them exactly, so a printer with
-several colours prints the labels in a second colour in the same job as the lid. It has no clearance
-and is not meant to be printed on its own.
+several colours prints the labels in a second colour in the same job as the lid. A fourth part, the
+lid mark, is a field in a third colour around the name of the two MasterBus ports, with a tab that
+ends above each of them. Neither has clearance, and neither is meant to be printed on its own.
 """
 import json
 import math
@@ -55,6 +56,11 @@ CORNER = 3.0
 LABEL_DEPTH = 0.6  # three layers of 0.2 mm
 LABEL_SIZE = 3.5
 LED_BLOCK_WALL = 1.0  # around the four light channels, which are one block
+RJ45_HALF = 8.6  # half the width of a jack's opening
+SENSOR_X = (53.7, 90.3)  # the opening for the sensor plug
+MARK_Y = (1.5, 8.5)  # the field around the name of the MasterBus ports
+MARK_EDGE = 0.8  # lid left between a tab and the lid's edge: two lines
+MARK_CORNER = 1.0
 
 # Fasteners
 LID_SCREW_CLEAR = 3.4
@@ -162,7 +168,21 @@ def build_base():
     tools += [ear_hole(x, y) for x, y in WALL_POINTS]
     # The USB-C plug's housing reaches below the board's top face, so the rim is lowered there.
     tools.append(block(USB_X - USB_HALF, Y0 - 1, Z_PCB_TOP - 2.2, USB_X + USB_HALF, -CLEARANCE + 0.3, Z_PCB_TOP + 2))
+    # The sensor plug hangs over the board's edge at the height of its top face. No drawing gives how far it
+    # reaches down, so the tongue is taken away across its opening.
+    tools.append(block(SENSOR_X[0], BOARD_H + CLEARANCE - 0.3, Z_SPLIT, SENSOR_X[1], Y1 + 1, Z_PCB_TOP + 2))
     return cut_all(base, tools)
+
+
+def mark_outline(z0, z1):
+    """The field on the lid that marks the MasterBus ports: a band around their name and a tab above each."""
+    left, right = RJ45_X[0] - RJ45_HALF, RJ45_X[1] + RJ45_HALF
+    shapes = [block(left, MARK_Y[0], z0, right, MARK_Y[1], z1)]
+    for x in RJ45_X[:2]:
+        shapes.append(block(x - RJ45_HALF, Y0 + MARK_EDGE, z0, x + RJ45_HALF, MARK_Y[0] + 1, z1))
+    shape = union(shapes)
+    upright = [e for e in shape.Edges if abs(e.Vertexes[0].Point.z - e.Vertexes[-1].Point.z) > 1e-6]
+    return shape.makeFillet(MARK_CORNER, upright)
 
 
 def build_lid():
@@ -192,10 +212,10 @@ def build_lid():
         tools.append(cylinder(x, y, Z_INNER_TOP - 0.01, Z_TOP + 1, 1.8))
 
     low = Z_SPLIT - 1
-    openings = [(x, 8.6, Z_PCB_TOP + 13.6) for x in RJ45_X] + [(USB_X, USB_HALF, Z_PCB_TOP + 5.6)]
+    openings = [(x, RJ45_HALF, Z_PCB_TOP + 13.6) for x in RJ45_X] + [(USB_X, USB_HALF, Z_PCB_TOP + 5.6)]
     for x_mid, half, z_top in openings:
         tools.append(block(x_mid - half, Y0 - 1, low, x_mid + half, -CLEARANCE + 0.3, z_top))
-    tools.append(block(53.7, BOARD_H + CLEARANCE - 0.3, low, 90.3, Y1 + 1, Z_PCB_TOP + 12.0))
+    tools.append(block(SENSOR_X[0], BOARD_H + CLEARANCE - 0.3, low, SENSOR_X[1], Y1 + 1, Z_PCB_TOP + 12.0))
     for y in range(20, 53, 8):
         for x0, x1 in ((X0 - 1, -CLEARANCE + 0.3), (BOARD_W + CLEARANCE - 0.3, X1 + 1)):
             tools.append(block(x0, y, Z_PCB_TOP + 4.0, x1, y + 1.6, Z_PCB_TOP + 12.0))
@@ -205,15 +225,17 @@ def build_lid():
     for text, x, y, size in (("USB", USB_X, 5.0, LABEL_SIZE), ("MASTERBUS", 45.5, 5.0, LABEL_SIZE),
                              ("INVERTER", 80.0, 5.0, 3.4), ("SENSORS", 72.0, 67.0, LABEL_SIZE)):
         labels.append(text_solid(text, x, y, label_z, size, 1.0))
-    labels.append(block(26.5, 0.6, label_z, 64.5, 1.6, Z_TOP + 1))  # one line under both MasterBus ports
     # The lights are 4 mm apart, so their names stand upright under them, in the size of the other labels.
     for text, u, v in LEDS:
         x, y = board_xy(u, v)
         labels.append(text_solid(text, x, y - 3.0, label_z, LABEL_SIZE, 1.0, upright=True))
-    # The lid text is what the labels take out of the lid, so it fills the recesses and ends flush.
+    # The lid text is what the labels take out of the lid, so it fills the recesses and ends flush. The lid
+    # mark is its field less the letters that stand in it.
     plain = cut_all(lid, tools)
     lid_text = Part.makeCompound([solid for label in labels for solid in plain.common(label).Solids])
-    return cut_all(lid, tools + labels), lid_text, plain
+    field = mark_outline(label_z, Z_TOP + 1)
+    lid_mark = Part.makeCompound(cut_all(plain.common(field), labels).Solids)
+    return cut_all(lid, tools + labels + [field]), lid_text, lid_mark, plain
 
 
 def envelopes():
@@ -232,7 +254,7 @@ def export_mesh(shape, path):
 
 def main():
     base = build_base()
-    lid, lid_text, plain_lid = build_lid()
+    lid, lid_text, lid_mark, plain_lid = build_lid()
     pcb = block(0, 0, Z_PCB_BOTTOM, BOARD_W, BOARD_H, Z_PCB_TOP)
     for u, v in HOLES:
         pcb = pcb.cut(cylinder(*board_xy(u, v), Z_PCB_BOTTOM - 1, Z_PCB_TOP + 1, 3.2))
@@ -265,12 +287,22 @@ def main():
     report["lid_text"] = {
         "valid": lid_text.isValid(), "solids": len(lid_text.Solids), "mm3": round(lid_text.Volume, 1),
         "overlap_with_lid_mm3": round(lid_text.common(lid).Volume, 3),
-        "recess_left_unfilled_mm3": round(plain_lid.Volume - lid.Volume - lid_text.Volume, 3),
+        "recess_left_unfilled_mm3": round(plain_lid.Volume - lid.Volume - lid_text.Volume - lid_mark.Volume, 3),
         "depth_mm": round(lid_text.BoundBox.ZLength, 3), "below_lid_top_mm": round(Z_TOP - lid_text.BoundBox.ZMax, 3) + 0.0}
+    box = lid_mark.BoundBox
+    report["lid_mark"] = {
+        "valid": lid_mark.isValid(), "solids": len(lid_mark.Solids), "mm3": round(lid_mark.Volume, 1),
+        "overlap_with_lid_mm3": round(lid_mark.common(lid).Volume, 3),
+        "overlap_with_lid_text_mm3": round(lid_mark.common(lid_text).Volume, 3),
+        "x_mm": [round(box.XMin, 2), round(box.XMax, 2)], "y_mm": [round(box.YMin, 2), round(box.YMax, 2)],
+        "depth_mm": round(box.ZLength, 3), "below_lid_top_mm": round(Z_TOP - box.ZMax, 3) + 0.0}
+    wall = base.common(block(SENSOR_X[0] + 0.5, BOARD_H, 0, SENSOR_X[1] - 0.5, Y1, Z_TOP))
+    report["base_below_board_top_at_sensor_opening_mm"] = round(Z_PCB_TOP - wall.BoundBox.ZMax, 3)
     report["connectors_checked"] = sorted(connector_refs & set(parts))
 
     doc = App.newDocument("mb_growatt_enclosure")
-    for name, shape in (("Base", base), ("Lid", lid), ("LidText", lid_text), ("BoardPreview", pcb)):
+    for name, shape in (("Base", base), ("Lid", lid), ("LidText", lid_text), ("LidMark", lid_mark),
+                        ("BoardPreview", pcb)):
         doc.addObject("Part::Feature", name).Shape = shape
     doc.addObject("Part::Feature", "ComponentEnvelopes").Shape = Part.makeCompound(list(parts.values()))
     doc.recompute()
@@ -278,6 +310,7 @@ def main():
     base.exportStep(os.path.join(HERE, "base.step"))
     lid.exportStep(os.path.join(HERE, "lid.step"))
     lid_text.exportStep(os.path.join(HERE, "lid_text.step"))
+    lid_mark.exportStep(os.path.join(HERE, "lid_mark.step"))
     meshes = {}
     meshes["base"] = export_mesh(base, os.path.join(HERE, "base.stl"))
     printed_lid = lid.copy()
@@ -285,12 +318,13 @@ def main():
     drop = -printed_lid.BoundBox.ZMin
     printed_lid.translate(V(0, 0, drop))
     meshes["lid"] = export_mesh(printed_lid, os.path.join(HERE, "lid.stl"))
-    # Turned and moved exactly like the lid, so a slicer that loads both as one object keeps them together.
-    printed_text = lid_text.copy()
-    printed_text.rotate(V(0, 0, 0), V(1, 0, 0), 180)
-    printed_text.translate(V(0, 0, drop))
-    meshes["lid_text"] = export_mesh(printed_text, os.path.join(HERE, "lid_text.stl"))
-    report["lid_text"]["on_the_print_bed_mm"] = [round(printed_text.BoundBox.ZMin, 3), round(printed_text.BoundBox.ZMax, 3)]
+    # Turned and moved exactly like the lid, so a slicer that loads all three as one object keeps them together.
+    for name, shape in (("lid_text", lid_text), ("lid_mark", lid_mark)):
+        printed = shape.copy()
+        printed.rotate(V(0, 0, 0), V(1, 0, 0), 180)
+        printed.translate(V(0, 0, drop))
+        meshes[name] = export_mesh(printed, os.path.join(HERE, name + ".stl"))
+        report[name]["on_the_print_bed_mm"] = [round(printed.BoundBox.ZMin, 3), round(printed.BoundBox.ZMax, 3)]
     for name, mesh in meshes.items():
         report[f"{name}_mesh"] = dict(facets=mesh.CountFacets, solid=mesh.isSolid(), non_manifold=mesh.hasNonManifolds(),
                                       self_intersections=mesh.hasSelfIntersections())

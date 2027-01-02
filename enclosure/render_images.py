@@ -18,7 +18,8 @@ terminal and the two converters are also drawn here, as simplified bodies with t
 board_envelope.json, and the inductor with the size from its datasheet, over their models in the board
 export. The cables are drawn here too: plugs to the sizes of their standards, and a cable that runs down
 the panel and out of the picture.
-The labels on the lid are shown in black, as printed in a second colour from lid_text.stl.
+The labels on the lid are shown in black, as printed in a second colour from lid_text.stl, and the field
+that marks the MasterBus ports in the teal of their cables, as printed in a third from lid_mark.stl.
 """
 import json
 import math
@@ -369,9 +370,9 @@ def printed(name, m):
     return [o]
 
 
-def lid(plastic, ink):
-    """The lid, with the text that a second colour prints into its labels."""
-    return printed("lid.stl", plastic) + printed("lid_text.stl", ink)
+def lid(plastic, ink, mark):
+    """The lid, with the text and the MasterBus field that two more colours print into its recesses."""
+    return printed("lid.stl", plastic) + printed("lid_text.stl", ink) + printed("lid_mark.stl", mark)
 
 
 def lid_screws(c, dz=0.0):
@@ -557,6 +558,13 @@ def main():
         # and matte, so the lamps do not turn a black label grey where the flat lid mirrors them.
         text_plastic = material("lid text", (0.006, 0.006, 0.007), rough=0.95)
         text_plastic.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.08
+        # Mastervolt sells the MasterBus cable as green. In the product photo its sheath is a teal with
+        # hue 178: about #088383 on average and #0BA8A2 where it is lit. The values here are linear and
+        # darker than the lit colour, and the gloss is low, because the view transform pales bright
+        # saturated colours. The field on the lid has the same colour and is plain and matte like the text.
+        teal_rgb = (0.002, 0.27, 0.25)
+        mark_plastic = material("lid mark", teal_rgb, rough=0.9)
+        mark_plastic.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.15
         pcb = board(glb, c) + simplified_parts(c)
         if name == "pcb":
             frame = bounds(pcb)
@@ -564,7 +572,7 @@ def main():
             shoot(f"{out}/pcb.jpg", (1600, 1100), frame, (0.2, -0.75, 1.0), (0, 1, 0), 1.4, draft)
         elif name == "enclosure":
             printed("base.stl", base_plastic)
-            lid(lid_plastic, text_plastic)
+            lid(lid_plastic, text_plastic, mark_plastic)
             lid_screws(c)
             wall_screws(c)
             table(-0.02, wood())
@@ -572,15 +580,11 @@ def main():
                   1.35, draft)
         elif name == "connected":
             printed("base.stl", base_plastic)
-            lid(lid_plastic, text_plastic)
+            lid(lid_plastic, text_plastic, mark_plastic)
             lid_screws(c)
             wall_screws(c)
             table(-0.02, wood())
-            # Mastervolt sells the MasterBus cable as green. In the product photo its sheath is a teal with
-            # hue 178: about #088383 on average and #0BA8A2 where it is lit. The values here are linear and
-            # darker than the lit colour, and the gloss is low, because the view transform pales bright
-            # saturated colours.
-            teal = material("teal sheath", (0.002, 0.27, 0.25), rough=0.5)
+            teal = material("teal sheath", teal_rgb, rough=0.5)
             teal.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.25
             grey = material("grey sheath", (0.2, 0.205, 0.21), rough=0.45)
             black = material("black sheath", (0.012, 0.012, 0.014), rough=0.4, bevel=0.3)
@@ -591,7 +595,7 @@ def main():
             shoot(f"{out}/connected.jpg", (1600, 1500), ((-34, -112, -12), (134, 112, Z_LID)), (0.35, -0.75, 1.1),
                   (0, 1, 0), 1.3, draft)
         else:
-            shown = printed("base.stl", base_plastic) + lift(pcb, 38) + lift(lid(lid_plastic, text_plastic), 78)
+            shown = printed("base.stl", base_plastic) + lift(pcb, 38) + lift(lid(lid_plastic, text_plastic, mark_plastic), 78)
             shown += lid_screws(c, 118)
             frame = bounds(shown)
             table(-0.02, paper)
