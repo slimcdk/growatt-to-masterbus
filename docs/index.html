@@ -15,11 +15,13 @@ body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.6 system-ui,
 main, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1; margin: 0 0 20px; letter-spacing: -0.02em; }
 h2 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 14px; }
+h3 { font-size: 1.1rem; line-height: 1.3; margin: 28px 0 10px; }
 p, ul, ol { margin: 0 0 16px; max-width: 62ch; }
 li { margin-bottom: 6px; }
 a { color: var(--accent); }
 img { display: block; width: 100%; height: auto; background: var(--tint); border-radius: 10px; }
 code { font-size: 0.9em; }
+pre { margin: 0 0 16px; padding: 14px 18px; background: var(--tint); border-radius: 8px; overflow-x: auto; }
 section { padding: 52px 0; border-top: 1px solid var(--line); }
 .hero { border: 0; padding-top: 64px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
@@ -61,10 +63,10 @@ footer { padding-top: 26px; padding-bottom: 48px; color: var(--muted); font-size
 </section>
 
 <section class="split">
-  <img src="images/enclosure.jpg" width="1600" height="1200" loading="lazy" alt="Rendering of the white enclosure without cables, connectors pointing down and each port named on the lid">
+  <img src="images/enclosure.jpg" width="1600" height="1200" loading="lazy" alt="Rendering of the white enclosure without cables, connectors pointing down, each port named on the lid and a teal field around the name of the two MasterBus ports">
   <div>
     <h2>The connections</h2>
-    <p>USB-C and the three RJ45 ports are on the lower edge, and each is named on the lid.</p>
+    <p>USB-C and the three RJ45 ports are on the lower edge, and each is named on the lid. A teal field marks the two MasterBus ports, which carry the bus's 12 V.</p>
     <ul>
       <li>Two MasterBus ports, connected pin to pin, so the bus continues through the unit. The unit takes its 12 V from the MasterBus cable</li>
       <li>One port for the inverter, galvanically isolated</li>
@@ -103,7 +105,7 @@ footer { padding-top: 26px; padding-bottom: 48px; color: var(--muted); font-size
       <li>106 × 92.4 × 33.4 mm without the ears</li>
       <li>Four 4 mm wood screws hold the base</li>
       <li>Four M3 × 25 mm screws hold the lid and board</li>
-      <li>The labels are recesses in the lid. A third print file fills them in a second colour</li>
+      <li>The labels are recesses in the lid. A third print file fills them in a second colour, and a fourth marks the MasterBus ports in a third</li>
     </ul>
     <p><a href="https://github.com/slimcdk/masterbus-to-inverter/tree/main/enclosure">STL, STEP and FreeCAD files</a></p>
   </div>
@@ -112,11 +114,40 @@ footer { padding-top: 26px; padding-bottom: 48px; color: var(--muted); font-size
 
 <section>
   <h2>The firmware</h2>
-  <p>The unit runs ESPHome. The repository has a <a href="https://github.com/slimcdk/masterbus-to-inverter/blob/main/esphome/masterbus-to-inverter.yaml">base configuration</a> for the board and MasterBus, and a <a href="https://github.com/slimcdk/masterbus-to-inverter/blob/main/esphome/growatt-to-masterbus.yaml">complete configuration</a> for a Growatt inverter that imports it. Set these before you connect the inverter:</p>
+  <p>The unit runs <a href="https://esphome.io/">ESPHome</a>. Its configuration is two files, so that another inverter needs only a new second file.</p>
+  <table>
+    <tr><th scope="row"><a href="https://github.com/slimcdk/masterbus-to-inverter/blob/main/esphome/masterbus-to-inverter.yaml">Base</a></th><td>The board and the MasterBus side: both CAN buses, the LEDs, the three contactor sensors and the measurement of the MasterBus voltage. It reads state of charge, voltage, current and temperature from the battery bank every five seconds. It has no network, no secrets and no inverter protocol</td></tr>
+    <tr><th scope="row"><a href="https://github.com/slimcdk/masterbus-to-inverter/blob/main/esphome/growatt-to-masterbus.yaml">Growatt</a></th><td>A complete configuration for a Growatt inverter. It imports the base from GitHub and adds WiFi, the Home Assistant API, updates over the network and the Pylontech protocol at 500 kbit/s</td></tr>
+  </table>
+  <h3>What it does on the two buses</h3>
+  <ul>
+    <li>It never changes a setting on the battery bank. Polling does send read requests on MasterBus.</li>
+    <li>It sends the inverter nothing when battery data is missing, instead of repeating old values.</li>
+    <li>It keeps running without WiFi and without Home Assistant. ESPHome would otherwise restart after 15 minutes without either, and a restart takes the battery away from the inverter for its duration.</li>
+  </ul>
+  <h3>In Home Assistant</h3>
+  <ul>
+    <li>State of charge, voltage, current and temperature of the bank</li>
+    <li>Whether the inverter is listening</li>
+    <li>The light level at each of the three contactor LEDs, and whether each counts as lit</li>
+    <li>The voltage of the MasterBus supply, so a sagging bus shows as a reading and not only as a restart</li>
+    <li>Two buttons: <em>MasterBus scan</em>, which lists the devices on the bus in the log, and <em>Restart</em></li>
+  </ul>
+  <h3>Build and flash</h3>
+  <p>With ESPHome installed, copy the example secrets, fill them in and run the configuration. The first time, use the USB-C port: its serial bridge starts the bootloader by itself, and it still works when the firmware has crashed. Later updates can go over WiFi.</p>
+  <pre><code>cd esphome
+cp secrets.yaml.example secrets.yaml   # then fill it in
+esphome run growatt-to-masterbus.yaml</code></pre>
+  <p>Set these before you connect the inverter:</p>
   <ol>
-    <li>The address of your battery on MasterBus.</li>
+    <li>The address of your battery on MasterBus. Press <em>MasterBus scan</em> and read it from the log.</li>
     <li>Voltages and current limits from the battery's own specification. The inverter trusts these numbers, so both current limits are 0 A until you change them.</li>
   </ol>
+  <h3>Another inverter</h3>
+  <p>A configuration for another inverter imports the base the same way and adds its own protocol on the inverter's CAN bus. The head of the base file lists the ids it can use.</p>
+  <pre><code>packages:
+  board: github://slimcdk/masterbus-to-inverter/esphome/masterbus-to-inverter.yaml@main</code></pre>
+  <p>The <code>masterbus</code> and <code>bms_emulator</code> components come from <a href="https://github.com/slimcdk/esphome">slimcdk/esphome</a> and are not part of ESPHome itself. A GitHub workflow compiles the Growatt configuration against the base whenever either file changes, and once a month.</p>
 </section>
 </main>
 <footer>Mastervolt, MasterBus, Growatt and Pylontech are trademarks of their owners. This project is not affiliated with them.</footer>

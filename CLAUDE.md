@@ -55,13 +55,27 @@ comments, commit messages, pull requests, documentation and file names - is in E
   `MB_12V`, and nothing on the board limits its current. A rule in the `.kicad_dru` keeps that net
   0.5 mm from every other one. The rule area `fuse_input` at U12 pin 1 is the one exception, because
   the package puts that pin 0.26 mm from the next.
+- U12's return, the net `FUSE_RTN`, is not ground: joining the two switches the part's reverse-polarity
+  protection off. It has a copper island on each outer layer, joined by two vias beside the thermal pad.
+  KiCad's footprint lets no zone connect to that pad, so a track ties it to the island.
+- U12, its dividers and its input capacitors keep 0.5 mm from the rear face of J6, whose shield is
+  grounded. DRC does not see a connector body, so measure it after moving anything there.
 - U12's under-voltage and over-voltage pins each have their own divider, R46 over R50 and R47 over R48.
   The datasheet's single string does not work here: the under-voltage pin is clamped at 4.4 V, and the
   over-voltage threshold would need 6 V on it.
 - GPIO4 measures the MasterBus voltage after the fuse, through a 100 kohm and 10 kohm divider.
-- Reset and boot buttons and eight test points are for service and sit inside the enclosure.
+- Reset and boot buttons and eight test points are for service and sit inside the enclosure. TP4 is
+  labelled ISO5V: it is on `USB_ISO_5V`, the board's side of the USB converter, not on `USB_5V`.
 - The labels on the lid are recesses 0.6 mm deep. A third printed part, `lid_text`, fills them, so a
-  printer with several colours prints the labels in a second colour in the same job as the lid.
+  printer with several colours prints the labels in a second colour in the same job as the lid. A
+  fourth, `lid_mark`, is a field around the name MASTERBUS in the teal of the MasterBus cables, with a
+  tab above each of the two MasterBus ports. An inverter cable in one of them, with the bus in the
+  other, puts the bus's 12 V on the inverter's CAN lines.
+- JLCPCB assembles the surface-mount parts. J1, J2, J5, J6, U7 and U10 are through-hole, stay out of
+  the parts list and the placement file, and are soldered by hand. The README lists them.
+- The angles JLCPCB's placement file needs for C7, U4, U5, U11 and J4 are the field
+  `JLCPCB Rotation Offset`, and for J4 also `JLCPCB Position Offset`, on symbol and footprint. KiBot
+  reads the symbol's and `jlcimport-cli production` the footprint's, so keep the two equal.
 - Every symbol carries `Manufacturer` and `MPN`. `LCSC Part #` is added when JLCPCB stocks the part.
 - KiCad's stock libraries come first, then the owner's `slimcdk/kicad-libraries`, a submodule at
   `kicad/libs/slimcdk`, then `kicad/libs/mb_bridge.*`. Its Espressif, `slimc` and `generated-lcsc`

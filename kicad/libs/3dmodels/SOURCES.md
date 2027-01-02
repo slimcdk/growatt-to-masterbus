@@ -21,7 +21,8 @@ simplified: the contacts of the jack and the header and the inside of the switch
 Measure the real part before relying on a detail, such as the opening of the jack.
 
 The footprint of the RJ45 jack puts its rear face 0.35 mm further forward than the drawing does. The
-model follows the drawing, and no part stands within that distance.
+model follows the drawing, and no part stands within that distance: the nearest pads, behind J6, end
+0.5 mm from the model's rear face.
 
 ## Taken from elsewhere
 

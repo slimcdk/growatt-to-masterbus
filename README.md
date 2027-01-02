@@ -44,9 +44,34 @@ The full schematic is in [docs/schematic.pdf](docs/schematic.pdf).
 
 If the unit is the last device on the bus, put a MasterBus terminator in the free port.
 
-All three RJ45 ports look alike. Check the label before you plug in a cable.
+All three RJ45 ports look alike. The lid names each port, and a teal field marks the two MasterBus
+ports, which carry the bus's 12 V. Plug the inverter's cable in first, into the port named INVERTER,
+and keep a terminator or a blank plug in a free MasterBus port: an inverter cable in one MasterBus port
+while the bus is connected to the other puts the bus's 12 V on the inverter's CAN lines.
 
-![The unit without cables, with the name of each port on the lid](docs/images/enclosure.jpg)
+![The unit without cables, with the name of each port on the lid and a teal field around MASTERBUS](docs/images/enclosure.jpg)
+
+### Parts to buy and solder
+
+JLCPCB assembles the surface-mount parts. The through-hole parts are not in its parts list, so buy
+them and solder them yourself:
+
+| Part | Type | LCSC | Per board |
+|---|---|---|---|
+| J1, J5, J6 | RJ45 jack KH-RJ45-56-8P8C-D | C2828082 | 3 |
+| J2 | Sensor header DB2ERC-3.81-9P-GN | C395718 | 1 |
+| U7 | Isolated converter B0505S-2WR3, for USB power | C7465195 | 1 |
+| U10 | Isolated converter B0305S-1WR3, for the inverter port | C7418874 | 1 |
+
+- Seat each jack flat on the board before soldering it.
+- U10 fits its holes both ways round. The outline on the board shows which way its body lies, and
+  pin 1 has a square pad and a triangle.
+- J2 takes a nine-pole plug with screw terminals and 3.81 mm pitch, such as DB2EK-3.81-9P-GN-S
+  (C395717), the same maker's plug. It has not been tried in the header.
+- Each sensor you use needs its pull-down resistor, R10, R16 or R22, in 0805. Its value follows from
+  the brightness of the LED it reads: the schematic review works through 47 kohm and 10 kohm.
+- The inverter port needs its two wires, see below.
+- The spare channels need a five-pin 2.54 mm header or wires in J3.
 
 ### Pins of the inverter port
 
@@ -70,17 +95,20 @@ The firmware in this repository speaks the Pylontech protocol that Growatt expec
 ![Exploded view of the enclosure](docs/images/exploded.jpg)
 
 The enclosure is two printed parts, a base and a lid, 106 x 92.4 x 33.4 mm without the ears. The raised
-bay keeps the walls away from the antenna. The labels on the lid are recesses, 0.6 mm deep.
+bay keeps the walls away from the antenna. The labels on the lid, and the field around the name
+MASTERBUS, are recesses, 0.6 mm deep.
 
 1. Print `enclosure/base.stl` and `enclosure/lid.stl`. Both are already oriented for the print bed.
 2. Screw the base to a wooden panel with four 4 mm countersunk wood screws, connectors pointing down.
 3. Put in the board and fasten the lid with four M3 x 25 mm socket head cap screws. They pass through
    the lid and the board and cut their own thread in 2.5 mm pilot holes in the posts of the base.
 
-A printer with several colours can print the labels in a second colour. Load `enclosure/lid.stl` and
-`enclosure/lid_text.stl` together as one object with two parts, and give the text the other filament.
-The text fills the recesses exactly, in the first three layers of 0.2 mm, so it fits only when it is
-loaded with the lid.
+A printer with several colours can print the labels in a second colour and the MasterBus field in a
+third. Load `enclosure/lid.stl`, `enclosure/lid_text.stl` and `enclosure/lid_mark.stl` together as one
+object with three parts, and give the text and the mark their own filaments: black for the text, and a
+teal like the MasterBus cables for the mark. Both fill their recesses exactly, in the first three
+layers of 0.2 mm, so they fit only when they are loaded with the lid. With two colours, leave the mark
+out or give it the text's filament.
 
 Do not mount it on metal: that would weaken the WiFi signal.
 
@@ -134,7 +162,7 @@ Before you connect the inverter:
 | `kicad/libs/` | Symbols, footprints and 3D models specific to this board |
 | `enclosure/` | FreeCAD model, STEP and STL files, and the scripts that build and render them |
 | `esphome/` | ESPHome base configuration for the board, and the configuration for a Growatt inverter that imports it |
-| `production/` | Fabrication output, one folder per revision |
+| `production/` | Empty. The fabrication files of a revision are in its [release](https://github.com/slimcdk/masterbus-to-inverter/releases) |
 | `.github/`, `.kibot/` | GitHub Actions, and what they produce |
 | `.claude/skills/` | Third-party agent skills, sources in `.claude/skill-licenses/SOURCES.md` |
 
@@ -179,11 +207,13 @@ The version on the board in the pictures is the commit that last changed the boa
 |---|---|---|
 | Check board | when `kicad/` changes | ERC and DRC, failing on anything but the two known warnings |
 | Build firmware | when `esphome/` changes, and monthly | Checks the base configuration and compiles the Growatt configuration against it, with placeholder secrets |
-| Production files | on a tag such as `rev-a`, or by hand | Makes Gerbers, parts list, placement file, schematic, assembly guide and STEP file. A tag also publishes them as a release, with the enclosure's STL files |
+| Production files | on a tag such as `rev-a`, or by hand | Makes Gerbers, parts list, placement file, schematic, assembly guide and STEP file. A tag also publishes them as a release, with the enclosure's STL files. A run by hand leaves them on the run's page |
 | Publish site | when `docs/` or `kicad/` changes | Builds the web page with the board in 3D and publishes it on GitHub Pages |
 
-The parts list and placement file are in JLCPCB's format and hold only the SMD parts. Check the part
-rotations in JLCPCB's preview before you order.
+The parts list and placement file are in JLCPCB's format and hold only the SMD parts: see
+[Parts to buy and solder](#parts-to-buy-and-solder). The angles that JLCPCB needs for C7, U4, U5, U11
+and J4 are fields on their symbols. Check the polarised parts and the two buttons in JLCPCB's preview
+before you order.
 
 The board's silkscreen carries its version: the Git commit and its date, for example
 `VER ba8bd9a 2026-12-31`. The Production files workflow fills it in. Gerbers made any other way say

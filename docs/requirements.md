@@ -19,8 +19,9 @@ inverter. The firmware keeps its pin assignment, so the existing ESPHome configu
   devices. The ports are interchangeable.
 - The unit does not terminate the bus. If it is the last device, a MasterBus terminator goes in the free
   port. A normally open solder jumper, JP1, can connect 120 ohm on the board instead.
-- The bus power path between the ports is a 1.6 mm track on the outer layer, ahead of the board's fuse.
-  The fuse protects only this unit.
+- The bus power path between the ports is on the back of the board, ahead of the board's fuse: 1.6 mm
+  wide over 21 mm, 1.2 mm over the 6.3 mm up to each port, and 0.8 mm at the pins. The fuse protects
+  only this unit.
 - Nothing on the board limits the current in the bus power copper ahead of the fuse, so it keeps
   0.5 mm from every other net, against 0.2 mm elsewhere. The one exception is the fuse's own input
   pin, which its package puts 0.26 mm from the next pin.
@@ -88,7 +89,7 @@ line with such a gap. A new board has no wires, so the port does nothing until t
   `usb-Silicon_Labs_CP2102N_*` path. Do not use a CH340: the Pi's inverter adapter is one, addressed
   by a path without a serial number, and a second one would collide with it.
 - Digital isolator with three forward channels (TXD, DTR, RTS) and one reverse channel (ESP TX).
-  Candidate: ISO7741, without the F suffix. Its outputs default high when the USB side loses power,
+  The part is ISO7741, without the F suffix. Its outputs default high when the USB side loses power,
   which keeps the UART idle and leaves both auto-program inputs equal, so a Pi reboot or a pulled
   cable does not reset the ESP.
 - The auto-program transistors sit on the board side. Normally closed solder jumpers in the EN and
@@ -132,7 +133,8 @@ enclosure keeps at least 12 mm of air between the antenna and its walls, and 15 
 
 ## Status LEDs
 
-All four sit in the board domain, at about 1 mA each, and must be visible through the enclosure.
+All four sit in the board domain, at 1.1 to 1.4 mA each through 1 kohm, and must be visible through
+the enclosure.
 
 | LED | Driven by | Meaning |
 |---|---|---|
@@ -141,7 +143,7 @@ All four sit in the board domain, at about 1 mA each, and must be visible throug
 | MasterBus | Firmware | MasterBus link is up |
 | Inverter | Firmware | Inverter link is up |
 
-The bus LEDs show link state rather than blink per frame. MasterBus alone carries about 190 frames
+The bus LEDs show link state rather than blink per frame. MasterBus alone carries about 200 frames
 a second, so a per-frame LED would look constantly lit and add work to the firmware.
 
 ## Contactor LED sensors
@@ -169,7 +171,8 @@ contactor module has an indicator LED, so the board has three sensor channels.
 ## IO channels
 
 The three sensor channels and three spare channels are built the same way. The spare channels, GPIO0,
-1 and 10, go with 3.3 V and ground to a header inside the enclosure. They can be digital inputs or
+1 and 10, go with 3.3 V and ground to the five holes of a header, J3, inside the enclosure. The header
+is not fitted: solder one in, or wires, when a channel is used. They can be digital inputs or
 outputs, and GPIO0 and 1 can also be analog inputs.
 
 - Each signal has a series resistor and an ESD clamp. The clamps of the three sensor inputs stand at
@@ -178,7 +181,8 @@ outputs, and GPIO0 and 1 can also be analog inputs.
   the connector side of the series resistor. They are marked do-not-populate, stay out of the JLCPCB
   BOM and placement files, and are soldered by hand as needed. A sensor's value is chosen from its
   LED's brightness. Fitting both makes a divider for an analog input. Silkscreen names each
-  footprint's signal and direction.
+  footprint's signal and direction, such as S2PU for the pull-up of sensor 2 and P3PD for the pull-down
+  of spare channel 3. The name stands at its resistor, except S2PU, from which a line leads to R15.
 - These pins are referenced to MasterBus 0 V and are not isolated. Anything from another ground
   domain goes through an isolator.
 - Pins are undriven during reset and boot, so an attached output stage needs a pull resistor that
@@ -194,7 +198,8 @@ outputs, and GPIO0 and 1 can also be analog inputs.
 - The USB converter must carry the board when MasterBus power is missing, WiFi peaks included. A
   1 W module is too small, so the board uses B0505S-2WR3, 2 W. Its datasheet asks for 10 % minimum
   load, which is 40 mA. The board does not provide it, because it would draw from the Pi all the
-  time. Measure the unloaded output on the first boards.
+  time. Measure the unloaded output on the first boards. Keep the draw within what the Pi's USB port
+  can supply.
 - R36, 2.2 kohm in 0805, sits across the converter's output. It draws 2.5 mA. When MasterBus powers
   the board, the OR diode D13 is reverse biased and leaks up to 1 mA into this net, and the converter
   cannot sink current. R36 then holds the net at 2.2 V or less, where it could otherwise drift
@@ -202,8 +207,9 @@ outputs, and GPIO0 and 1 can also be analog inputs.
 - A P-channel soft start after the OR diodes limits inrush into the bulk capacitor from both sources.
   A capacitor from gate to source keeps it off while a cable is plugged in. It needs a few seconds
   without a source to reset, so a cable plugged in again at once is not limited by it. On MasterBus
-  the electronic fuse then limits the current.
-  Keep the draw within what the Pi's USB port can supply.
+  the electronic fuse then limits the current. In the installation the USB cable stays connected, so
+  the soft start is already on when a MasterBus cable is plugged in, and the fuse alone limits that
+  inrush.
 - Buck: AP63200WU, 3.8 to 32 V input, 500 kHz. A divider sets its output: R51 over R52, 75 kohm over
   24 kohm, gives 3.30 V from the 0.8 V reference, or 3.22 to 3.38 V with the tolerances of all three.
   C33, 220 pF, lies across R51. L1 is 6.8 uH, the value in the datasheet's table for 3.3 V.
@@ -211,7 +217,12 @@ outputs, and GPIO0 and 1 can also be analog inputs.
   JLCPCB held 184 of it on 2027-01-02.
 - MasterBus input protection: an electronic fuse, TPS26621, with SMAJ24A behind it.
   - It limits the current to 0.51 A, set by 13 kohm. After 0.5 s in the limit it switches off, and it
-    tries again 0.5 s later.
+    tries again 0.5 s later. Into a hard short it heats up, and its thermal shutdown at 155 C can act
+    before the 0.5 s have passed. It then tries again 0.5 s after it has cooled by 13.5 C.
+  - Its return pin, the net `FUSE_RTN`, is the reference of its dividers and its limit resistor and is
+    not joined to ground: the part has its reverse-polarity protection between the two, and joining
+    them switches it off. The net has a copper island on the front and one on the back, joined by two
+    vias beside the thermal pad, because the datasheet asks for a plane or an island.
   - The limit is 0.51 A and not the 0.2 A a bus device may count on: from a 6 V bus the board draws
     0.32 to 0.41 A in WiFi bursts, and a lower limit would switch the board off at the moment the bus
     is weakest.
@@ -233,9 +244,9 @@ outputs, and GPIO0 and 1 can also be analog inputs.
   shows as a reading and not only as a reboot. On USB alone it does not read 0 V: the OR diode D12
   leaks into the divider, and the reading can be as high as 5 V. A bus that powers the board reads
   above about 4 V, so below about 5 V the reading does not tell a weak bus from a missing one.
-- Budget against the 200 mA limit. WiFi peaks of about 350 mA at 3.3 V come to roughly 225 mA from a
-  6 V bus before the isolated supply is counted, so input bulk capacitance is required and inrush
-  has to be limited.
+- Budget against the 200 mA limit. The module's datasheet gives WiFi peaks of up to 382 mA at 3.3 V,
+  which come to roughly 240 mA from a 6 V bus before the isolated supply is counted, so input bulk
+  capacitance is required and inrush has to be limited.
 - A brownout reboots the bridge and interrupts battery data to the inverter. Avoid it by design.
 
 ## Isolation domains
@@ -245,6 +256,7 @@ outputs, and GPIO0 and 1 can also be analog inputs.
 | Board | ESP32-C6, MasterBus transceiver, buck, MasterBus 0 V |
 | Inverter | Bus side of the isolated transceiver, its isolated supply and the wire pads |
 | USB | USB-C connector, ESD protection, fuse, USB-UART bridge, USB side of the digital isolator and of the 5 V converter |
+
 The inverter port uses an ISO7721 digital isolator and a TCAN3414 on an isolated 3.3 V rail, made by a
 B0305S-1WR3 and an SPX3819 LDO. This replaces ISO1044, which would need a regulated isolated 5 V. A
 fitted 470 ohm resistor, R42, gives the module part of its 10 % minimum load. It is an 0805 part rated
@@ -258,13 +270,27 @@ All ports are the same connector, so each cable will eventually land in the wron
   wires to 4 and 5 only, the isolated side floats and no current path exists. With a ground wire
   to pin 3 or 6 as well, the transceiver sees 12 V between its bus pins and its ground, which is
   inside their +/-58 V rating.
-- An inverter cable in a MasterBus port joins the inverter's CAN pair through the two +12 V pins. The
-  OR diode keeps the board's rail off it. The inverter link stops until the cable is moved.
+- An inverter cable in a MasterBus port joins the inverter's CAN pair through the two +12 V pins.
+  - With no bus cable in the other port nothing more happens. The electronic fuse blocks current from
+    the board back into those pins, and the inverter link stops until the cable is moved.
+  - With the bus cable in the other port, the bus's own 12 V is on both of the inverter's CAN lines,
+    and the bus's 0 V on its pins 3 and 6. Nothing on the board limits that current: the two ports are
+    joined ahead of the fuse. Whether the inverter survives depends on its transceiver and on what it
+    connects to pins 3 and 6, and neither is known.
+  - So the inverter's cable goes in first, into the port the lid names INVERTER, and a free MasterBus
+    port gets a terminator or a blank plug.
 - Label all ports on the silkscreen and on the enclosure.
 - A port carries its full name on the board and on the lid: MASTERBUS, INVERTER, USB and SENSORS.
   An LED carries a short one, PWR, STAT, MB or INV, because the LEDs are 4 mm apart. On the lid the
-  four names stand upright under their lights. A test point or wire pad carries the name of its net
-  without the underscore, such as INV3V3 and INVGND.
+  four names stand upright under their lights.
+- On the lid the name MASTERBUS stands in a field in the teal of the MasterBus cables. The field is as
+  wide as the two MasterBus ports together, and a tab of it ends above each of them, so the two ports
+  that carry 12 V stand out from the inverter port.
+- A test point or wire pad carries a short form of its net's name, such as INV3V3 and INVGND. TP4 is
+  ISO5V: it is on `USB_ISO_5V`, the output of the isolated converter on the board's side, and is
+  measured against GND. The net `USB_5V` is on the other side of the barrier and has no test point.
+- On the board the nine pins of the sensor connector carry their names, 3V3, S1 to S3 and GND, and
+  the four solder jumpers theirs: MB TERM, INV TERM, AUTO EN and AUTO IO9.
 
 Separately, +12 V sits two pins from the MasterBus CAN pair, so a damaged plug or cable can short
 them. The MasterBus transceiver should tolerate at least 20 V on its bus pins. TCAN33x (+/-14 V) does
@@ -303,8 +329,10 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
   `kicad/libs/3dmodels/`: the USB-C model is taken from another project, and the RJ45 jack, the sensor
   terminal, the two converters and the buttons are drawn from their datasheets by
   `build_models.py`. `SOURCES.md` there lists them.
-- Eight test points, bare 1.5 mm pads named on the silkscreen: VIN, 3V3, GND, USB5V, EN, IO9, INV3V3
+- Eight test points, bare 1.5 mm pads named on the silkscreen: VIN, 3V3, GND, ISO5V, EN, IO9, INV3V3
   and INVGND. Measure INV3V3 against INVGND and the others against GND.
+- The fuse, its dividers and its input capacitors keep 0.5 mm from the rear face of the MasterBus jack
+  J6, whose shield is grounded. The design rule check does not see a connector's body.
 - JP5 is eleven round pads with 1.0 mm plated holes behind the inverter port, inside the enclosure:
   eight pin pads of 2.2 mm in two staggered rows 2.6 mm apart, 1.7 mm from one pin to the next, and
   three bus pads of 2.4 mm in a row 4.5 mm behind them. It has no parts. Other parts keep 3 mm from
@@ -333,8 +361,13 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
   external connectors.
   The buttons and test points are reached with the lid off.
 - The labels on the lid are recesses 0.6 mm deep, three layers of 0.2 mm. A third part, `lid_text`,
-  fills them exactly, for printing the labels in a second colour in the same job as the lid. It has
-  no clearance and is not printed on its own.
+  fills them exactly, for printing the labels in a second colour in the same job as the lid. A fourth
+  part, `lid_mark`, is the field around the name MASTERBUS, for a third colour. It is as deep as the
+  labels, 38.2 mm wide, and ends 0.8 mm from the lid's edge. Neither part has clearance, and neither
+  is printed on its own.
+- The tongue of the base is cut away under the opening for the sensor plug, as it is lowered under
+  the USB-C opening: the plug hangs over the board's edge, and no drawing gives how far down it
+  reaches.
 - Print the base with its back on the bed and the lid with its top on the bed.
 - `enclosure/board_envelope.json` holds component envelopes taken from the board. The height of the
   sensor terminal, 10.5 mm, is an estimate that leaves room for its plug. The header alone is 7.3 mm.
@@ -343,7 +376,27 @@ has no 5 V rail, and on USB power its input rail is already below 5 V.
 
 ## Manufacturing
 
-- JLCPCB fabricates and assembles.
+- JLCPCB fabricates the board and assembles its surface-mount parts. The parts list and the placement
+  file leave the through-hole parts out. They are bought and soldered by hand:
+
+  | Part | Type | LCSC | Per board |
+  |---|---|---|---|
+  | J1, J5, J6 | RJ45 jack KH-RJ45-56-8P8C-D | C2828082 | 3 |
+  | J2 | Sensor header DB2ERC-3.81-9P-GN | C395718 | 1 |
+  | U7 | Isolated converter B0505S-2WR3 | C7465195 | 1 |
+  | U10 | Isolated converter B0305S-1WR3 | C7418874 | 1 |
+
+  Without U7 the board has no USB supply, and without U10 and J5 no inverter port. U10's pin 1 has a
+  square pad and a triangle on the silkscreen.
+- J2 takes a nine-pole plug with screw terminals and 3.81 mm pitch. DB2EK-3.81-9P-GN-S (C395717) is the
+  same maker's plug for this pitch. It has not been tried in the header.
+- Also fitted by hand, as needed: the pull-down resistors R10, R16 and R22 of the three sensors, in
+  0805, the two wires on JP5, and a five-pin 2.54 mm header in J3 for the spare channels.
+- The placement file needs an angle for some parts that differs from the board's. The symbols of C7,
+  U4, U5, U11 and J4 carry it in the field `JLCPCB Rotation Offset`, and J4's also carries
+  `JLCPCB Position Offset`, so KiBot and other tools write the same file. The values come from fitting
+  JLCPCB's own footprints onto the board's pads. Check the polarised parts and the two buttons in
+  JLCPCB's placement preview before paying.
 - Every symbol carries `Manufacturer` and `MPN`. `LCSC Part #` is filled in only when the part is in
   JLCPCB's library.
 - Sourcing order: JLCPCB's stock, then Global Sourcing, then consignment as a last resort.
