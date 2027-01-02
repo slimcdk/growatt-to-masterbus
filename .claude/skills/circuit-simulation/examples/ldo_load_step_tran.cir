@@ -1,0 +1,35 @@
+* ldo_load_step_tran.cir - behavioural 3.3 V LDO: load step and dropout
+* Question: how far does the output dip on a 10 -> 200 mA load step with 1 uF out,
+* and what does the output do when the input sags into dropout?
+* Hand calculation (electronics-fundamentals/references/power-and-batteries.md, section 2):
+*   steady state Vout = 3.3 - I * RREG = 3.3 - 0.2 * 5m = 3.299 V
+*   dip estimate: dV ~ dI * t_loop / Cout with t_loop ~ 1/(2*pi*BW) = 0.8 us:
+*     0.19 A * 0.8 us / 1 uF = 0.15 V (an upper estimate; the model gives about 0.09 V)
+*   dropout instance (Vin = 3.4 V, 16.5 ohm load): Vout = Vin * RL / (RL + RON)
+*     = 3.4 * 16.5 / 17.3 = 3.243 V (below 3.3 V: the regulator is in dropout)
+*   pass dissipation at 200 mA: (5 - 3.3) * 0.2 = 0.34 W
+* Expected results: ldo_load_step_tran.expected.md
+
+.include ../models/ldo_behav.lib
+* regulator 1: 5 V in, load step
+VIN in 0 DC 5
+XLDO1 in out 0 LDO_BEHAV VOUT=3.3 RON=0.8 ILIM=0.45 RREG=5m ROPEN=1 BW=200k
+COUT out c1 1u
+RESR c1 0 10m
+ILOAD out 0 PULSE(10m 200m 100u 1u 1u 200u 1)
+
+* regulator 2: input sagging to 3.4 V, 200 mA class load
+VIN2 in2 0 DC 3.4
+XLDO2 in2 out2 0 LDO_BEHAV VOUT=3.3 RON=0.8
+COUT2 out2 0 1u
+RLOAD2 out2 0 16.5
+
+.tran 50n 400u
+.meas tran v_before find v(out) at=95u
+.meas tran v_min min v(out) from=100u to=150u
+.meas tran dip param='v_before-v_min'
+.meas tran v_loaded find v(out) at=295u
+.meas tran v_max_release max v(out) from=300u to=400u
+.meas tran i_in find i(VIN) at=295u
+.meas tran v_dropout find v(out2) at=395u
+.end

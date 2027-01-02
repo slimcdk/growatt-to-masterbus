@@ -1,0 +1,78 @@
+* ldo_behav.lib - behavioural low-dropout regulator for ngspice 42
+* boulder-hardware plugin, Gela Kochiev / Boulder.ge, October 2026. Written from scratch.
+*
+* VALIDITY LIMITS - read before trusting a result
+*  - This is a GENERIC model, not any vendor part. Fit its parameters to the datasheet
+*    of the part you use (dropout, current limit, load-transient plot, PSRR plot).
+*  - Loop dynamics are reduced to an output impedance: RREG at DC, rising like an
+*    inductor L = ROPEN/(2*pi*BW) and flattening at ROPEN above the loop bandwidth.
+*    This gives the right SHAPE of a load-step dip with the output capacitor, but it
+*    does NOT predict LDO instability with the wrong output capacitor or ESR. Stability
+*    questions need the vendor model or the datasheet's ESR/capacitance chart.
+*  - Dropout is resistive: Vout <= Vin - Iload*RON (PMOS-style). Bipolar LDOs (1117
+*    class) have a voltage-type dropout; set RON from the datasheet dropout at your
+*    current and accept the error at other currents.
+*  - PSRR is rough: about PSRR_DB from FLINE (10 Hz) up to f = BW*10^(-PSRR_DB/20),
+*    then worsening 20 dB/decade as the loop gain falls (ripple fraction ~ f/BW), and
+*    above BW only ROPEN with the output capacitor filters the ripple. With the
+*    defaults: -60 dB below 200 Hz, about -46 dB at 1 kHz. Real PSRR curves have more
+*    structure. Line regulation at DC is ideal (zero).
+*  - Current limit is a smooth limit at ILIM (no foldback). Sink current is limited to
+*    ISINK (most LDOs cannot sink). No thermal shutdown, no soft-start, no enable pin,
+*    no reverse-current protection, no temperature dependence, no noise.
+*  - The input current equals the load current plus IQ, so input power and pass
+*    dissipation (Vin - Vout) * Iload come out right.
+*
+* Pins: in out gnd
+* Parameters (defaults: a generic 3.3 V, 300 mA CMOS LDO with a 1 uF ceramic output cap):
+*   VOUT     regulated output, V                               (3.3)
+*   RON      pass-device on resistance (dropout / current), ohm (0.8 -> 240 mV at 300 mA)
+*   ILIM     output current limit, A                           (0.45)
+*   ISINK    maximum sink current, A                           (1m)
+*   IQ       quiescent (ground) current, A                     (50u)
+*   RREG     DC output resistance (load regulation), ohm       (5m)
+*   ROPEN    output resistance above the loop bandwidth, ohm   (1)
+*   BW       loop unity-gain bandwidth, Hz                     (200k)
+*   PSRR_DB  low-frequency PSRR, dB (positive number)          (60)
+*   FLINE    lower corner of the PSRR feed-through path, Hz    (10)
+*
+* Fitting hints: RON = dropout voltage / test current from the datasheet table. ILIM =
+* typical current limit. Adjust BW and ROPEN until the simulated load-step dip with
+* the datasheet's Cout and step matches the load-transient plot (the dip scales with
+* ROPEN; the recovery time with 1/BW).
+*
+* Usage:
+*   .include ldo_behav.lib
+*   XLDO vin vout 0 LDO_BEHAV VOUT=3.3 RON=0.6 ILIM=0.5
+
+.subckt LDO_BEHAV in out gnd
++ params: VOUT=3.3 RON=0.8 ILIM=0.45 ISINK=1m IQ=50u RREG=5m ROPEN=1 BW=200k
++ PSRR_DB=60 FLINE=10
+.param KPS={pow(10, -PSRR_DB/20)}
+.param LLOOP={ROPEN/(2*3.14159265359*BW)}
+* quiescent current
+Iq in gnd DC {IQ}
+* input ripple paths for PSRR: a1 = Vin above FLINE, a2 = the part of a1 above BW
+Bvi vb gnd V=V(in,gnd)
+Chp1 vb a1 1u
+Rhp1 a1 gnd {1/(2*3.14159265359*FLINE*1u)} noisy=0
+Bva vab gnd V=V(a1,gnd)
+Chp2 vab a2 1n
+Rhp2 a2 gnd {1/(2*3.14159265359*BW*1n)} noisy=0
+* set-point with ripple feed-through, limited by dropout: smooth min of the two
+* (smoothing width 10 mV), and never below 0 V
+Bset t gnd V=max(0, ( ({VOUT}+{KPS}*V(a1,gnd)+(1-{KPS})*V(a2,gnd))
++ + (V(in,gnd)-I(Vsense)*{RON})
++ - sqrt( (({VOUT}+{KPS}*V(a1,gnd)+(1-{KPS})*V(a2,gnd))-(V(in,gnd)-I(Vsense)*{RON}))^2
++ + 1e-4) )/2 )
+* current-limited series element: slope 1/RREG near zero, saturates at ILIM (source)
+* and at ISINK (sink); continuous slope at zero
+Blim t x I=V(t,x) > 0 ? {ILIM}*tanh(V(t,x)/({ILIM}*{RREG})) :
++ {ISINK}*tanh(V(t,x)/({ISINK}*{RREG}))
+* loop output impedance: inductive below BW, ROPEN above
+Lloop x y {LLOOP}
+Rloop x y {ROPEN} noisy=0
+Vsense y out DC 0
+* the load current is drawn from the input pin (pass device), returned via gnd
+Bpass in gnd I=I(Vsense)
+.ends LDO_BEHAV

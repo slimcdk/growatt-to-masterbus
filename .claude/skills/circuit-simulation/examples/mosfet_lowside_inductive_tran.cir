@@ -1,0 +1,52 @@
+* mosfet_lowside_inductive_tran.cir - 3.3 V logic driving a 12 V, 24 ohm, 10 mH solenoid
+* through a low-side logic-level N-MOSFET, WITH and WITHOUT a flyback diode
+* Question: what drain voltage does turn-off produce, and how long does the coil
+* current take to decay, with and without the diode?
+* Hand calculation (electronics-fundamentals/references/semiconductors.md, section 5):
+*   on current I0 = 12 V / (24 + 0.02) ohm = 0.50 A, tau = L/R = 10m/24 = 0.417 ms
+*   with diode: Vd,peak = Vdd + VF(0.5 A) = 12 + 0.50 = 12.5 V (VF of D1N5819_GEN)
+*     decay to 0.05 A: t = tau * ln((I0 + VF/R) / (0.05 + VF/R)), VF ~ 0.4 V
+*     = 0.417m * ln(0.517 / 0.0667) = 0.85 ms (slow release)
+*   without diode: the FET body diode avalanches; Vd,peak = BV of the model, 30.2 V
+*     the coil sees -(Vclamp - Vdd) - i*R with Vclamp - Vdd = a = 18.2 V:
+*     decay to 0.05 A: t = tau * ln((a + I0*R) / (a + 0.05*R)) = 0.417m * ln(30.2/19.4)
+*     = 0.18 ms (fast release, but the FET absorbs the energy)
+*     energy into the FET: E = Vclamp * (L/R) * (I0 - (a/R) * ln((a + I0*R)/a))
+*     = 30.2 * 0.417m * (0.5 - 0.76 * 0.506) = 1.46 mJ; the usual R = 0 formula
+*     E = 0.5 * L * I0^2 * Vclamp / (Vclamp - Vdd) = 2.1 mJ is an upper bound
+* Expected results: mosfet_lowside_inductive_tran.expected.md
+
+.include ../models/mosfet_switch.lib
+.include ../models/diode_generic.lib
+VDD vdd 0 DC 12
+* one 3 ms gate pulse from a 3.3 V GPIO, 20 ns edges, through 100 ohm
+VG g 0 PULSE(0 3.3 0.1m 20n 20n 3m 10m)
+RG1 g g1 100
+RG2 g g2 100
+RPD1 g1 0 100k
+RPD2 g2 0 100k
+
+* circuit 1: with flyback diode across the coil
+VS1 vdd s1 DC 0
+L1 s1 c1 10m
+RL1 c1 d1 24
+D1 d1 vdd D1N5819_GEN
+M1 d1 g1 0 NMOS_GEN_30V
+
+* circuit 2: no flyback diode
+VS2 vdd s2 DC 0
+L2 s2 c2 10m
+RL2 c2 d2 24
+M2 d2 g2 0 NMOS_GEN_30V
+
+* VS1 / VS2 are 0 V current sensors: a B source or par() expression can read the
+* current of a voltage source, not of an inductor
+* maximum step 0.2 us keeps the turn-off edge resolved
+.tran 0.1u 5m 0 0.2u
+.meas tran i_on find i(VS1) at=3.0m
+.meas tran vd_peak_diode max v(d1) from=3.05m to=5m
+.meas tran vd_peak_nodiode max v(d2) from=3.05m to=5m
+.meas tran t_decay_diode trig v(g1) val=1.65 fall=1 targ i(VS1) val=0.05 fall=1
+.meas tran t_decay_nodiode trig v(g2) val=1.65 fall=1 targ i(VS2) val=0.05 fall=1
+.meas tran e_aval integ par('v(d2)*i(VS2)') from=3.1m to=3.6m
+.end

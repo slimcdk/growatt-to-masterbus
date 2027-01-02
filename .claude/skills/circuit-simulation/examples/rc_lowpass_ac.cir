@@ -1,0 +1,22 @@
+* rc_lowpass_ac.cir - first-order RC low-pass, small-signal AC analysis
+* Question: where is the -3 dB point, and how much is a signal one decade above it
+* attenuated?
+* Hand calculation (electronics-fundamentals/references/passives-and-rlc.md, section 4):
+*   fc = 1 / (2*pi*R*C) = 1 / (2*pi * 10k * 10n) = 1591.5 Hz
+*   gain at 10*fc = -10*log10(1 + 10^2) = -20.04 dB, phase at fc = -45 deg
+* Run: python3 ../scripts/spice_run.py rc_lowpass_ac.cir --vec vdb(out) --png rc.png
+* Expected results: rc_lowpass_ac.expected.md
+
+.param RV=10k CV=10n
+V1 in 0 DC 0 AC 1
+R1 in out {RV}
+C1 out 0 {CV}
+
+.ac dec 50 10 1Meg
+* .save all keeps the vdb() measures working in plain "ngspice -b" (ngspice 42 does
+* not auto-save vectors that only appear inside vdb()/vp() in a .meas line)
+.save all
+.meas ac fc when vdb(out)=-3.0103
+.meas ac g_10fc find vdb(out) at=15.915k
+.meas ac ph_fc_rad find vp(out) at=1591.5
+.end

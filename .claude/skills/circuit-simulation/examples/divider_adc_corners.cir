@@ -1,0 +1,24 @@
+* divider_adc_corners.cir - 12 V input divided down for a 12-bit ADC with a 3.3 V reference
+* Question: which ADC code does the nominal 12 V input give, does 15 V stay inside the
+* ADC range, and how far do resistor and reference tolerances move the code?
+* Hand calculation (passives-and-rlc.md section 5; tolerance-and-worst-case.md section 7):
+*   Vadc = Vin * R2 / (R1 + R2) = 12 * 10k / 49k = 2.4490 V
+*   code = Vadc / VREF * 4096 = 2.4490 / 3.3 * 4096 = 3039.7
+*   Vadc at 15 V = 3.0612 V < 3.3 V (7.2 % headroom)
+*   Thevenin source resistance seen by the ADC = R1 || R2 = 7.96 kOhm
+* Corners: python3 ../scripts/what_if.py divider_adc_corners.cir --mode corners
+*          --tol R1V=39k:1% --tol R2V=10k:1% --tol VREF=3.3:1%
+* Expected results: divider_adc_corners.expected.md
+
+.param R1V=39k R2V=10k VREF=3.3
+VIN in 0 DC 12
+R1 in adc {R1V}
+R2 adc 0 {R2V}
+
+* DC sweep of the input; the measures read the sweep at chosen input voltages
+.dc VIN 0 15 0.25
+.meas dc vadc find v(adc) at=12
+.meas dc code find par('v(adc)/VREF*4096') at=12
+.meas dc vadc_15 find v(adc) at=15
+.meas dc headroom_15 find par('VREF-v(adc)') at=15
+.end

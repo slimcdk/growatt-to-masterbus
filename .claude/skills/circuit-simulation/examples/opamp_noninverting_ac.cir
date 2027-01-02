@@ -1,0 +1,24 @@
+* opamp_noninverting_ac.cir - non-inverting amplifier, gain 1 + RF/RG, single-pole op-amp
+* Question: what is the closed-loop gain and bandwidth with a 1 MHz GBW op-amp?
+* Hand calculation (electronics-fundamentals/references/analog-and-opamps.md, sections 2, 5):
+*   G = 1 + RF/RG = 1 + 91k/10k = 10.1 (20.087 dB)
+*   f-3dB = GBW / noise gain = 1 MHz / 10.1 = 99.0 kHz (single-pole op-amp)
+*   output offset = VOS * noise gain = 1 mV * 10.1 = 10.1 mV (seen in the .op only)
+* Expected results: opamp_noninverting_ac.expected.md
+
+.include ../models/opamp_ideal.lib
+.param RF=91k RG=10k GBW=1Meg
+.param G0DB={20*log10(1+RF/RG)}
+VCC vcc 0 DC 5
+VEE vee 0 DC -5
+VIN in 0 DC 0 AC 1
+XU1 in fb vcc vee out OPAMP_1P GBW={GBW} AOL=1e5 VOS=1m
+R1 out fb {RF}
+R2 fb 0 {RG}
+
+.ac dec 50 10 10Meg
+.save all
+.meas ac g_100 find vdb(out) at=100
+.meas ac f3db when vdb(out)={G0DB-3.0103}
+.meas ac ph_f3db_rad find vp(out) at=99k
+.end

@@ -116,6 +116,16 @@ Rebuild the enclosure after moving connectors, LEDs, holes or tall parts: update
 | Board as STEP for the enclosure | `kicad-enclosure-step` (some scripts need CadQuery) |
 | Enclosure in FreeCAD | `freecad-engineering` and the skills it routes to |
 | JLCPCB's production files, after payment | `jlc-production-review` |
+| Change the schematic or the board by script | `kicad-pcb-workflow` |
+| Choose, verify and source a part | `pcb-part-selection` |
+| Redraw the schematic so it reads well | `readable-schematic-layout` |
+| Track width, via current, dividers, filters, heat | `engineering-calculators` |
+| Simulation with tolerances, beside the decks in `sim/` | `circuit-simulation` |
+| First power-up and test plan | `bringup-and-test` |
+| Printed clearances, threaded inserts, screw holes and fits | `3d-printing-tolerances`, `iso-fasteners-fits` |
+
+Set `PY=python3` before sourcing `kicad-pcb-workflow/scripts/kicad_env.sh`. Without it the script creates a Python
+environment under `~/.cache` and installs packages from PyPI.
 
 The FreeCAD skills use the `freecad` MCP server from the user's configuration. FreeCAD runs as the
 Flatpak `org.freecad.FreeCAD`.

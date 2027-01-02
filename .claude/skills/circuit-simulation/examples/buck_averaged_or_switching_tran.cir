@@ -1,0 +1,51 @@
+* buck_averaged_or_switching_tran.cir - open-loop asynchronous buck, 12 V -> about 5 V,
+* 1 A, 500 kHz: a switching model and an averaged model of the same power stage
+* Question: does the chosen duty cycle give 5 V at 1 A, and what are the inductor and
+* output ripples? The averaged model gives the same envelope without the ripple; on
+* its own it can run with a far larger time step because it has no switching edges.
+* Hand calculation (electronics-fundamentals/references/power-and-batteries.md, section 4):
+*   D = (Vout + VF + I*DCR) / (Vin - I*RON + VF) = (5 + 0.6 + 0.05) / (12 - 0.05 + 0.6)
+*     = 0.450 (VF = 0.6 V at 1 A for D1N5819_GEN, a maximum-limit fit)
+*   inductor ripple dIL = (Vin - Vout) * D / (f * L) = 7 * 0.45 / (500k * 22u) = 0.29 A pp
+*   capacitor ripple dV = dIL / (8 * f * C) = 0.29 / (8 * 500k * 22u) = 3.3 mV pp
+*     plus ESR: dIL * ESR = 0.29 * 10m = 2.9 mV (the two add in quadrature, about 4.4 mV)
+*   LC resonance f0 = 1 / (2*pi*sqrt(L*C)) = 7.2 kHz, Q = R * sqrt(C/L) = 5: the
+*     input is ramped over 300 us so the open-loop start-up does not overshoot to 2x
+* Kept convergent on purpose: a voltage-controlled switch (S) with finite RON / ROFF,
+* threshold 0.5 V and no hysteresis, 10 ns drive edges, a maximum time step of 10 ns,
+* a Schottky diode with TT = 0 (no recovery charge), and series resistance (DCR, ESR)
+* on L and C. Runs in about 1.2 s. Expected results: buck_averaged_or_switching_tran.expected.md
+
+.include ../models/diode_generic.lib
+.param VINV=12 DUTY=0.45 FSW=500k LV=22u CV=22u RLOAD=5 DCR=50m ESR=10m RON=50m
+VIN vin 0 PWL(0 0 300u {VINV})
+
+* --- switching power stage ---
+VDRV drv 0 PULSE(0 1 0 10n 10n {DUTY/FSW-10n} {1/FSW})
+S1 vin sw drv 0 SWMOD
+.model SWMOD SW(VT=0.5 VH=0 RON={RON} ROFF=1Meg)
+D1 0 sw D1N5819_GEN
+L1 sw l1 {LV}
+RDCR1 l1 out {DCR}
+C1 out c1 {CV}
+RESR1 c1 0 {ESR}
+RL1 out 0 {RLOAD}
+
+* --- averaged power stage: switch node replaced by its cycle average ---
+* v(swa) = D*(Vin - I*RON) - (1-D)*VF(I), VF(I) from the D1N5819_GEN equation
+BSW swa 0 V={DUTY}*(V(vin)-I(VSA)*{RON}) - (1-{DUTY})*(2.67*0.025865*ln(max(I(VSA),1e-6)/0.86m+1)+0.112*max(I(VSA),0))
+VSA swa sa DC 0
+L2 sa l2 {LV}
+RDCR2 l2 outa {DCR}
+C2 outa c2 {CV}
+RESR2 c2 0 {ESR}
+RL2 outa 0 {RLOAD}
+
+.tran 10n 2m 0 10n
+.meas tran vout_sw_avg avg v(out) from=1.8m to=2m
+.meas tran vout_avg_model avg v(outa) from=1.8m to=2m
+.meas tran vout_ripple_pp pp v(out) from=1.9m to=2m
+.meas tran il_pp pp i(L1) from=1.9m to=2m
+.meas tran il_avg avg i(L1) from=1.8m to=2m
+.meas tran vout_peak_startup max v(out) from=0 to=1.5m
+.end

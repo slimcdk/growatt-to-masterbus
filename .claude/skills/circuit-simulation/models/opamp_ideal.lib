@@ -1,0 +1,85 @@
+* opamp_ideal.lib - single-pole behavioural op-amp for ngspice 42
+* boulder-hardware plugin, Gela Kochiev / Boulder.ge, October 2026. Written from scratch.
+*
+* VALIDITY LIMITS - read before trusting a result
+*  - One pole only: open-loop gain AOL with a pole at GBW/AOL. Phase margin is always
+*    about 90 degrees, so the model CANNOT show ringing or oscillation from capacitive
+*    loads, second poles or too little noise gain. Use the vendor model for stability.
+*  - Output swing is clamped to [V(vee)+VOL, V(vcc)-VOH] independent of load current.
+*    No output current limit; ROUT is a plain series resistor.
+*  - Load and supply currents are not drawn from vcc/vee (only IQ is). Do not use the
+*    model for supply-current or dissipation estimates.
+*  - No input common-mode range limit, no CMRR, no PSRR, no noise (resistors are
+*    noiseless), no temperature drift, no phase reversal, no overload recovery delay.
+*  - Slew rate is symmetric (SR); large-signal edges are linear ramps.
+*  - Good for: closed-loop gain and bandwidth of a stable stage, active filters well
+*    below GBW/10, DC error budgets (VOS, IB, IOS), clipping levels, rough slewing.
+*
+* Pins: inp inn vcc vee out
+* Parameters (defaults describe a 1 MHz, 0.5 V/us rail-to-rail CMOS part, generic):
+*   GBW   gain-bandwidth product, Hz             (1Meg)
+*   AOL   DC open-loop gain, V/V                 (1e5 = 100 dB)
+*   SR    slew rate, V/s                          (0.5e6 = 0.5 V/us)
+*   VOS   input offset voltage, V (adds to inp)  (0)
+*   IB    input bias current, A (into both pins) (0)
+*   IOS   input offset current, A (inp gets IB+IOS/2, inn gets IB-IOS/2) (0)
+*   VOH   output headroom below vcc, V           (0.02)
+*   VOL   output headroom above vee, V           (0.02)
+*   ROUT  open-loop output resistance, ohm       (50)
+*   RIN   differential input resistance, ohm     (1e12)
+*   IQ    quiescent supply current vcc->vee, A   (0)
+*
+* Usage:
+*   .include opamp_ideal.lib
+*   XU1 inp inn vcc vee out OPAMP_1P GBW=10Meg SR=5e6 VOS=1m
+*
+* Internals: a slew-limited transconductance GM charges C1 (integrator) in parallel with
+* R1 = AOL/GM, referenced to mid-supply. A soft clamp holds the integrator node inside
+* the output window, so the model recovers from saturation without wind-up. A buffer
+* and ROUT drive the output.
+* Convergence note: the clamp conductance GCL is 0.1 S on purpose. With 1 S the DC
+* operating point of a follower was accepted at the wrong rail in ngspice 42 (no
+* warning printed). The clamp overshoot beyond the window is ISR/GCL =
+* SR/(2*pi*GBW*100): 0.8 mV with the defaults, 1.6 mV for SR = 10 V/us at
+* GBW = 10 MHz. Always sanity-check the operating point of a new circuit.
+
+.subckt OPAMP_1P inp inn vcc vee out
++ params: GBW=1Meg AOL=1e5 SR=0.5e6 VOS=0 IB=0 IOS=0 VOH=0.02 VOL=0.02
++ ROUT=50 RIN=1e12 IQ=0
+.param GM1=1m
+.param R1V={AOL/GM1}
+.param C1V={GM1/(2*3.14159265359*GBW)}
+.param ISR={SR*GM1/(2*3.14159265359*GBW)}
+.param GCL=0.1
+.param DCL=1m
+* input offset (in series with inp) and bias currents (flow into the pins)
+Vos ip inp DC {VOS}
+Ibp inp 0 DC {IB+IOS/2}
+Ibn inn 0 DC {IB-IOS/2}
+Rin ip inn {RIN} noisy=0
+* mid-supply reference
+Bmid mid 0 V=(V(vcc)+V(vee))/2
+* gain stage: transconductance with current limit ISR gives slew rate SR = ISR/C1
+Bgm mid int I={ISR}*tanh({GM1}*V(ip,inn)/{ISR})
+R1 int mid {R1V} noisy=0
+C1 int mid {C1V}
+* soft clamp of the integrator node to the output window (C1-continuous ramp)
+Bclh int mid I={GCL}*((V(int)-V(vcc)+{VOH}) < 0 ? 0 : ((V(int)-V(vcc)+{VOH}) < {DCL} ?
++ (V(int)-V(vcc)+{VOH})*(V(int)-V(vcc)+{VOH})/(2*{DCL}) : (V(int)-V(vcc)+{VOH})-{DCL}/2))
+Bcll mid int I={GCL}*((V(vee)+{VOL}-V(int)) < 0 ? 0 : ((V(vee)+{VOL}-V(int)) < {DCL} ?
++ (V(vee)+{VOL}-V(int))*(V(vee)+{VOL}-V(int))/(2*{DCL}) : (V(vee)+{VOL}-V(int))-{DCL}/2))
+* output buffer and output resistance
+Bout ob 0 V=V(int)
+Rout ob out {ROUT} noisy=0
+* quiescent current
+Iq vcc vee DC {IQ}
+.ends OPAMP_1P
+
+* Single-supply convenience wrapper: the same model with vee tied to node 0 inside.
+* Pins: inp inn vcc out
+.subckt OPAMP_1P_SS inp inn vcc out
++ params: GBW=1Meg AOL=1e5 SR=0.5e6 VOS=0 IB=0 IOS=0 VOH=0.02 VOL=0.02
++ ROUT=50 RIN=1e12 IQ=0
+X1 inp inn vcc 0 out OPAMP_1P GBW={GBW} AOL={AOL} SR={SR} VOS={VOS} IB={IB}
++ IOS={IOS} VOH={VOH} VOL={VOL} ROUT={ROUT} RIN={RIN} IQ={IQ}
+.ends OPAMP_1P_SS

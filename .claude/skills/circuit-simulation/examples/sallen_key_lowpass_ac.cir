@@ -1,0 +1,31 @@
+* sallen_key_lowpass_ac.cir - unity-gain Sallen-Key 2nd-order low-pass, about 1 kHz
+* Question: are f0 and Q where the formulas put them, and what does the stopband do
+* far above f0 with a real (finite GBW, non-zero ROUT) op-amp?
+* Hand calculation (analog-and-opamps.md section 8), R1 = R2 = R, C1 to the output,
+* C2 to ground:
+*   f0 = 1 / (2*pi*R*sqrt(C1*C2)) = 1 / (2*pi * 10.7k * sqrt(22n * 10n)) = 1002.8 Hz
+*   Q  = 0.5 * sqrt(C1/C2) = 0.5 * sqrt(2.2) = 0.742 (Butterworth is 0.707)
+*   f-3dB = f0 * sqrt(1 - 1/(2Q^2) + sqrt((1 - 1/(2Q^2))^2 + 1)) = 1049 Hz
+*   gain peak = Q / sqrt(1 - 1/(4Q^2)) = 1.0041 (+0.035 dB)
+*   ideal stopband: -40 dB/decade, -40.0 dB at 10 kHz, -80 dB at 100 kHz
+* Expected results: sallen_key_lowpass_ac.expected.md
+
+.include ../models/opamp_ideal.lib
+.param RV=10.7k C1V=22n C2V=10n
+VCC vcc 0 DC 5
+VEE vee 0 DC -5
+VIN in 0 DC 0 AC 1
+R1 in n1 {RV}
+R2 n1 n2 {RV}
+C1 n1 out {C1V}
+C2 n2 0 {C2V}
+XU1 n2 out vcc vee out OPAMP_1P GBW=1Meg ROUT=50
+
+.ac dec 100 10 1Meg
+.save all
+.meas ac g_100 find vdb(out) at=100
+.meas ac g_peak max vdb(out) from=100 to=2k
+.meas ac f3db when vdb(out)=-3.0103
+.meas ac g_10k find vdb(out) at=10k
+.meas ac g_100k find vdb(out) at=100k
+.end
